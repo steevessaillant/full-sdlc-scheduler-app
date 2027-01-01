@@ -66,7 +66,7 @@ Rules:
   added to Jira. A bug in the story being built is a subtask of that story and is fixed in its pull
   request. A bug in merged code is a task linked to the story, with its own pull request.
   The pipeline creates the bug itself when a test fails on a pull request, or when the AI review asks
-  for changes.
+  for changes. [How AI fixes bugs](how_to_ai_fix_bugs.md) explains what happens next.
 - Every issue has a parent epic, story points (stories), acceptance criteria and an assignee. Work
   discovered along the way becomes a new Jira issue, not a hidden extra in a pull request.
 

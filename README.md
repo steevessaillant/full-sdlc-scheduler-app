@@ -26,6 +26,7 @@ To have AI build a Jira story and open its pull request, run
 | [plan.md](plan.md) | Current plan |
 | [todo.md](todo.md) | Short checklist of what is done and what comes next |
 | [bugs.md](bugs.md) | Every bug, with its story and its fix |
+| [how_to_ai_fix_bugs.md](how_to_ai_fix_bugs.md) | How a bug is created, gets into a sprint, and is fixed by AI |
 | [coverage_improvement_plan.md](coverage_improvement_plan.md) | Plan for code coverage, functional coverage and mutation testing |
 | [business_rules_sources_list.md](business_rules_sources_list.md) | Where the business rules are written, for people and for the AI agent |
 | [Jira backlog snapshot](docs/requirements/jira-backlog-snapshot.md) | Epics and stories |
