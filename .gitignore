@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+# Node
+node_modules/
+dist/
+coverage/
+# Playwright
+playwright-report/
+test-results/
+# Env / secrets
+.env
+.env.*
+!.env.example
