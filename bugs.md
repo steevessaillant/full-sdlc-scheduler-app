@@ -1,0 +1,15 @@
+# Bugs
+
+Every bug, with its story, until Xray is added to Jira. Jira holds the details and the official status.
+
+**Rule:** create the bug in Jira first, then fix it (see [sdlc-description.md](sdlc-description.md), section 2).
+The pipeline creates it when a test fails on a pull request, or when the AI review asks for changes. The
+pull request that fixes a bug adds it to this list.
+
+| Bug | Story | Problem | Fix | Status |
+|---|---|---|---|---|
+| [SCRUM-114](https://steevessaillant.atlassian.net/browse/SCRUM-114) | [SCRUM-102](https://steevessaillant.atlassian.net/browse/SCRUM-102) | The job that opens the pull request could run a Jira script changed by AI, with the Jira token | The job goes back to `main` before it runs the script | Fixed, in review |
+| [SCRUM-115](https://steevessaillant.atlassian.net/browse/SCRUM-115) | [SCRUM-102](https://steevessaillant.atlassian.net/browse/SCRUM-102) | A story without acceptance criteria passed as "0 of 0 criteria proven" | `story-coverage.sh` fails, so no pull request is opened | Fixed, in review |
+| [SCRUM-116](https://steevessaillant.atlassian.net/browse/SCRUM-116) | [SCRUM-102](https://steevessaillant.atlassian.net/browse/SCRUM-102) | AI "proved" a document with a test that only looked for words in the README | AI is told not to write such a test. The criterion shows ⚠️ and the reviewer checks it | Fixed, in review |
+| [SCRUM-117](https://steevessaillant.atlassian.net/browse/SCRUM-117) | [SCRUM-102](https://steevessaillant.atlassian.net/browse/SCRUM-102) | Starting a story again reopened its finished subtasks | `jira.sh` leaves an issue that is **Terminé** as it is | Fixed, in review |
+| [SCRUM-118](https://steevessaillant.atlassian.net/browse/SCRUM-118) | [SCRUM-30](https://steevessaillant.atlassian.net/browse/SCRUM-30) | `prove-coverage-gate.sh` fails once the domain has a few tested lines, because it plants only one untested line. The gate itself works | To do, in its own pull request | Open |

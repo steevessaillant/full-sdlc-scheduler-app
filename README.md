@@ -11,6 +11,9 @@ test pyramid and the CI/CD pipeline (GitHub Actions). See [notes.md](notes.md).
 Latest results on `main`: [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) and
 [code coverage](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/).
 
+To have AI build a Jira story and open its pull request, run
+[`./scripts/run-full-cicd.sh SCRUM-15`](install.md#build-a-story-with-one-command).
+
 ## Documentation
 
 | Document | What it covers |
@@ -22,6 +25,7 @@ Latest results on `main`: [test report](https://steevessaillant.github.io/full-s
 | [docs/unit-test-standards.md](docs/unit-test-standards.md) | How we write unit tests, and the code coverage gate |
 | [plan.md](plan.md) | Current plan |
 | [todo.md](todo.md) | Short checklist of what is done and what comes next |
+| [bugs.md](bugs.md) | Every bug, with its story and its fix |
 | [coverage_improvement_plan.md](coverage_improvement_plan.md) | Plan for code coverage, functional coverage and mutation testing |
 | [business_rules_sources_list.md](business_rules_sources_list.md) | Where the business rules are written, for people and for the AI agent |
 | [Jira backlog snapshot](docs/requirements/jira-backlog-snapshot.md) | Epics and stories |
@@ -32,6 +36,7 @@ Latest results on `main`: [test report](https://steevessaillant.github.io/full-s
 - [ADR-001: Layered, multi-project solution](docs/design/adrs/ADR-001-layered-solution.md)
 - [ADR-002: Merge gate](docs/design/adrs/ADR-002-merge-gate.md)
 - [ADR-003: Test report](docs/design/adrs/ADR-003-test-report.md)
+- [ADR-004: One-command pipeline](docs/design/adrs/ADR-004-one-command-pipeline.md)
 
 **Non-functional requirements (drafts, not reviewed yet)**
 
@@ -76,4 +81,8 @@ Everything in this repository can be recreated or run from a script:
 | `scripts/coverage.sh` | Builds and opens the code coverage report, or checks the 80% gate |
 | `scripts/prove-coverage-gate.sh` | Proves that the coverage gate stops untested code |
 | `scripts/security-scan.sh` | Scans the packages for known vulnerabilities |
+| `scripts/run-full-cicd.sh` | Starts the pipeline that builds one Jira story, and follows it |
+| `scripts/story-coverage.sh` | Shows which acceptance criteria of a story are proven by a test (used by the pipeline) |
+| `scripts/failed-tests.sh` | Lists the tests that failed in the last run (used by the pipeline) |
+| `scripts/jira.sh` | Reads and updates Jira (used by the pipeline) |
 | `scripts/configure-github.sh` | Applies the GitHub settings (admin only) |

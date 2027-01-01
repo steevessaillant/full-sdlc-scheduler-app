@@ -60,6 +60,7 @@ In VS Code, choose **Terminal > Run Task**, then a task. Start with **Setup**.
 | **Test** | Runs unit, integration, then end-to-end tests | `scripts/test.sh` |
 | **Test report** | Opens one [Allure](docs/design/adrs/ADR-003-test-report.md) report for the tests you just ran. The pyramid is under **Report > Graphs** | `scripts/report.sh` |
 | **Coverage report** | Shows which lines the unit and integration tests ran, for C# and TypeScript | `scripts/coverage.sh` |
+| **Build a story** | Starts the [pipeline that builds a Jira story](#build-a-story-with-one-command) on GitHub | `scripts/run-full-cicd.sh` |
 
 If Setup reports a problem, it also prints the command that fixes it. Run Setup again after
 pulling changes that add or update packages.
@@ -105,7 +106,33 @@ cd src/scheduler-web; npm run dev
 
 Nothing to install: GitHub runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on its own machines.
 
-### When it runs
+### Build a story with one command
+
+In VS Code, choose **Terminal > Run Task > Build a story** and type the Jira key. Or in Git Bash:
+
+```bash
+./scripts/run-full-cicd.sh SCRUM-15
+```
+
+Without a key, it takes the next story **À faire** in the active sprint. It needs the
+[one-time setup](#one-time-setup) below. The script starts
+[`ai-developer.yml`](.github/workflows/ai-developer.yml) on GitHub and follows it. You can close
+the terminal: the run goes on. It ends in one of three ways:
+
+| Result | What you do |
+|---|---|
+| **Questions in Jira**: the story is not clear enough to build | Answer in a comment on the Jira issue, then run the command again |
+| **Pull request**: everything passed | Open it and click **Approve workflows to run**. Then [review and merge it](#see-a-run-approve-it-and-merge) as usual |
+| **Failure**: the story goes back to **À faire**, with a link to the run in a Jira comment. If a test failed, there is also a bug under the story | Read the log, then run the command again |
+
+**Functional coverage of the story** is in the pull request: each acceptance criterion, the test that
+proves it, and ✅ only if that test ran and passed. ⚠️ means that there is no test, as for a document:
+check it yourself. AI chooses the test, so check that it really proves the criterion. That is the
+point of your review.
+
+After the merge, [`jira-done.yml`](.github/workflows/jira-done.yml) moves the Jira issue to **Terminé**.
+
+### When the checks run
 
 | Event | What runs |
 |---|---|
@@ -147,8 +174,14 @@ winget install --id Anthropic.ClaudeCode --exact --source winget
    gh auth login
    ```
 
-2. In **Git Bash**, apply the repository settings: the branch rules on `main`, the reviewer, GitHub Pages,
-   and branch deletion after a merge. Run it again whenever the script changes.
+2. Create a [Jira API token](https://id.atlassian.com/manage-profile/security/api-tokens), which the
+   pipeline uses to read and move the stories. Choose **Create API token**, give it a name and an
+   expiry date, then copy it.
+
+3. In **Git Bash**, apply the repository settings: the branch rules on `main`, the reviewer, GitHub Pages,
+   branch deletion after a merge, and pull requests opened by the pipeline. The first time, it also asks
+   for `JIRA_EMAIL` (the address of your Atlassian account) and `JIRA_API_TOKEN`, and stores them as
+   GitHub secrets. Run it again whenever the script changes.
 
    ```bash
    ./scripts/configure-github.sh
@@ -156,20 +189,22 @@ winget install --id Anthropic.ClaudeCode --exact --source winget
 
    Once applied, a pull request can merge only if its branch or `main` contains the pipeline.
 
-3. Create a token for the AI review. This needs a paid Claude plan. Copy the token it prints, because it is not saved anywhere:
+4. Create a token for the AI developer and the AI review. This needs a paid Claude plan. Copy the token it prints, because it is not saved anywhere:
 
    ```powershell
    claude setup-token
    ```
 
-4. Store it on GitHub. Paste the token when asked, so it stays out of the command history:
+5. Store it on GitHub. Paste the token when asked, so it stays out of the command history:
 
    ```powershell
    gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo steevessaillant/full-sdlc-scheduler-app
    ```
 
-   The token lasts one year, then repeat steps 3 and 4. To use a Claude API key instead,
+   The token lasts one year, then repeat steps 4 and 5. To use a Claude API key instead,
    store it as `ANTHROPIC_API_KEY`.
+
+When the Jira token expires, create a new one and store it the same way, as `JIRA_API_TOKEN`.
 
 Never commit a token or paste it into an issue, a chat or a screenshot. This repository is public.
 
@@ -177,7 +212,8 @@ Never commit a token or paste it into an issue, a chat or a screenshot. This rep
 
 1. Open the pull request and look at the checks at the bottom, or open the
    [Actions tab](https://github.com/steevessaillant/full-sdlc-scheduler-app/actions).
-2. If a check fails, click it to read the log. Download **allure-report**, or
+2. If a check fails, click it to read the log. A failed test, or changes requested by the AI review, also
+   become a bug in Jira, under the story. Download **allure-report**, or
    **coverage-report** if the coverage gate failed, under **Artifacts** on the run's page. Unzip it
    and open `index.html`.
    To try again without a new commit, choose **Re-run jobs > Re-run failed jobs**.

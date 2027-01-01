@@ -26,6 +26,8 @@ of the work and the open decisions.
 | Coverage plan and list of sources | SCRUM-48 | 8 |
 | Unit test standards, code coverage report and 80% gate | SCRUM-30 | 9 |
 | Check on the shared test packages, owner as assignee | SCRUM-111 | 10 |
+| Plan changed: one command instead of every 2 hours | SCRUM-113 | 11 |
+| `run-full-cicd.sh` and the workflow that builds a story | SCRUM-102 | 12 |
 
 There is no business code yet: only the wiring, `/health/live` and a web page with a heading.
 The 17 tests cover those, the layer rules and the unit test standards.
@@ -42,7 +44,7 @@ Functional coverage is tested this way, one story at a time.
 
 Details: [coverage_improvement_plan.md](coverage_improvement_plan.md) (SCRUM-48).
 
-**Now:** SCRUM-102, `run-full-cicd.sh` and the GitHub Actions workflow it starts.
+**Now:** the first real run of `run-full-cicd.sh`, on SCRUM-11, then SCRUM-14, 15 and 16.
 
 **Sprint 1: the first feature**
 

@@ -7,8 +7,8 @@ Pipelines: GitHub Actions. This is a test-automation teaching project (see `note
 
 Sprint 1 "Walking skeleton" (goal: a tested, CI-built skeleton where a user can create and
 list appointments through the API, with the unit and integration test foundations in place):
-SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111 and 113.
-Done so far: SCRUM-12, 30, 35, 36, 40, 41, 42, 45, 47, 48 and 111. SCRUM-34 is in the next sprint.
+SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113 and 118.
+Done so far: SCRUM-12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 102, 111 and 113. SCRUM-34 is in the next sprint.
 Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110 and 112).
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
@@ -81,10 +81,12 @@ Details in `coverage_improvement_plan.md`.
 - SCRUM-55 (3) Warning when a source changes an approved requirement.
 - SCRUM-56 (3) A second AI checks that each acceptance criterion is proven by its test and met by the code.
 - SCRUM-57 (5) Another type of source, such as a URL or a PDF.
+- SCRUM-118 (1, bug) `prove-coverage-gate.sh` fails once the domain has a few tested lines (see [bugs.md](../../bugs.md)).
 
 ## E9 One-command pipeline (SCRUM-96)
 The owner starts the pipeline for one story. It builds the story if it is clear enough, or asks questions in Jira. The owner approves every merge.
 - SCRUM-102 (5) `run-full-cicd.sh` starts a GitHub Actions workflow: check the story, build and test it with AI, open a pull request that shows the test for each acceptance criterion.
+  Bugs fixed with it: SCRUM-114 to 117 (see [bugs.md](../../bugs.md)).
 - SCRUM-113 (1, task) Update the plan: one command instead of every 2 hours.
 - SCRUM-100 (5) Later, if needed: stricter readiness check.
 - SCRUM-101 (8) Later, if needed: one AI agent for the tests, another for the code.
