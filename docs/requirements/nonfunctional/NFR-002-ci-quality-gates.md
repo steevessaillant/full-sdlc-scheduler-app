@@ -28,8 +28,8 @@ ISO/IEC 25010 characteristic: Maintainability / Testability, Reliability. Jira: 
 6. The pipeline definition SHALL be recreatable by a script in `/scripts` (NFR-003).
 
 ## Current status
-PARTIAL. Requirements 1, 2, 5 and 6 are met (SCRUM-12, ADR-002); `scripts/configure-github.sh` recreates the branch rules. Requirement 4 is met for test results; coverage is collected and uploaded as raw data, without a readable report. Requirement 3, the 80% gate, is not built yet (SCRUM-30).
+BUILT. Requirements 1, 2, 5 and 6: SCRUM-12 and ADR-002; `scripts/configure-github.sh` recreates the branch rules. Requirements 3 and 4: SCRUM-30. The gate has nothing to measure in C# until the domain has code; `scripts/prove-coverage-gate.sh` shows that it works.
 
 ## Open questions
-- Which projects/namespaces count as "domain/services" for the 80% gate, and is it a per-stack or combined figure (C# and TypeScript)?
+- To confirm at the requirements sign-off: the 80% applies to unit tests only, to `Domain` and `Application` together, and to the web app separately.
 - No CI duration target is set; none is invented here.

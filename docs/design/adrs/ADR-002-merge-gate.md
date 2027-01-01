@@ -26,7 +26,7 @@ We will require two checks on `main`, both from `.github/workflows/ci.yml`.
 ```mermaid
 flowchart LR
     PR[Pull request] --> B[Build and lint]
-    B --> U[Unit] --> I[Integration] --> E[End-to-end] --> R[Test report]
+    B --> U[Unit and<br/>coverage gate] --> I[Integration] --> E[End-to-end] --> R[Test report]
     B --> A[AI review]
     PR --> C[CVE scan]
     PR --> Q[CodeQL]
@@ -54,4 +54,5 @@ flowchart LR
 - The agent can be wrong. Re-run its job or fix the finding; there is no bypass.
 - Pull requests from forks cannot pass, because GitHub withholds secrets from them.
 - The agent needs a Claude credential and uses its quota on every push.
-- There is no coverage threshold yet, because the domain has no code to measure.
+- The unit job also fails when unit tests cover less than 80% of the lines (added with SCRUM-30,
+  see [unit test standards](../../unit-test-standards.md)). The domain has no code to measure yet.

@@ -59,6 +59,7 @@ In VS Code, choose **Terminal > Run Task**, then a task. Start with **Setup**.
 | **Build** | Builds and lints everything | `scripts/build.sh` |
 | **Test** | Runs unit, integration, then end-to-end tests | `scripts/test.sh` |
 | **Test report** | Opens one [Allure](docs/design/adrs/ADR-003-test-report.md) report for the tests you just ran. The pyramid is under **Report > Graphs** | `scripts/report.sh` |
+| **Coverage report** | Shows which lines the unit and integration tests ran, for C# and TypeScript | `scripts/coverage.sh` |
 
 If Setup reports a problem, it also prints the command that fixes it. Run Setup again after
 pulling changes that add or update packages.
@@ -71,6 +72,8 @@ The pipeline uses the same scripts. To run one in a terminal, use **Git Bash**:
 | Script | What it does |
 |---|---|
 | `./scripts/test.sh unit` | Runs one layer: `unit`, `integration` or `e2e` |
+| `./scripts/coverage.sh gate` | Checks that the unit tests cover at least [80% of the lines](docs/unit-test-standards.md#code-coverage) |
+| `./scripts/prove-coverage-gate.sh` | Shows that the gate stops untested code |
 | `./scripts/security-scan.sh` | Looks for known vulnerabilities in the NuGet and npm packages |
 
 ### 5. Run the application
@@ -114,7 +117,10 @@ Nothing to install: GitHub runs [`.github/workflows/ci.yml`](.github/workflows/c
 
 1. **Build and lint**
 2. **Unit**, then **integration**, then **end-to-end tests**. Each layer runs only if the previous one passed.
-3. **Test report** for all layers. Runs on `main` also [publish it](https://steevessaillant.github.io/full-sdlc-scheduler-app/).
+   The unit tests must also cover at least 80% of the lines.
+3. **Reports** for all layers: tests and code coverage. Runs on `main` also publish the
+   [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) and the
+   [coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/).
 4. **CVE scan** of the packages, and **CodeQL** on our own code.
 5. **AI review**, which comments on the pull request.
 6. **Quality gate**, which passes only if all of the above passed.
@@ -171,8 +177,9 @@ Never commit a token or paste it into an issue, a chat or a screenshot. This rep
 
 1. Open the pull request and look at the checks at the bottom, or open the
    [Actions tab](https://github.com/steevessaillant/full-sdlc-scheduler-app/actions).
-2. If a check fails, click it to read the log. Download **allure-report** under
-   **Artifacts** on the run's page, unzip it and open `index.html`.
+2. If a check fails, click it to read the log. Download **allure-report**, or
+   **coverage-report** if the coverage gate failed, under **Artifacts** on the run's page. Unzip it
+   and open `index.html`.
    To try again without a new commit, choose **Re-run jobs > Re-run failed jobs**.
 3. When the quality gate is green, the run waits. On the run's page, click **Review deployments**,
    tick **human-review**, and click **Approve and deploy**. Nothing is deployed; that is GitHub's
