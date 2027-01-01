@@ -15,7 +15,7 @@ defaults:
 jobs:
   done:
     name: Move the Jira issue to Terminé
-    if: github.event.pull_request.merged
+    if: github.event.pull_request.merged && startsWith(github.event.pull_request.title, 'SCRUM-')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:

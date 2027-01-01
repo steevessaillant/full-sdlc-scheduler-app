@@ -44,6 +44,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
+      - name: Test the pipeline scripts
+        run: node --test tests/scripts/*.test.mjs
       - run: ./scripts/test.sh unit
       - name: Coverage gate (80%)
         run: ./scripts/coverage.sh gate
@@ -273,7 +275,9 @@ jobs:
   # ---- A failed test, or changes requested by the AI review, become a Jira bug under the story ----
   report-bugs:
     name: Create Jira bugs
-    if: always() && github.event_name == 'pull_request' && contains(needs.*.result, 'failure')
+    if: >-
+      always() && contains(needs.*.result, 'failure') && github.event_name == 'pull_request' &&
+      startsWith(github.event.pull_request.title, 'SCRUM-')
     needs: [unit, integration, e2e, ai-review]
     runs-on: ubuntu-latest
     timeout-minutes: 5

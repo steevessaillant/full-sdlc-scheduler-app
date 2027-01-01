@@ -13,6 +13,13 @@ on:
 permissions:
   contents: read
 
+# These files decide whether the checks pass, so AI cannot change them.
+env:
+  PROTECTED: >-
+    .github .config global.json Directory.Build.props tests/Directory.Build.props
+    src/scheduler-web/vite.config.ts tests/e2e/playwright.config.ts
+    scripts/build.sh scripts/test.sh scripts/coverage.sh scripts/story-coverage.sh scripts/failed-tests.sh scripts/jira.sh
+
 # One story at a time.
 concurrency:
   group: ai-developer
@@ -62,7 +69,8 @@ jobs:
             document that can be written from the repository. It is not ready if it needs:
             - a business rule or a decision that the story, its comments and the documents do not give;
             - work from another story that is not in the code yet;
-            - a person's sign-off, a credential, or a change in .github/, which this pipeline cannot make.
+            - a person's sign-off or a credential, which this pipeline does not have;
+            - a change in one of these files, which this pipeline refuses: ${{ env.PROTECTED }}
 
             Do not ask about details that a good developer decides alone, or that the documents settle.
             If it is not ready, write short and precise questions that the product owner can answer in
@@ -146,7 +154,9 @@ jobs:
             4. Run ./scripts/build.sh, ./scripts/test.sh and ./scripts/coverage.sh gate, and fix what
                fails, until all three pass. Never weaken, skip or delete a test or a gate to get there.
 
-            Do not change .github/. Do not guess a business rule: leave that criterion without a test and
+            Do not change these files, or the run fails: ${{ env.PROTECTED }}
+
+            Do not guess a business rule: leave that criterion without a test and
             explain it in "note". If you find a bug that this story does not cover, do not fix it: describe
             it in "summary", so that it first gets its own Jira bug.
 
@@ -162,6 +172,18 @@ jobs:
             --permission-mode acceptEdits
             --allowedTools "Read,Grep,Glob,Edit,Write,Bash(./scripts/*),Bash(dotnet *),Bash(npm *),Bash(npx *),Bash(docker *),Bash(git status *),Bash(git diff *)"
             --json-schema '{"type":"object","properties":{"title":{"type":"string"},"summary":{"type":"string"},"criteria":{"type":"array","items":{"type":"object","properties":{"criterion":{"type":"string"},"test":{"type":"string"},"note":{"type":"string"}},"required":["criterion","test","note"],"additionalProperties":false}}},"required":["title","summary","criteria"],"additionalProperties":false}'
+      # Before the checks, so that the pull request contains exactly what AI wrote.
+      - name: Save the change, unless it touches a protected file
+        env:
+          RESULT: ${{ runner.temp }}/result
+        run: |
+          mkdir "$RESULT"
+          git add --all
+          read -ra files <<<"$PROTECTED"
+          touched=$(git diff --cached --name-only -- "${files[@]}")
+          if [ -n "$touched" ]; then echo "::error::AI changed a protected file: ${touched//$'\n'/, }"; exit 1; fi
+          if git diff --cached --quiet; then echo "::error::AI changed nothing."; exit 1; fi
+          git diff --cached --binary >"$RESULT/change.patch"
       - run: ./scripts/build.sh
       - run: ./scripts/test.sh
         id: test
@@ -169,30 +191,19 @@ jobs:
         id: failed
         if: failure() && steps.test.outcome == 'failure'
         run: |
-          {
-            echo 'tests<<END_OF_TESTS'
-            ./scripts/failed-tests.sh
-            echo END_OF_TESTS
-          } | tee -a "$GITHUB_OUTPUT"
+          end=$(uuidgen) # random, so that a test name cannot end the list early
+          { echo "tests<<$end"; ./scripts/failed-tests.sh; echo "$end"; } | tee -a "$GITHUB_OUTPUT"
       - name: Coverage gate (80%)
         run: ./scripts/coverage.sh gate
       - name: Functional coverage of the story
         env:
+          KEY: ${{ needs.check.outputs.key }}
           ANSWER: ${{ steps.ai.outputs.structured_output }}
           RESULT: ${{ runner.temp }}/result
         run: |
-          mkdir "$RESULT"
-          jq -e .criteria <<<"$ANSWER" | ./scripts/story-coverage.sh | tee "$RESULT/coverage.md" "$GITHUB_STEP_SUMMARY"
+          jq -e .criteria <<<"$ANSWER" | ./scripts/story-coverage.sh "$KEY" | tee "$RESULT/coverage.md" "$GITHUB_STEP_SUMMARY"
           jq -r .title <<<"$ANSWER" | head -n 1 >"$RESULT/title.txt"
           jq -r .summary <<<"$ANSWER" >"$RESULT/summary.md"
-      - name: Save the change
-        env:
-          RESULT: ${{ runner.temp }}/result
-        run: |
-          git add --all
-          if git diff --cached --quiet; then echo "::error::AI changed nothing."; exit 1; fi
-          if ! git diff --cached --quiet -- .github; then echo "::error::AI changed .github/, which is not allowed."; exit 1; fi
-          git diff --cached --binary >"$RESULT/change.patch"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: result

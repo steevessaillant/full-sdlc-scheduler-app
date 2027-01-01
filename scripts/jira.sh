@@ -33,13 +33,22 @@ next() {
       (.fields.comment.comments[] | "**\(.author.displayName), \(.created[:10]):** \(.body)\n")'
 }
 
-# An issue that is Terminé stays Terminé.
+# An issue that is Terminé stays Terminé. An issue with a subtask that is not even in review cannot
+# become Terminé: a comment says which subtask is open.
 move() {
-  local issue status subtask transition
+  local issue status open subtask transition
   issue=$(api GET "issue/$1?fields=status,subtasks")
-  for subtask in $(jq -r '.fields.subtasks[].key' <<<"$issue"); do move "$subtask" "$2"; done
   status=$(jq -r .fields.status.name <<<"$issue")
   if [ "$status" = "$2" ] || [ "$status" = "Terminé" ]; then return; fi
+  if [ "$2" = "Terminé" ]; then
+    open=$(jq -r '[.fields.subtasks[] | select(.fields.status.name | IN("En cours de revue", "Terminé") | not) | .key] | join(", ")' <<<"$issue")
+    if [ -n "$open" ]; then
+      comment "$1" <<<"Merged, but not closed: these subtasks are still open: $open."
+      echo "::warning::$1 stays open, because of $open."
+      return
+    fi
+  fi
+  for subtask in $(jq -r '.fields.subtasks[].key' <<<"$issue"); do move "$subtask" "$2"; done
 
   transition=$(api GET "issue/$1/transitions" |
     jq --arg to "$2" '[.transitions[] | select(.to.name == $to)][0] // error("no transition to \($to)") | {transition: {id}}')
