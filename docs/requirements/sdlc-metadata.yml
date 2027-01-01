@@ -11,10 +11,11 @@ sdlc:
     key_features: "Calendar month/week/day views; create/edit/cancel appointments; double-booking prevention; resources CRUD; recurrence; reminders; JWT sign-in; iCalendar export; test pyramid with CI/CD"
   phases:
     prepare:
-      status: "pending"
+      status: "completed"
+      evidence: "CLAUDE.md gate VERDICT: PASS 2027-01-01"
       agents:
-        explorer: { status: "pending" }
-        claude_md: { status: "pending" }
+        explorer: { status: "completed" }
+        claude_md: { status: "completed" }
     define:
       status: "pending"
       agents:
@@ -71,3 +72,6 @@ sdlc:
     functional: 0
     nonfunctional: 0
     user_stories: 0
+  runtime:
+    gate_log:
+      - "2027-01-01 prepare sdlc-prepare-claude-md PASS -- CLAUDE.md has build/test commands and architecture overview"
