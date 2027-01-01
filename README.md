@@ -1,24 +1,36 @@
 # full-sdlc-scheduler-app
 
-An appointment scheduler (React + TypeScript, C# ASP.NET Core 8 API, SQL Server) built as a
+An appointment scheduler (React + TypeScript, C# ASP.NET Core API on .NET 10, SQL Server) built as a
 **teaching project for test automation**. The app is only a vehicle: the emphasis is the
 test pyramid and the CI/CD pipeline (GitHub Actions). See [notes.md](notes.md).
 
-## Clone locally (Windows)
+## Start here
 
-The project lives at `C:\sources\ai\agentic\full-ci-cd\example\ghactions`:
+[install.md](install.md) explains how to run the project on Windows and how the pipeline runs on GitHub.
 
-```powershell
-git clone https://github.com/steevessaillant/full-sdlc-scheduler-app C:\sources\ai\agentic\full-ci-cd\example\ghactions
-cd C:\sources\ai\agentic\full-ci-cd\example\ghactions
-```
+## Documentation
 
-## Prerequisites
+| Document | What it covers |
+|---|---|
+| [install.md](install.md) | Windows installation, GitHub runs and their setup |
+| [notes.md](notes.md) | What this project teaches |
+| [sdlc-description.md](sdlc-description.md) | How we work: Jira, pull requests, review, definition of done |
+| [agentic-sdlc_sdlc_explained.md](agentic-sdlc_sdlc_explained.md) | The SDLC phases, and how requirements map to epics, stories and tests |
+| [plan.md](plan.md) | Current plan |
+| [Jira backlog snapshot](docs/requirements/jira-backlog-snapshot.md) | Epics and stories |
+| [CLAUDE.md](CLAUDE.md) | Instructions for Claude Code |
 
-- .NET SDK 10.0.400 or later (required by C# Dev Kit)
-- Node 22
-- Docker (planned: SQL Server and integration tests)
-- Git Bash or WSL to run the bash scripts in `scripts/`
+**Design decisions**
+
+- [ADR-001: Layered, multi-project solution](docs/design/adrs/ADR-001-layered-solution.md)
+- [ADR-002: Merge gate](docs/design/adrs/ADR-002-merge-gate.md)
+
+**Non-functional requirements (drafts, not reviewed yet)**
+
+- [NFR-001: Testability and the test pyramid](docs/requirements/nonfunctional/NFR-001-testability-test-pyramid.md)
+- [NFR-002: CI quality gates](docs/requirements/nonfunctional/NFR-002-ci-quality-gates.md)
+- [NFR-003: Reproducibility](docs/requirements/nonfunctional/NFR-003-reproducibility-scripted.md)
+- [NFR-004: Security and isolation](docs/requirements/nonfunctional/NFR-004-security-auth-isolation.md)
 
 ## Solution layout
 
@@ -41,65 +53,14 @@ tests/
   e2e                         Playwright + TypeScript
 ```
 
-The reasons are in [ADR-001](docs/design/adrs/ADR-001-layered-solution.md).
+## Scripts
 
-## Build and test
+Everything in this repository can be recreated or run from a script:
 
-```bash
-dotnet build
-```
-
-Once per machine, install the browser for the end-to-end tests:
-
-```bash
-(cd tests/e2e && npm ci && npx playwright install chromium)
-```
-
-Run every test layer in pyramid order:
-
-```bash
-./scripts/test.sh
-```
-
-Scan the dependencies for known vulnerabilities:
-
-```bash
-./scripts/security-scan.sh
-```
-
-## Pipeline and merge gate
-
-Every pull request runs `.github/workflows/ci.yml`. `main` accepts a merge only when both gates pass:
-
-1. **Quality gate:** build and lint, unit, integration and end-to-end tests, CVE scan, CodeQL, and the AI review.
-2. **Human approval:** the pipeline then pauses until the reviewer (`steevessaillant`) approves the run. A new push needs a new approval.
-
-GitHub deletes the branch after the merge. The reasons are in [ADR-002](docs/design/adrs/ADR-002-merge-gate.md).
-
-### One-time setup (repository admin)
-
-1. Sign in with `gh auth login`, then apply the repository settings:
-
-   ```bash
-   ./scripts/configure-github.sh
-   ```
-
-2. Create a token for the review agent. This uses a Claude Pro or Max subscription:
-
-   ```bash
-   claude setup-token
-   ```
-
-3. Store it. The command prompts for the value, so the token stays out of the shell history:
-
-   ```bash
-   gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo steevessaillant/full-sdlc-scheduler-app
-   ```
-
-To pay per use with an API key instead, store it as `ANTHROPIC_API_KEY`.
-
-## Recreate the layout
-
-```bash
-./scripts/scaffold.sh
-```
+| Script | What it does |
+|---|---|
+| `scripts/scaffold.sh` | Recreates the solution layout |
+| `scripts/build.sh` | Builds and lints everything |
+| `scripts/test.sh` | Runs the tests in pyramid order |
+| `scripts/security-scan.sh` | Scans the packages for known vulnerabilities |
+| `scripts/configure-github.sh` | Applies the GitHub settings (admin only) |
