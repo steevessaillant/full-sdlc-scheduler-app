@@ -21,4 +21,16 @@ public class UnitTestStandardsTests
     [InlineData("Scheduler.Application.UnitTests")]
     public void Unit_tests_add_no_package_except_the_one_for_fakes(string project) =>
         ProjectFiles.References("tests", project, "PackageReference").Should().BeSubsetOf(["NSubstitute"]);
+
+    [Fact]
+    public void Every_test_project_shares_only_test_tools() =>
+        ProjectFiles.SharedTestPackages().Should().BeSubsetOf(
+        [
+            "Microsoft.NET.Test.Sdk",
+            "xunit",
+            "xunit.runner.visualstudio",
+            "coverlet.collector",
+            "Allure.Xunit",
+            "AwesomeAssertions",
+        ]);
 }

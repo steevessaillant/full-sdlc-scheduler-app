@@ -20,15 +20,14 @@ We build the first feature by hand, step by step. Then we automate the steps tha
 
 - [x] **You:** give the go for this list
 - [x] **Claude:** reshape the work in Jira: first feature only, epic "Self-running pipeline" (SCRUM-96)
-- [ ] **You:** invite `ai_auto_user` to Jira
-- [ ] **Claude:** assign every issue, finished ones included: `ai_auto_user` by default, you for your own work
+- [x] **Claude:** assign every Jira issue to you, finished ones included
 
 ## 2. Sprint 1: coverage
 
 Details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
 
 - [x] **Claude:** readable code coverage and the 80% gate (SCRUM-30)
-- [ ] **You:** review and merge the pull request (SCRUM-30)
+- [x] **You:** review and merge the pull request (SCRUM-30)
 - [ ] **Claude:** requirements catalogue and its check (SCRUM-50)
 - [ ] **Claude:** requirements of the first feature (SCRUM-37)
 - [ ] **You:** sign off these requirements
@@ -100,4 +99,5 @@ Create and list appointments, through the API only. The screens come later.
 | Allure report on GitHub Pages | SCRUM-42 | [6](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/6) |
 | All documents updated | SCRUM-47 | [7](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/7) |
 | Coverage plan and list of sources | SCRUM-48 | [8](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/8) |
+| Code coverage report and 80% gate | SCRUM-30 | [9](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/9) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |

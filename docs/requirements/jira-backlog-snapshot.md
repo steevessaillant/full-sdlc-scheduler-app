@@ -7,9 +7,9 @@ Pipelines: GitHub Actions. This is a test-automation teaching project (see `note
 
 Sprint 1 "Walking skeleton" (goal: a tested, CI-built skeleton where a user can create and
 list appointments through the API, with the unit and integration test foundations in place):
-SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47 and 48.
-Done so far: SCRUM-12, 35, 36, 40, 41, 42, 45, 47 and 48. SCRUM-34 is in the next sprint.
-Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95 and 104 to 110).
+SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48 and 111.
+Done so far: SCRUM-12, 30, 35, 36, 40, 41, 42, 45, 47 and 48. SCRUM-34 is in the next sprint.
+Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110 and 112).
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
 - SCRUM-11 (5) Solution skeleton: layered .NET 10 solution, web app and test projects (SCRUM-40, done); EF Core on SQL Server without migrations; the database project publishes to an empty server; `docker compose up` starts db, api, web; `install.md`.
@@ -56,6 +56,7 @@ Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95 
 
 ## E6 Quality & test pyramid (SCRUM-10)
 - SCRUM-30 (5) Unit test standards: xUnit + AwesomeAssertions + NSubstitute for C#, Vitest for TS; no I/O in unit tests; readable code coverage report; CI fails under 80% line coverage of Domain and Application, or of the web app's logic; documented mix about 70% unit, 20% integration, 10% E2E.
+- SCRUM-111 (1, task) Follow-up to SCRUM-30: check the shared test packages, and make the owner the assignee.
 - SCRUM-31 (5) API integration tests: WebApplicationFactory + Testcontainers (SQL Server); each endpoint happy path, validation errors, 404, 409; DB reset between tests.
 - SCRUM-32 (3) React component tests: Testing Library + Vitest + MSW; forms, calendar, error and empty states; query by role/label.
 - SCRUM-33 (5) Playwright E2E: 5-8 journeys (sign in, create, edit, cancel, double-booking rejected, recurring series); run in CI against docker compose stack; traces only on failure; no retries, condition-based waits.

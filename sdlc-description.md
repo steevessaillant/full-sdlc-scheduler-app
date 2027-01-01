@@ -20,7 +20,7 @@ subject (see `notes.md`). The SDLC phases and artifacts are explained in
 7. **One pull request per story**, with its tests and its documents.
 8. **Every story has an "Update docs" subtask**, for the README and the other documents it affects.
 9. **A ticket is not resolved while one of its subtasks is open.**
-10. **Every issue has an assignee**: the AI user by default, or the owner for the owner's own work.
+10. **Every issue has an assignee**: the owner, even when an AI agent does the work.
 
 ### The one exemption
 
