@@ -44,9 +44,13 @@ flowchart TD
 
 - The workflow runs the build, the tests and the gate again itself, after the AI has finished.
 - The AI names the test for each criterion. A script, `story-coverage.sh`, looks that test up in the
-  results and marks the criterion as proven only if the test ran and passed.
-- A change in `.github/` is refused, so the AI cannot change the pipeline.
-- `jira-done.yml` moves the issue and its subtasks to Terminé after the merge.
+  results and marks the criterion as proven only if the test carries the story's key, ran and passed.
+- The files that decide whether the checks pass are protected: the workflows, the build, test and
+  coverage scripts, and their settings. The run fails if the AI changes one of them. The list is at the
+  top of `ai-developer.yml`.
+- `jira-done.yml` moves the issue and its subtasks to Terminé after the merge. If a subtask is not even in
+  review, such as a bug nobody fixed, the issue stays open and a comment names it.
+- `tests/scripts` tests these scripts against an imitation of Jira, in CI.
 
 ## Consequences
 - Nothing can merge without the owner. The pull request goes through the merge gate like any other.
@@ -54,5 +58,8 @@ flowchart TD
   **Approve workflows to run**. Avoiding this click would need another token with write access.
 - A passing test is not always the right test. The reviewer still checks that it proves its criterion.
 - A criterion that no test can prove, such as a document, shows ⚠️: the reviewer checks it.
-- Stories that change the workflows or need a sign-off are still built by hand.
+- The AI could still write a weak test or change an existing one. The AI review and the owner look for that.
+- GitHub has one setting for letting workflows open and approve pull requests. It gives no way around the
+  merge gate, which relies on the checks and on the protected environment, not on approvals.
+- Stories that change a protected file or need a sign-off are still built by hand.
 - Each run uses the quota of the Claude credential.

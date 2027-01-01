@@ -37,6 +37,7 @@ Run from the repo root unless stated:
 - Test report (Allure, after the tests): `./scripts/report.sh`
 - Build a Jira story on GitHub (the owner starts it): `./scripts/run-full-cicd.sh SCRUM-<n>`
 - Code coverage report: `./scripts/coverage.sh`; 80% gate, as CI runs it: `./scripts/coverage.sh gate`
+- Tests of the pipeline scripts (Linux; needs jq): `node --test tests/scripts/*.test.mjs`
 - Single C# test: `dotnet test tests/<project> --filter "FullyQualifiedName~TestName"`
 - Run the API: `dotnet run --project src/Scheduler.Api` (http://localhost:5214/swagger)
 - Run the worker: `dotnet run --project src/Scheduler.Worker`

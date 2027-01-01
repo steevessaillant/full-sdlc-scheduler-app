@@ -86,7 +86,7 @@ Details in `coverage_improvement_plan.md`.
 ## E9 One-command pipeline (SCRUM-96)
 The owner starts the pipeline for one story. It builds the story if it is clear enough, or asks questions in Jira. The owner approves every merge.
 - SCRUM-102 (5) `run-full-cicd.sh` starts a GitHub Actions workflow: check the story, build and test it with AI, open a pull request that shows the test for each acceptance criterion.
-  Bugs fixed with it: SCRUM-114 to 117 (see [bugs.md](../../bugs.md)).
+  Bugs fixed with it: SCRUM-114 to 117 and 120 to 122 (see [bugs.md](../../bugs.md)).
 - SCRUM-113 (1, task) Update the plan: one command instead of every 2 hours.
 - SCRUM-100 (5) Later, if needed: stricter readiness check.
 - SCRUM-101 (8) Later, if needed: one AI agent for the tests, another for the code.

@@ -64,6 +64,7 @@ tests/
   Scheduler.ArchitectureTests
   Scheduler.Api.IntegrationTests
   e2e                         Playwright + TypeScript
+  scripts                     Tests of the pipeline scripts
   report                      Allure Report settings
 ```
 
