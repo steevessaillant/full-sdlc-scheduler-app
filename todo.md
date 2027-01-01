@@ -21,7 +21,7 @@ Jira holds the details and the official status; this is the short list.
 
 - [x] **Claude:** setup script, shared Node version and VS Code tasks (SCRUM-45)
 - [x] **You:** install Node 22, try Setup and Test on your PC, then review and merge the pull request (SCRUM-45)
-- [ ] **You:** close Sprint 0 and start Sprint 1 in Jira
+- [x] **Claude:** close Sprint 0 and start Sprint 1 in Jira
 - [x] **Claude:** add Allure Report for all three test tools, with the pyramid layers and links to Jira (SCRUM-42)
 - [x] **You:** run the tests and the report on your PC (SCRUM-42)
 - [x] **You:** turn on GitHub Pages for the published report (SCRUM-42)
