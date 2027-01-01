@@ -61,6 +61,12 @@ Rules:
 - **A story or task is never moved to Terminé by its author** without a merged PR
   (the only exception is SCRUM-35).
 - An issue moves to **Terminé** only after all its subtasks, "Update docs" included.
+- **A bug is created in Jira before it is fixed**, with the label `bug`, the problem, how to reproduce
+  it and what is expected. It is linked to its story and listed in [bugs.md](bugs.md), until Xray is
+  added to Jira. A bug in the story being built is a subtask of that story and is fixed in its pull
+  request. A bug in merged code is a task linked to the story, with its own pull request.
+  The pipeline creates the bug itself when a test fails on a pull request, or when the AI review asks
+  for changes.
 - Every issue has a parent epic, story points (stories), acceptance criteria and an assignee. Work
   discovered along the way becomes a new Jira issue, not a hidden extra in a pull request.
 
@@ -80,6 +86,10 @@ Rules:
   - Target branch: `main`.
 - **Merge**: squash merge once the review is approved and CI is green; delete the branch.
   Then move the Jira issue to **Terminé**.
+
+The owner can have AI do all of this, up to the pull request, for one story with
+`./scripts/run-full-cicd.sh SCRUM-<n>` ([ADR-004](docs/design/adrs/ADR-004-one-command-pipeline.md)).
+The review and the merge stay the same.
 
 The life of one change, from Jira issue to merge:
 

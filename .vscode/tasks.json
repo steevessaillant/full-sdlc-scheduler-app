@@ -47,6 +47,22 @@
       "args": ["scripts/coverage.sh"],
       "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
       "problemMatcher": []
+    },
+    {
+      "label": "Build a story",
+      "detail": "Start the pipeline on GitHub: AI builds one Jira story and opens a pull request",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/run-full-cicd.sh", "${input:story}"],
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "story",
+      "type": "promptString",
+      "description": "Jira key, such as SCRUM-15. Leave empty for the next story in the sprint"
     }
   ]
 }

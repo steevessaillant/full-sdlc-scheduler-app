@@ -44,6 +44,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
+      - name: Test the pipeline scripts
+        run: node --test tests/scripts/*.test.mjs
       - run: ./scripts/test.sh unit
       - name: Coverage gate (80%)
         run: ./scripts/coverage.sh gate
@@ -216,6 +218,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+    outputs:
+      review: ${{ steps.review.outputs.structured_output }}
     steps:
       - name: Check that the Claude credential is configured
         env:
@@ -232,6 +236,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ github.token }}
+          allowed_bots: github-actions # opens the pull requests of ai-developer.yml
           prompt: |
             Review pull request ${{ github.event.pull_request.number }} of ${{ github.repository }}.
             You are the first reviewer; a person decides after you. Do not change any files.
@@ -266,6 +271,47 @@ jobs:
           fi
           jq -r '"## AI review: \(.verdict)\n\n\(.summary)"' <<<"$REVIEW" | tee "$GITHUB_STEP_SUMMARY" | gh pr comment "$PR" --body-file -
           [ "$verdict" = "approved" ]
+
+  # ---- A failed test, or changes requested by the AI review, become a Jira bug under the story ----
+  report-bugs:
+    name: Create Jira bugs
+    if: >-
+      always() && contains(needs.*.result, 'failure') && github.event_name == 'pull_request' &&
+      startsWith(github.event.pull_request.title, 'SCRUM-')
+    needs: [unit, integration, e2e, ai-review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main # this job has the Jira token, so it never runs a script from the pull request
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: '{unit-test,integration-test,e2e-allure}-results'
+          path: TestResults
+          merge-multiple: true
+      - name: Create the bugs, or add a comment if they are already open
+        if: env.JIRA_API_TOKEN != '' # skipped until configure-github.sh has stored the token
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REVIEW: ${{ needs.ai-review.outputs.review }}
+        shell: bash
+        run: |
+          key=$(grep -oE '^SCRUM-[0-9]+' <<<"$TITLE")
+          failed=$(./scripts/failed-tests.sh)
+          if [ -n "$failed" ]; then
+            printf 'These tests failed:\n\n%s\n\nRun: %s\n' "$failed" "$RUN" |
+              ./scripts/jira.sh bug "$key" "Bug: tests fail on pull request $PR"
+          fi
+          if [ "$(jq -r .verdict <<<"$REVIEW")" = changes_requested ]; then
+            jq -r --arg run "$RUN" '"\(.summary)\n\nRun: \($run)"' <<<"$REVIEW" |
+              ./scripts/jira.sh bug "$key" "Bug: the AI review asks for changes on pull request $PR"
+          fi
 
   # ---- Gates: these two are the required checks on main ----
   quality-gate:

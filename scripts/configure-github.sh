@@ -25,6 +25,19 @@ gh api -X PUT "repos/$REPO/environments/human-review" --silent --input - <<JSON
 }
 JSON
 
+echo "Letting the AI developer workflow open pull requests"
+gh api -X PUT "repos/$REPO/actions/permissions/workflow" --silent \
+  -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+
+# Asked only once. To replace one later: gh secret set NAME --repo REPO
+secrets=$(gh secret list --repo "$REPO" --json name --jq '.[].name')
+for name in JIRA_EMAIL JIRA_API_TOKEN; do
+  if grep -qx "$name" <<<"$secrets"; then continue; fi
+  read -rsp "$name (hidden while you paste it, then Enter): " value
+  echo
+  printf %s "$value" | gh secret set "$name" --repo "$REPO"
+done
+
 echo "Publishing the test report with GitHub Pages"
 if gh api "repos/$REPO/pages" --silent 2>/dev/null; then method=PUT; else method=POST; fi
 gh api -X "$method" "repos/$REPO/pages" --silent -f build_type=workflow

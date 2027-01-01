@@ -43,8 +43,11 @@ flowchart LR
   runs weekly, because vulnerabilities are published after code is merged.
 - **CodeQL** looks for vulnerabilities in our own code. Branch rules block High or Critical alerts.
 - **AI review** comments on the pull request and blocks the merge if it requests changes.
+- **Jira bugs:** if a test fails or the AI review requests changes, the pipeline creates a bug under the
+  story, or adds a comment if that bug is still open (added with SCRUM-102).
 - **Human approval** uses the protected `human-review` environment, which a sole maintainer can
-  approve. When a second maintainer joins, require an approving review instead.
+  approve. When a second maintainer joins, require an approving review instead, and check then that a
+  workflow cannot give it: workflows may open and approve pull requests since ADR-004.
 - Third-party actions are pinned to a commit, so a moved tag cannot change what runs.
 - `scripts/configure-github.sh` applies the repository settings.
 

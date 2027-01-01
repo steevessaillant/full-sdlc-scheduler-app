@@ -6,7 +6,8 @@ Jira holds the details and the official status; this is the short list.
 **You** = Steeves, **Claude** = Claude Code.
 
 **Rules:** one pull request per story. Every story has an assignee and an "Update docs" subtask, and a
-ticket is not closed while a subtask is open.
+ticket is not closed while a subtask is open. A bug is created in Jira before it is fixed
+([bugs.md](bugs.md)).
 
 ## The goal
 
@@ -22,9 +23,14 @@ This is how we test functional coverage: one story at a time. We keep it simple,
 - [x] **You:** give the go for this list
 - [x] **Claude:** reshape the work in Jira: first feature only, epic "One-command pipeline" (SCRUM-96)
 - [x] **Claude:** assign every Jira issue to you, finished ones included
-- [ ] **Claude:** `run-full-cicd.sh` and the GitHub Actions workflow it starts (SCRUM-102)
-- [ ] **You:** create a Jira API token, which the pipeline needs to read and update the stories (SCRUM-102)
-- [ ] **You:** run it on one story, then check its functional coverage in the pull request
+- [x] **Claude:** `run-full-cicd.sh` and the GitHub Actions workflow it starts (SCRUM-102)
+- [ ] **You:** review and merge the pull requests of SCRUM-113, then SCRUM-102
+- [ ] **You:** create a Jira API token, then run `configure-github.sh` once
+      ([install.md](install.md#one-time-setup), steps 2 and 3)
+- [ ] **You:** run `./scripts/run-full-cicd.sh SCRUM-11`, and answer its questions in Jira if it has any
+- [ ] **You:** check the functional coverage of the story in its pull request, then merge it
+- [ ] **You and Claude:** fix what the first run shows, then the same with SCRUM-14, 15 and 16
+- [ ] **Claude:** bug in `prove-coverage-gate.sh` (SCRUM-118), before SCRUM-14 is merged
 
 ## 2. Sprint 1: coverage
 
@@ -78,6 +84,7 @@ Create and list appointments, through the API only. The screens come later.
 - [ ] CVE scan fails when the vulnerability source cannot be reached (SCRUM-99)
 - [ ] AI review looks up current library docs with Context7 (SCRUM-44)
 - [ ] Other types of source: URL, PDF, SharePoint (SCRUM-57)
+- [ ] Add Xray to Jira, to replace `bugs.md`
 - [ ] Deploy to a cloud from a fork (SCRUM-94)
 
 ## Your decisions
@@ -105,4 +112,6 @@ Create and list appointments, through the API only. The screens come later.
 | Coverage plan and list of sources | SCRUM-48 | [8](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/8) |
 | Code coverage report and 80% gate | SCRUM-30 | [9](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/9) |
 | Check on the shared test packages, you as the assignee | SCRUM-111 | [10](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/10) |
+| Plan changed: one command instead of every 2 hours | SCRUM-113 | [11](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/11) |
+| `run-full-cicd.sh`: AI builds one story and opens its pull request | SCRUM-102 | [12](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/12) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |
