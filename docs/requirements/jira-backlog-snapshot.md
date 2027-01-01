@@ -8,8 +8,8 @@ Pipelines: GitHub Actions. This is a test-automation teaching project (see `note
 Sprint 1 "Walking skeleton" (goal: a tested, CI-built skeleton where a user can create and
 list appointments through the API, with the unit and integration test foundations in place):
 SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113 and 118.
-Done so far: SCRUM-12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 102, 111 and 113. SCRUM-34 is in the next sprint.
-Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110 and 112).
+Done so far: SCRUM-12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 102, 111, 113 and 118. SCRUM-34 is in the next sprint.
+Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110, 112, 119 and 125).
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
 - SCRUM-11 (5) Solution skeleton: layered .NET 10 solution, web app and test projects (SCRUM-40, done); EF Core on SQL Server without migrations; the database project publishes to an empty server; `docker compose up` starts db, api, web; `install.md`.
@@ -26,6 +26,7 @@ Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95,
 - SCRUM-44 (3) The AI review checks library usage against current documentation (Context7).
 - SCRUM-94 (5) Deploy the released images to a cloud, from a fork.
 - SCRUM-99 (2, task) The CVE scan fails when the vulnerability source cannot be reached.
+- SCRUM-124 (5, task) Refactor `ci.yml` into a modular architecture: reusable workflows and shared steps.
 
 ## E2 Appointment scheduling API & data (SCRUM-6)
 - SCRUM-14 (3) DB schema: tables Resource and Appointment (title, start, end, resourceId, status, notes); constraints (end after start, required fields, FKs, indexes on start/resource); schema kept as SQL files in the database project, whose `.dacpac` recreates it from scratch.
@@ -81,7 +82,7 @@ Details in `coverage_improvement_plan.md`.
 - SCRUM-55 (3) Warning when a source changes an approved requirement.
 - SCRUM-56 (3) A second AI checks that each acceptance criterion is proven by its test and met by the code.
 - SCRUM-57 (5) Another type of source, such as a URL or a PDF.
-- SCRUM-118 (1, bug) `prove-coverage-gate.sh` fails once the domain has a few tested lines (see [bugs.md](../../bugs.md)).
+- SCRUM-118 (1, bug, done) `prove-coverage-gate.sh` failed once the domain had a few tested lines (see [bugs.md](../../bugs.md)).
 
 ## E9 One-command pipeline (SCRUM-96)
 The owner starts the pipeline for one story. It builds the story if it is clear enough, or asks questions in Jira. The owner approves every merge.

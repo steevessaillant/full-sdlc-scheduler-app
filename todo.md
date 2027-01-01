@@ -24,13 +24,13 @@ This is how we test functional coverage: one story at a time. We keep it simple,
 - [x] **Claude:** reshape the work in Jira: first feature only, epic "One-command pipeline" (SCRUM-96)
 - [x] **Claude:** assign every Jira issue to you, finished ones included
 - [x] **Claude:** `run-full-cicd.sh` and the GitHub Actions workflow it starts (SCRUM-102)
-- [ ] **You:** review and merge the pull requests of SCRUM-113, then SCRUM-102
+- [x] **You:** review and merge the pull requests of SCRUM-113, then SCRUM-102
 - [ ] **You:** create a Jira API token, then run `configure-github.sh` once
       ([install.md](install.md#one-time-setup), steps 2 and 3)
 - [ ] **You:** run `./scripts/run-full-cicd.sh SCRUM-11`, and answer its questions in Jira if it has any
 - [ ] **You:** check the functional coverage of the story in its pull request, then merge it
 - [ ] **You and Claude:** fix what the first run shows, then the same with SCRUM-14, 15 and 16
-- [ ] **Claude:** bug in `prove-coverage-gate.sh` (SCRUM-118), before SCRUM-14 is merged
+- [x] **Claude:** bug in `prove-coverage-gate.sh`, and [how AI fixes bugs](how_to_ai_fix_bugs.md) (SCRUM-118)
 
 ## 2. Sprint 1: coverage
 
@@ -63,6 +63,8 @@ Create and list appointments, through the API only. The screens come later.
 - [ ] Second AI reviewer (SCRUM-56)
 - [ ] `review` command: see the scorecard, run one criterion's tests, try the app, approve or reject
       (SCRUM-103)
+- [ ] Refactor `ci.yml` into a modular architecture: one reusable workflow per stage, shared setup steps
+      (SCRUM-124)
 - [ ] Deployment pipeline on GitHub only: images, temporary staging, approval, release (SCRUM-34)
 
 ## 5. Then: improve the one-command pipeline, only if needed
@@ -85,6 +87,7 @@ Create and list appointments, through the API only. The screens come later.
 - [ ] AI review looks up current library docs with Context7 (SCRUM-44)
 - [ ] Other types of source: URL, PDF, SharePoint (SCRUM-57)
 - [ ] Add Xray to Jira, to replace `bugs.md`
+- [ ] The pipeline also fixes bugs in a pull request that is still open. Today this is done by hand
 - [ ] Deploy to a cloud from a fork (SCRUM-94)
 
 ## Your decisions
@@ -114,4 +117,5 @@ Create and list appointments, through the API only. The screens come later.
 | Check on the shared test packages, you as the assignee | SCRUM-111 | [10](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/10) |
 | Plan changed: one command instead of every 2 hours | SCRUM-113 | [11](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/11) |
 | `run-full-cicd.sh`: AI builds one story and opens its pull request | SCRUM-102 | [12](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/12) |
+| Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Proves that the coverage gate works: adds untested code to both parts of the app and
+# Proves that the coverage gate works: plants untested code in both parts of the app and
 # expects the gate to fail for both. Works on a temporary copy, never on your files.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -9,20 +9,16 @@ trap 'rm -rf "$copy"' EXIT
 git ls-files --cached --others --exclude-standard -z | tar -c --null --ignore-failed-read -T - | tar -x -C "$copy"
 cd "$copy"
 
-cat >src/Scheduler.Domain/Untested.cs <<'CS'
-namespace Scheduler.Domain;
-
-public static class Untested
+# Plants as many untested lines as each part has now, so that its coverage falls to 50% at most.
+count() { find "$@" -type f \( -name '*.cs' -o -name '*.ts' -o -name '*.tsx' \) -exec cat {} + | wc -l; }
+csharp=$(count src/Scheduler.Domain src/Scheduler.Application)
+web=$(count src/scheduler-web/src)
 {
-    public static int Next(int value) => value + 1;
-}
-CS
-cat >src/scheduler-web/src/untested.ts <<'TS'
-export function next(value: number): number {
-  const result = value + 1
-  return result
-}
-TS
+  printf 'namespace Scheduler.Domain;\n\npublic static class Untested\n{\n'
+  for ((i = 1; i <= csharp; i++)); do echo "    public static int Next$i(int value) => value + $i;"; done
+  echo '}'
+} >src/Scheduler.Domain/Untested.cs
+for ((i = 1; i <= web; i++)); do echo "export const next$i = (value: number): number => value + $i"; done >src/scheduler-web/src/untested.ts
 
 ./scripts/test.sh unit
 if output=$(./scripts/coverage.sh gate 2>&1); then
