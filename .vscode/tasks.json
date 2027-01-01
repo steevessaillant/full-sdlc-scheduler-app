@@ -1,0 +1,34 @@
+{
+  // Terminal > Run Task. Each task runs the same script as the pipeline or install.md.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup",
+      "detail": "Check the tools, then install the packages and the test browser",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/setup.ps1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build",
+      "detail": "Build and lint everything",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/build.sh"],
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test",
+      "detail": "Run every test layer, in pyramid order",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/test.sh"],
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
