@@ -16,7 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Toolchain
 
-.NET SDK 8.0 and Node 22. `./scripts/scaffold.sh [dir]` recreates the solution layout and never overwrites existing files.
+.NET SDK 10 and Node 22. `./scripts/scaffold.sh [dir]` recreates the solution layout and never overwrites existing files.
 
 ## Commands
 
