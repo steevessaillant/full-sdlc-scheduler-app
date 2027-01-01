@@ -7,17 +7,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). **Pull requests only**: never push directly to `main`. Every story and task is tracked in Jira and goes through review; see `sdlc-description.md`. Branches are `feature/SCRUM-<n>-<slug>`; commit messages start with the Jira key. (Exception: SCRUM-35 "App bootstrapping", done before this process.)
 - CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002).
-- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, process and SDLC tasks SCRUM-35..39. Sprint 1 is "Walking skeleton".
+- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup); stories SCRUM-1..4 and 11..33; CD task SCRUM-34, process and SDLC tasks SCRUM-35..39. Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
 ## Hard rules
 
 - **CRITICAL: Never guess. If you are not sure, search the web, then weigh your options.**
+- **NON-NEGOTIABLE: respect the Jira Scrum steps when using the methodology** (`sdlc-description.md`, section 2):
+  1. Before any work, create the issue with its epic, acceptance criteria and story points, and put it in the active sprint.
+  2. Move it to **En cours** when its branch is created.
+  3. Move it to **En cours de revue** when its pull request is opened.
+  4. Move it to **Terminé** only after checking on GitHub that the pull request is merged.
 - **Everything created must have a script that recreates it** (scaffold, database and migrations, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
 
 ## Toolchain
 
-.NET SDK 10 and Node 22. `./scripts/scaffold.sh [dir]` recreates the solution layout and never overwrites existing files.
+.NET SDK 10 (`global.json`) and Node 22 (`.nvmrc`, also read by CI). `./scripts/scaffold.sh [dir]` recreates the solution layout and never overwrites existing files.
 
 ## Commands
 
@@ -32,6 +37,8 @@ Run from the repo root unless stated:
 - Run the worker: `dotnet run --project src/Scheduler.Worker`
 
 Web (from `src/scheduler-web`): `npm ci`, `npm run dev`, `npm run build`, `npm run lint` (oxlint), `npm test`.
+
+Windows PC setup: `scripts/setup.ps1`. VS Code tasks: `.vscode/tasks.json`.
 
 E2E (from `tests/e2e`): `npm ci`, `npx playwright install chromium` once per machine, `npm test`, `npm run typecheck`.
 

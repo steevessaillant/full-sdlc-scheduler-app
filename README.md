@@ -63,6 +63,7 @@ Everything in this repository can be recreated or run from a script:
 
 | Script | What it does |
 |---|---|
+| `scripts/setup.ps1` | Checks the tools and installs the packages on Windows |
 | `scripts/scaffold.sh` | Recreates the solution layout |
 | `scripts/build.sh` | Builds and lints everything |
 | `scripts/test.sh` | Runs the tests in pyramid order |
