@@ -22,12 +22,15 @@ of the work and the open decisions.
 | Install guide | SCRUM-41 | 4 |
 | Setup script, shared Node version, VS Code tasks | SCRUM-45 | 5 |
 | Allure report for every test layer | SCRUM-42 | 6 |
-| Documentation refresh | SCRUM-47 | this one |
+| Documentation refresh | SCRUM-47 | 7 |
 
 There is no business code yet: only the wiring, `/health/live` and a web page with a heading.
 The 12 tests cover those and the layer rules.
 
 ## Next, in this order
+
+[coverage_improvement_plan.md](coverage_improvement_plan.md) (SCRUM-48) proposes to start with the
+coverage work, SCRUM-30 and the requirements catalogue. Once approved, its order replaces this one.
 
 1. **Define** (SCRUM-37): functional requirements, non-functional requirements, then user stories,
    with a report after each. Ends with the owner's sign-off.

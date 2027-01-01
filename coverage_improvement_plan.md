@@ -1,0 +1,224 @@
+# Coverage improvement plan
+
+Status: proposed, for the owner's approval ([SCRUM-48](https://steevessaillant.atlassian.net/browse/SCRUM-48)).
+No ticket listed here exists in Jira until the plan is approved, except those marked "exists".
+
+## 1. The goal
+
+Every feature and user story has a complete list of functional requirements, taken from Jira and
+Confluence, and the pipeline shows which ones are **proven by a passing test**.
+
+Two kinds of coverage answer two different questions:
+
+| | Code coverage | Functional coverage |
+|---|---|---|
+| Question | Which lines did the tests run? | Which promised behaviours are proven? |
+| Measured against | The code | The requirements |
+| What it misses | A behaviour nobody built | Code that no requirement asked for |
+| Role here | Supporting measure | **The one that matters** |
+
+**Where we are on 2027-01-01:**
+
+| Measure | Today |
+|---|---|
+| C# line coverage, integration tests | 100% (18 of 18 lines) |
+| Product acceptance criteria proven by a test | **0 of 57**, in 19 stories (epics E2 to E5) |
+
+The app does nothing useful yet, and code coverage says 100%. That is why it cannot be the main
+measure.
+
+## 2. How it works
+
+```mermaid
+flowchart LR
+    J[Jira<br/>stories and criteria] --> I[Import<br/>script]
+    C[Confluence<br/>business rules] -.-> I
+    I --> A[AI proposes<br/>requirements]
+    A --> H{Owner approves<br/>the pull request}
+    H --> K[(Requirements<br/>catalogue)]
+    T[Tests, tagged with<br/>requirement IDs] --> M[Match]
+    K --> M
+    M --> R[Functional coverage<br/>report and gate]
+```
+
+AI only **proposes** requirements, and a person approves them. Coverage itself is calculated by a
+plain script, so the same input always gives the same result.
+
+### The catalogue
+
+One file in the repository, `docs/requirements/catalogue.yml`, lists every requirement:
+
+```yaml
+- id: SCRUM-15-AC2
+  story: SCRUM-15
+  feature: FR-004
+  text: An appointment without a title is rejected with 400 and problem details
+  layers: [unit, integration]
+  verify: test            # test, or review for what a test cannot prove
+  status: approved        # proposed, approved or retired
+  source: https://steevessaillant.atlassian.net/browse/SCRUM-15
+  source_hash: 3f9a...    # shows when the Jira text has changed since approval
+```
+
+- **One behaviour per requirement.** A Jira criterion that holds several rules is split. "Title
+  required, end after start, resource exists" becomes three requirements.
+- **IDs never change and are never reused.** They are given once, not worked out from the position in
+  the Jira list, so reordering a story cannot move a test to the wrong requirement.
+- **Nothing is invented.** Each requirement quotes its source. What the source does not say becomes
+  an open question.
+
+### The link from a test
+
+Each test names the requirements it proves, next to the Allure labels it already has:
+
+| Tool | Tag |
+|---|---|
+| xUnit | `[AllureLabel("covers", "SCRUM-15-AC2")]` |
+| Vitest, Playwright | `label('covers', 'SCRUM-15-AC2')` |
+
+The Allure results already hold every test's layer and outcome, so one script can read all three tools.
+
+### The rules
+
+| State | Meaning |
+|---|---|
+| **Proven** | Every required layer has a test for it, and all its tests pass |
+| **Partial** | Its tests pass, but a required layer has none |
+| **Failing** | At least one of its tests fails |
+| **Not tested** | No test, or only skipped tests |
+| **Changed** | The source text changed after approval |
+
+Functional coverage = proven ÷ approved requirements with `verify: test`, per story, feature and epic.
+Requirements with `verify: review` are listed separately and never counted as proven by a test.
+
+## 3. The gates
+
+| Gate | Blocks a pull request when | Ticket |
+|---|---|---|
+| Functional, per story | A requirement of the story being completed is not proven | SCRUM-39 |
+| Functional, no step back | A requirement proven on `main` no longer is | SCRUM-39 |
+| Links | A test names an ID that is not in the catalogue | SCRUM-39 |
+| Code | Line coverage of Domain and Application, or of the web app's logic, is under 80% | SCRUM-30 |
+| Mutation | The mutation score of changed business rules is under the threshold | COV-5 |
+
+Coverage of the whole backlog is **shown but never blocks**: most stories are simply not built yet.
+
+### Mutation testing, where it is needed
+
+A mutation tool changes the code on purpose, for example `<` into `<=`, and checks that a test fails.
+It finds tests that run a line without checking the result.
+
+| Code | Mutation testing | Why |
+|---|---|---|
+| `Scheduler.Domain`, `Scheduler.Application` | Yes | Business rules: overlap, recurrence, time zones |
+| Web app logic (validation, dates, state) | Yes | Same kind of rules, in TypeScript |
+| API wiring, Infrastructure, database, UI markup, E2E | No | Slow, and integration and E2E tests check these better |
+
+- **Tools:** Stryker.NET for C# and StrykerJS for TypeScript.
+- **When:** changed files on each pull request, and everything weekly on `main`.
+- **Threshold:** measured first on real code, then set. It starts as a report, not a gate.
+
+It also protects functional coverage: a test can carry the right tag and still check nothing.
+
+## 4. Jira tickets
+
+`COV-n` is a placeholder until Jira gives the real key. The new tickets go in a **new epic, "E8:
+Functional coverage"**.
+
+### Existing tickets to change
+
+| Ticket | Change | Points |
+|---|---|---|
+| SCRUM-30 (exists) | Add: readable code coverage report for C# and TypeScript in every run; gate proven with a planted gap | 3 → 5 |
+| SCRUM-37 (exists) | Add: the catalogue is filled for every story and signed off. Each FR and US points to its catalogue IDs | none → 8 |
+| SCRUM-39 (exists) | Reword: tests point to catalogue IDs instead of FR numbers; calculates functional coverage and applies its three gates. Keeps the 70/20/10 check. Moves to E8 | none → 5 |
+
+### New tickets
+
+| ID | Story | Points | Needs |
+|---|---|---|---|
+| COV-1 | As a test architect, I want one requirements catalogue so that every test can point to an exact behaviour | 3 | none |
+| COV-2 | As a product owner, I want functional coverage per feature and story on the published report so that I can see what is proven | 3 | SCRUM-39 |
+| COV-3 | As a product owner, I want Jira stories imported automatically so that the catalogue follows the backlog | 5 | COV-1 |
+| COV-4 | As a product owner, I want AI to propose the missing requirements so that I only review and approve | 5 | COV-3 |
+| COV-5 | As a developer, I want mutation testing on the business rules so that weak tests are found | 5 | SCRUM-30, first business rule |
+| COV-6 | As a product owner, I want a warning when Jira changes an approved requirement so that no test is silently out of date | 3 | COV-3 |
+| COV-7 | As a reviewer, I want the AI review to check that a test really proves the requirement it names | 2 | SCRUM-39 |
+| COV-8 | As a product owner, I want Confluence pages imported too so that business rules written there are covered | 5 | COV-4, Confluence |
+
+**Acceptance criteria**
+
+- **COV-1:** the format is documented and recorded in ADR-004; a script rejects duplicate or reused
+  IDs, missing sources and unknown features; it runs in CI; SCRUM-15 and SCRUM-18 are entered as
+  examples.
+- **COV-2:** a page next to the Allure report shows both coverages, each requirement's state, its
+  tests and its Jira link; each pull request shows the result for its own story.
+- **COV-3:** a script reads epics, stories and criteria with a read-only credential; the same Jira
+  content gives the same file; no names or email addresses are saved; it runs on demand and weekly.
+- **COV-4:** proposals arrive as a pull request, each quoting its source; gaps are listed as
+  questions; existing IDs are untouched; text in Jira cannot make the agent do anything else, and the
+  agent has no access to secrets other than its own.
+- **COV-5:** C# and TypeScript business rules are covered; changed files run on pull requests and
+  everything runs weekly; a planted weak test is caught; the threshold is recorded in an ADR.
+- **COV-6:** a changed or deleted criterion marks its requirement "Changed" and names the tests to
+  check.
+- **COV-7:** a planted test with the right tag and no real check is reported.
+- **COV-8:** requirements can come from a Confluence page and link to it; pages are chosen by label,
+  so nothing is imported by accident.
+
+Total: 31 points of new tickets, and 18 for the three existing ones.
+
+## 5. Order and planned commits
+
+One row is one branch and one pull request. Commit messages start with the ticket's key.
+
+| # | Ticket | Planned commits |
+|---|---|---|
+| 1 | SCRUM-30 | unit test standards and libraries · readable C# and TypeScript coverage report · 80% gate, with its proof |
+| 2 | COV-1 | ADR-004 · catalogue format and check · first two stories · check in CI |
+| 3 | SCRUM-37 | catalogue and FR, NFR, US documents, one epic per commit · review and sign-off |
+| 4 | SCRUM-39 | `covers` label on the existing tests · functional coverage script and its own tests · gates in CI |
+| 5 | COV-2 | coverage page · summary on each pull request · published with the Allure report |
+| 6 | SCRUM-14, 15, 16 | the first real feature, tests first, each test naming its requirement |
+| 7 | COV-5 | Stryker.NET · StrykerJS · pull request and weekly runs · threshold and ADR |
+| 8 | COV-3 | Jira import script · workflow · `install.md` setup |
+| 9 | COV-4 | AI proposal step · pull request creation · injection test |
+| 10 | COV-6 | change detection · report state |
+| 11 | COV-7 | review prompt · planted test |
+| 12 | COV-8 | Confluence import · page selection |
+
+The design phase (SCRUM-38) and its sign-off still come before step 6. SCRUM-11 (database) also comes
+before step 6.
+
+**First visible result:** after step 5, the published page shows functional coverage at 0% of the
+product requirements. From step 6 on, it rises with each feature.
+
+## 6. Decisions for the owner
+
+1. **Confluence.** The Atlassian site has no Confluence today. Add it when COV-8 starts, or sooner if
+   business rules should be written there. *Recommended: start with Jira only.*
+2. **Public text.** The repository and the report are public, so imported Jira and Confluence text
+   becomes public too. *Recommended: accept it for this teaching project, and import only labelled
+   Confluence pages.*
+3. **Jira credential.** GitHub Actions needs a read-only Atlassian token, stored as a GitHub secret.
+   Needed for COV-3 only.
+4. **Assertion library.** SCRUM-30 names FluentAssertions. Version 8 is free for open-source and
+   non-commercial use, and paid for commercial use. Students may reuse this at work. *Recommended:
+   AwesomeAssertions, a free alternative.*
+5. **The 100% rule per story.** A story cannot be finished with an unproven requirement.
+   *Recommended: yes, with `verify: review` as the visible exception.*
+
+## 7. Still to check
+
+- Stryker.NET on this project's .NET 10 version: its documentation does not name it (COV-5).
+- Which Atlassian token scopes are enough: reports differ (COV-3).
+- Checks do not start by themselves on a pull request opened with the default GitHub Actions token;
+  COV-4 must find the right way.
+
+## 8. Sources
+
+- Code coverage and mutation testing: [Google Testing Blog](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html), [Practical Mutation Testing at Scale](https://arxiv.org/pdf/2102.11378)
+- Requirements coverage and traceability: [TestRail](https://www.testrail.com/blog/test-coverage-traceability/), [itemis](https://www.itemis.com/en/glossary/requirements-coverage/), [BrowserStack](https://www.browserstack.com/guide/mapping-requirements-to-test-cases-in-jira)
+- AI-written test cases need human review: [Thoughtworks](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/AI-generated-test-cases-from-user-stories-an-experimental-research-study)
+- Atlassian tokens: [service accounts](https://support.atlassian.com/user-management/docs/manage-api-tokens-for-service-accounts/)
+- Stryker.NET: [NuGet](https://www.nuget.org/packages/dotnet-stryker)
