@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Scheduler.Application\Scheduler.Application.csproj" />
+    <PackageReference Include="NSubstitute" />
   </ItemGroup>
 
 </Project>
