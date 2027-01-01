@@ -84,6 +84,7 @@ Everything in this repository can be recreated or run from a script:
 | `scripts/security-scan.sh` | Scans the packages for known vulnerabilities |
 | `scripts/run-full-cicd.sh` | Starts the pipeline that builds one Jira story, and follows it |
 | `scripts/story-coverage.sh` | Shows which acceptance criteria of a story are proven by a test (used by the pipeline) |
+| `scripts/protect-checks.sh` | Refuses a change by AI that weakens the checks (used by the pipeline) |
 | `scripts/failed-tests.sh` | Lists the tests that failed in the last run (used by the pipeline) |
 | `scripts/jira.sh` | Reads and updates Jira (used by the pipeline) |
 | `scripts/configure-github.sh` | Applies the GitHub settings (admin only) |
