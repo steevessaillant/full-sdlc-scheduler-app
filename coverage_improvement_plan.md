@@ -143,8 +143,8 @@ The new tickets are in the epic **E8, "Functional coverage"** (SCRUM-49).
 
 | Ticket | Change | Points |
 |---|---|---|
-| SCRUM-30 | Add: readable code coverage report for C# and TypeScript in every run; gate proven with a planted gap | 3 → 5 |
-| SCRUM-37 | Add: the catalogue is filled for every story and signed off. Each FR and US points to its catalogue IDs | none → 8 |
+| SCRUM-30 (built) | Add: readable code coverage report for C# and TypeScript in every run; gate proven with a planted gap | 3 → 5 |
+| SCRUM-37 | Add: the catalogue is filled and signed off, for the first feature only. Each FR and US points to its catalogue IDs. The rest is in SCRUM-97 | none → 3 |
 | SCRUM-39 | Reword: tests point to catalogue IDs instead of FR numbers; calculates functional coverage and applies its three gates. Keeps the 70/20/10 check. Moves to E8 | none → 5 |
 
 ### New tickets
@@ -152,12 +152,12 @@ The new tickets are in the epic **E8, "Functional coverage"** (SCRUM-49).
 | ID | Story | Points | Needs |
 |---|---|---|---|
 | SCRUM-50 | As a test architect, I want one requirements catalogue so that every test can point to an exact behaviour | 3 | none |
-| SCRUM-51 | As a product owner, I want functional coverage per feature and story on the published report so that I can see what is proven | 3 | SCRUM-39 |
+| SCRUM-51 | As a product owner, I want a separate Allure report for functional coverage so that I can see which requirements are proven | 3 | SCRUM-39 |
 | SCRUM-52 | As a product owner, I want the listed sources read automatically, starting with Jira, so that the catalogue follows the business rules | 5 | SCRUM-50 |
 | SCRUM-53 | As a product owner, I want an AI agent to choose the sources and propose the missing requirements so that I only review and approve | 5 | SCRUM-52 |
 | SCRUM-54 | As a developer, I want mutation testing on the business rules so that weak tests are found | 5 | SCRUM-30, first business rule |
 | SCRUM-55 | As a product owner, I want a warning when a source changes an approved requirement so that no test is silently out of date | 3 | SCRUM-52 |
-| SCRUM-56 | As a reviewer, I want the AI review to check that a test really proves the requirement it names | 2 | SCRUM-39 |
+| SCRUM-56 | As a reviewer, I want a second AI to check that each acceptance criterion is really proven by its test and met by the code | 3 | SCRUM-39 |
 | SCRUM-57 | As a product owner, I want to add another type of source, such as a URL or a PDF, so that rules written outside Jira are covered | 5 | SCRUM-53, a real source to add |
 
 **Acceptance criteria**
@@ -165,8 +165,9 @@ The new tickets are in the epic **E8, "Functional coverage"** (SCRUM-49).
 - **SCRUM-50:** the format is documented and recorded in ADR-004; a script rejects duplicate or reused
   IDs, missing sources and unknown features; it runs in CI; SCRUM-15 and SCRUM-18 are entered as
   examples.
-- **SCRUM-51:** a page next to the Allure report shows both coverages, each requirement's state, its
-  tests and its Jira link; each pull request shows the result for its own story.
+- **SCRUM-51:** a second Allure report on GitHub Pages, with the count and percentage proven per epic
+  and per story, and each requirement's state, tests and Jira link, untested ones included; each pull
+  request shows the result for its own story.
 - **SCRUM-52:** a script checks that every entry of the sources list is complete and has a known type;
   the Jira reader uses a read-only credential; the same Jira content gives the same file; no names or
   email addresses are saved; it runs on demand and weekly.
@@ -178,11 +179,12 @@ The new tickets are in the epic **E8, "Functional coverage"** (SCRUM-49).
   everything runs weekly; a planted weak test is caught; the threshold is recorded in an ADR.
 - **SCRUM-55:** a changed or deleted criterion marks its requirement "Changed" and names the tests to
   check.
-- **SCRUM-56:** a planted test with the right tag and no real check is reported.
+- **SCRUM-56:** a different model from the builder's sees only the requirement, its tests and the
+  code; "not proven" blocks the merge; a planted test with the right tag and no real check is reported.
 - **SCRUM-57:** one new type of source works by adding its reader and one entry in the list; the agent
   itself does not change; the `publish` setting is respected.
 
-Total: 31 points of new tickets, and 18 for the three existing ones.
+Total: 32 points of new tickets, and 13 for the three existing ones.
 
 ## 5. Order and planned commits
 
@@ -192,9 +194,9 @@ One row is one branch and one pull request. Commit messages start with the ticke
 |---|---|---|
 | 1 | SCRUM-30 | unit test standards and libraries · readable C# and TypeScript coverage report · 80% gate, with its proof |
 | 2 | SCRUM-50 | ADR-004 · catalogue format and check · first two stories · check in CI |
-| 3 | SCRUM-37 | catalogue and FR, NFR, US documents, one epic per commit · review and sign-off |
+| 3 | SCRUM-37 | catalogue and FR, NFR, US documents for the first feature · review and sign-off |
 | 4 | SCRUM-39 | `covers` label on the existing tests · functional coverage script and its own tests · gates in CI |
-| 5 | SCRUM-51 | coverage page · summary on each pull request · published with the Allure report |
+| 5 | SCRUM-51 | functional coverage report · summary on each pull request · published next to the test report |
 | 6 | SCRUM-14, 15, 16 | the first real feature, tests first, each test naming its requirement |
 | 7 | SCRUM-54 | Stryker.NET · StrykerJS · pull request and weekly runs · threshold and ADR |
 | 8 | SCRUM-52 | check of the sources list · Jira reader · workflow · `install.md` setup |

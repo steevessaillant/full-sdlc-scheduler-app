@@ -17,6 +17,10 @@ subject (see `notes.md`). The SDLC phases and artifacts are explained in
 4. **The author is never the reviewer** for the same change.
 5. **Everything created has a script that recreates it**, kept in `/scripts`.
 6. **Pipelines are GitHub Actions.**
+7. **One pull request per story**, with its tests and its documents.
+8. **Every story has an "Update docs" subtask**, for the README and the other documents it affects.
+9. **A ticket is not resolved while one of its subtasks is open.**
+10. **Every issue has an assignee**: the AI user by default, or the owner for the owner's own work.
 
 ### The one exemption
 
@@ -56,7 +60,8 @@ Rules:
   its pull request is opened, and to **Terminé** only after the merge.
 - **A story or task is never moved to Terminé by its author** without a merged PR
   (the only exception is SCRUM-35).
-- Every issue has a parent epic, story points (stories), and acceptance criteria. Work
+- An issue moves to **Terminé** only after all its subtasks, "Update docs" included.
+- Every issue has a parent epic, story points (stories), acceptance criteria and an assignee. Work
   discovered along the way becomes a new Jira issue, not a hidden extra in a pull request.
 
 ## 3. Branches, commits and pull requests
@@ -126,13 +131,13 @@ A pull request is ready to merge only when **all** of these hold:
 |---|---|---|
 | 1 | CI is green: build, unit tests, integration tests, E2E (pyramid order, fail fast) | GitHub Actions ([ADR-002](docs/design/adrs/ADR-002-merge-gate.md)) |
 | 2 | No High or Critical vulnerability (CVE scan, CodeQL), and the AI review approves | GitHub Actions |
-| 3 | Coverage gate met (80% line coverage of domain and services) | CI, once SCRUM-30 is done |
+| 3 | Coverage gate met: unit tests cover 80% of the lines ([standards](docs/unit-test-standards.md)) | GitHub Actions |
 | 4 | Acceptance criteria of the Jira issue are each met and demonstrated | Reviewer |
 | 5 | Tests exist at the right pyramid layers for the change, with the layer and requirement tags | Reviewer |
 | 6 | Requirements and design stay in sync: FR, NFR, US, ADR and the traceability matrix are updated where the behaviour changed | Reviewer |
 | 7 | No secrets, no unreviewed dependencies, input validated (security check) | Reviewer |
 | 8 | Anything created has a script that recreates it | Reviewer |
-| 9 | Documentation updated (README, CLAUDE.md, this file when the process changes) | Reviewer |
+| 9 | Documentation updated in the same pull request ("Update docs" subtask) | Reviewer |
 
 Reviewer rules:
 - The reviewer is **not the author**. For work written by Claude, the reviewer is the
@@ -154,7 +159,8 @@ An issue is done when:
 3. Tests are in place at the appropriate layers and pass.
 4. Requirements, design docs and traceability are up to date.
 5. Scripts and documentation are updated.
-6. The Jira issue is **Terminé** and its key is in the merge commit.
+6. All its subtasks are **Terminé**.
+7. The Jira issue is **Terminé** and its key is in the merge commit.
 
 ## 6. Traceability
 

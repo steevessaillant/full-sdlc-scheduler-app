@@ -5,78 +5,99 @@ Jira holds the details and the official status; this is the short list.
 
 **You** = Steeves, **Claude** = Claude Code.
 
-## Now: get the pipeline running
+**Rules:** one pull request per story. Every story has an assignee and an "Update docs" subtask, and a
+ticket is not closed while a subtask is open.
 
-- [x] Visual Studio Code ready for C# (.NET 10 SDK, C# Doctor green)
-- [x] **You:** run the C# tests on your PC (10 of 10 pass)
-- [x] **You:** review and merge [pull request 1](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/1), the process (SCRUM-36)
-- [x] **You:** review and merge [pull request 2](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/2), the C# solution (SCRUM-40)
-- [x] **Claude:** move SCRUM-36 and SCRUM-40 to Terminé
-- [x] **Claude:** update pull request 3 to match `main` and fix its conflict
-- [x] **You:** do the one-time GitHub setup in [install.md](install.md#one-time-setup)
-- [x] **You:** re-run the failed jobs on [pull request 3](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/3), approve it, and merge it (SCRUM-12)
-- [x] **You:** review and merge [pull request 4](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/4), `install.md` and the README (SCRUM-41)
+## The goal
 
-## Next: see the tests
+Every 2 hours, the pipeline looks at the Jira stories. If a story is clear enough, AI agents build it
+and prove every requirement with a test. If not, the pipeline asks its questions in Jira.
+You approve every merge.
 
-- [x] **Claude:** setup script, shared Node version and VS Code tasks (SCRUM-45)
-- [x] **You:** install Node 22, try Setup and Test on your PC, then review and merge the pull request (SCRUM-45)
-- [x] **Claude:** close Sprint 0 and start Sprint 1 in Jira
-- [x] **Claude:** add Allure Report for all three test tools, with the pyramid layers and links to Jira (SCRUM-42)
-- [x] **You:** run the tests and the report on your PC (SCRUM-42)
-- [x] **You:** turn on GitHub Pages for the published report (SCRUM-42)
-- [x] **You:** review and merge the Allure pull request (SCRUM-42)
-- [x] **Claude:** update all documents (SCRUM-47)
-- [x] **You:** review and merge the documentation pull request (SCRUM-47)
-- [ ] **Claude:** let the AI review look up current library docs with Context7 (SCRUM-44)
+We build the first feature by hand, step by step. Then we automate the steps that worked.
 
-## Now: coverage
+## 1. Now
 
-Order and details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
+- [x] **You:** give the go for this list
+- [x] **Claude:** reshape the work in Jira: first feature only, epic "Self-running pipeline" (SCRUM-96)
+- [ ] **You:** invite `ai_auto_user` to Jira
+- [ ] **Claude:** assign every issue, finished ones included: `ai_auto_user` by default, you for your own work
 
-- [x] **Claude:** write the coverage plan (SCRUM-48)
-- [x] **You:** approve the plan and its decisions (SCRUM-48)
-- [ ] **You:** merge [pull request 8](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/8) (SCRUM-48)
-- [x] **Claude:** create the epic (SCRUM-49) and the tickets in Jira, and update SCRUM-30, 37 and 39
-- [ ] **Claude:** readable code coverage and the 80% gate (SCRUM-30)
+## 2. Sprint 1: coverage
+
+Details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
+
+- [x] **Claude:** readable code coverage and the 80% gate (SCRUM-30)
+- [ ] **You:** review and merge the pull request (SCRUM-30)
 - [ ] **Claude:** requirements catalogue and its check (SCRUM-50)
+- [ ] **Claude:** requirements of the first feature (SCRUM-37)
+- [ ] **You:** sign off these requirements
+- [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge (SCRUM-39)
+- [ ] **Claude:** separate Allure report for functional coverage, per epic, story and requirement, on
+      GitHub Pages (SCRUM-51)
 
-## Then: requirements and design
+## 3. Sprint 1: the first feature, tests first
 
-- [ ] **Claude:** fill the catalogue and write the requirements, one epic at a time (SCRUM-37)
-- [ ] **You:** sign off the requirements (SCRUM-37)
-- [ ] **Claude:** functional coverage: matching, calculation and gates (SCRUM-39)
-- [ ] **Claude:** functional coverage on the published report (SCRUM-51)
-- [ ] **Claude:** write the design documents (SCRUM-38)
-- [ ] **You:** sign off the design (SCRUM-38)
+Create and list appointments, through the API only. The screens come later.
 
-## After that: the first real feature, tests first
+- [ ] **Claude:** design of the first feature (SCRUM-38)
+- [ ] **You:** sign off the design
+- [ ] **Claude:** EF Core, SQL Server and Docker Compose (SCRUM-11)
+- [ ] **Claude:** database tables (SCRUM-14)
+- [ ] **Claude:** create an appointment (SCRUM-15)
+- [ ] **Claude:** list appointments (SCRUM-16)
+- [ ] **Claude:** API integration tests on a real SQL Server (SCRUM-31)
 
-- [ ] EF Core, SQL Server and Docker Compose (SCRUM-11)
-- [ ] Database tables (SCRUM-14)
-- [ ] Create an appointment (SCRUM-15)
-- [ ] List appointments (SCRUM-16)
-- [ ] API integration tests on a real SQL Server (SCRUM-31)
-- [ ] Mutation testing on the business rules, C# and TypeScript (SCRUM-54)
-- [ ] Deployment pipeline (SCRUM-34)
+## 4. Next: tools to review and release
 
-## Later: requirements straight from the sources
+- [ ] Mutation testing: plant bugs to check that the tests notice (SCRUM-54)
+- [ ] Second AI reviewer (SCRUM-56)
+- [ ] `review` command: see the scorecard, run one criterion's tests, try the app, approve or reject
+      (SCRUM-103)
+- [ ] Deployment pipeline on GitHub only: images, temporary staging, approval, release (SCRUM-34)
 
-- [ ] Read the sources in [business_rules_sources_list.md](business_rules_sources_list.md), starting with Jira (SCRUM-52)
-- [ ] AI agent chooses the sources and proposes the missing requirements, you approve (SCRUM-53)
+## 5. Then: the self-running pipeline
+
+- [ ] Read the sources in [business_rules_sources_list.md](business_rules_sources_list.md), starting
+      with Jira (SCRUM-52)
+- [ ] AI agent proposes the missing requirements, you approve (SCRUM-53)
+- [ ] Readiness check: can this story be built from A to Z? If not, ask in Jira (SCRUM-100)
+- [ ] Builder agents: one writes the tests, another writes the code (SCRUM-101)
+- [ ] Run every 2 hours, one story at a time, with a limited number of attempts (SCRUM-102)
 - [ ] Warn when a source changes an approved requirement (SCRUM-55)
-- [ ] AI review checks that a test proves what it claims (SCRUM-56)
-- [ ] Add another type of source: URL, PDF, SharePoint (SCRUM-57)
-- [ ] UI tests start signed in through the API; only the sign-in page test uses the real form (SCRUM-43, needs SCRUM-28)
+
+## 6. Later
+
+- [ ] Requirements and design for the rest of the app (SCRUM-97 and 98)
+- [ ] The 16 other app stories, built by the self-running pipeline (epics E2 to E5)
+- [ ] React component tests (SCRUM-32) and Playwright journeys (SCRUM-33)
+- [ ] UI tests start already signed in (SCRUM-43, needs SCRUM-28)
+- [ ] Demo data and one-command setup (SCRUM-13), logs and error handling (SCRUM-3)
+- [ ] CVE scan fails when the vulnerability source cannot be reached (SCRUM-99)
+- [ ] AI review looks up current library docs with Context7 (SCRUM-44)
+- [ ] Other types of source: URL, PDF, SharePoint (SCRUM-57)
+- [ ] Deploy to a cloud from a fork (SCRUM-94)
 
 ## Your decisions
 
 - [x] The 5 decisions in the coverage plan
-- [ ] Where should staging and production be hosted? Needed for SCRUM-34.
+- [x] Hosting: GitHub only for now, a cloud later from a fork
+- [x] You approve every merge
+- [x] First feature only, then the rest
+- [x] Second AI reviewer: another Claude model to start, as a setting we can change
 - [ ] Move from Node 22 to Node 24? Support for Node 22 ends in April 2027.
 
-## Housekeeping
+## Done
 
-- [ ] **Claude:** make the CVE scan fail when NuGet cannot be reached (found by the AI review)
-- [x] **Claude:** reword SCRUM-11, SCRUM-14 and SCRUM-34, which still mention EF Core migrations instead of the database project
-- [x] **Claude:** refresh `plan.md`, which still describes the first layout and .NET 8
+| What | Jira | Pull request |
+|---|---|---|
+| App bootstrapping, Visual Studio Code ready for C# | SCRUM-35 | none |
+| Process description | SCRUM-36 | [1](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/1) |
+| C# solution, web app and test projects | SCRUM-40 | [2](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/2) |
+| CI pipeline, quality gate, AI review, your approval | SCRUM-12 | [3](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/3) |
+| `install.md` and the one-time GitHub setup | SCRUM-41 | [4](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/4) |
+| Setup script, Node 22 and VS Code tasks | SCRUM-45 | [5](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/5) |
+| Allure report on GitHub Pages | SCRUM-42 | [6](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/6) |
+| All documents updated | SCRUM-47 | [7](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/7) |
+| Coverage plan and list of sources | SCRUM-48 | [8](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/8) |
+| Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |
