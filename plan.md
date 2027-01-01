@@ -25,6 +25,7 @@ of the work and the open decisions.
 | Documentation refresh | SCRUM-47 | 7 |
 | Coverage plan and list of sources | SCRUM-48 | 8 |
 | Unit test standards, code coverage report and 80% gate | SCRUM-30 | 9 |
+| Check on the shared test packages, owner as assignee | SCRUM-111 | 10 |
 
 There is no business code yet: only the wiring, `/health/live` and a web page with a heading.
 The 17 tests cover those, the layer rules and the unit test standards.
