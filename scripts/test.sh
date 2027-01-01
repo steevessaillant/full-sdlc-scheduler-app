@@ -6,7 +6,10 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-install() { [ -d "$1/node_modules" ] || (cd "$1" && npm ci); }
+# npm writes .package-lock.json last, so an interrupted or outdated install is repaired.
+install() {
+  [ "$1/node_modules/.package-lock.json" -nt "$1/package-lock.json" ] || (cd "$1" && npm ci)
+}
 
 # Writes results and coverage to TestResults/<project>.
 dotnet_test() {

@@ -10,7 +10,8 @@ if [ ! -d TestResults/allure-results ]; then
 fi
 
 cd tests/report
-[ -d node_modules ] || npm ci
+# npm writes .package-lock.json last, so an interrupted or outdated install is repaired.
+[ node_modules/.package-lock.json -nt package-lock.json ] || npm ci
 npx allure generate --clean ../../TestResults/allure-results
 # Allure has no option to turn off its usage tracking, so remove the script tag.
 sed -i '/googletagmanager\.com/d' ../../TestResults/allure-report/index.html
