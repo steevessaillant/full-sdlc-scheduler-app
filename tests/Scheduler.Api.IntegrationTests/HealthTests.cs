@@ -14,7 +14,7 @@ public class HealthTests(WebApplicationFactory<Program> factory) : IClassFixture
     {
         var response = await factory.CreateClient().GetAsync("/health/live");
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal("Healthy", await response.Content.ReadAsStringAsync());
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await response.Content.ReadAsStringAsync()).Should().Be("Healthy");
     }
 }

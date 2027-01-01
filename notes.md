@@ -22,9 +22,15 @@ work on. This is a **teaching project for test automation**.
    with the pyramid and links to Jira. Security scans, an AI review and a human approval
    complete the [merge gate](docs/design/adrs/ADR-002-merge-gate.md).
 3. **The CD pipeline** (GitHub Actions, planned in SCRUM-34): after CI passes on `main`, build versioned
-   Docker images, publish the database project, deploy to staging, run a smoke test, and
-   promote to production behind a manual approval gate.
-4. **Repeatability:** everything is created by a script, so the whole project can be
+   Docker images, start them with the database in a temporary staging environment, test them, and
+   release the same images after a manual approval. Everything stays on GitHub, without a cloud
+   account. The images can go to a cloud later, from a fork (SCRUM-94).
+4. **Two kinds of coverage.** Code coverage shows which lines the tests ran, and blocks a merge under
+   80% ([unit test standards](docs/unit-test-standards.md)). Functional coverage shows which
+   requirements are proven, and matters more ([plan](coverage_improvement_plan.md)).
+5. **The self-running pipeline** (planned, epic SCRUM-96): every 2 hours, AI agents build the stories
+   that are clear enough, and ask questions about the others. A person approves every merge.
+6. **Repeatability:** everything is created by a script, so the whole project can be
    rebuilt from the repository (see `scripts/`).
 
 ## How to read the repo
@@ -32,6 +38,5 @@ work on. This is a **teaching project for test automation**.
 - Treat the application code as deliberately ordinary. Do not judge the project by its
   features; judge it by how it is tested and delivered.
 - The Jira backlog (project SCRUM) drives the work in Scrum sprints. Sprint 1 builds the
-  walking skeleton together with the CI and CD pipelines and the unit and integration
-  test foundations.
+  first feature, tests first, with the CI pipeline and both kinds of coverage.
 - The SDLC artifacts (requirements, design, ADRs, plans) live under `docs/`.

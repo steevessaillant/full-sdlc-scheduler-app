@@ -7,17 +7,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). **Pull requests only**: never push directly to `main`. Every story and task is tracked in Jira and goes through review; see `sdlc-description.md`. Branches are `feature/SCRUM-<n>-<slug>`; commit messages start with the Jira key. (Exception: SCRUM-35 "App bootstrapping", done before this process.)
 - CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002).
-- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup), E8 "Functional coverage" = SCRUM-49; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..57 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
+- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup), E8 "Functional coverage" = SCRUM-49; E9 "Self-running pipeline" = SCRUM-96; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..57, 94 and 97..103; "Update docs" subtasks SCRUM-58..93, 95 and 104..110 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
 ## Hard rules
 
 - **CRITICAL: Never guess. If you are not sure, search the web, then weigh your options.**
 - **NON-NEGOTIABLE: respect the Jira Scrum steps when using the methodology** (`sdlc-description.md`, section 2):
-  1. Before any work, create the issue with its epic, acceptance criteria and story points, and put it in the active sprint.
+  1. Before any work, create the issue with its epic, acceptance criteria, story points, assignee and "Update docs" subtask, and put it in the active sprint.
   2. Move it to **En cours** when its branch is created.
   3. Move it to **En cours de revue** when its pull request is opened.
-  4. Move it to **Terminé** only after checking on GitHub that the pull request is merged.
+  4. Move it to **Terminé** only after checking on GitHub that the pull request is merged, and after all its subtasks are **Terminé**.
+- **One pull request per story**, with its tests and its documents. The "Update docs" subtask covers the README and every other document the story affects, including `todo.md`.
+- **Every issue has an assignee**: `ai_auto_user` by default, the owner for the owner's own work.
 - **Everything created must have a script that recreates it** (scaffold, database, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
 
 ## Toolchain
@@ -32,6 +34,7 @@ Run from the repo root unless stated:
 - CVE scan: `./scripts/security-scan.sh`
 - All tests in pyramid order: `./scripts/test.sh` (or one layer: `unit`, `integration`, `e2e`)
 - Test report (Allure, after the tests): `./scripts/report.sh`
+- Code coverage report: `./scripts/coverage.sh`; 80% gate, as CI runs it: `./scripts/coverage.sh gate`
 - Single C# test: `dotnet test tests/<project> --filter "FullyQualifiedName~TestName"`
 - Run the API: `dotnet run --project src/Scheduler.Api` (http://localhost:5214/swagger)
 - Run the worker: `dotnet run --project src/Scheduler.Worker`
@@ -53,6 +56,7 @@ One solution, one project per layer. Rules and reasons are in `docs/design/adrs/
 
 Project references are checked by `LayerDependencyTests`. When you add a source project, add its rule there.
 Give each new test class or file its epic, feature, story and Jira issue for the Allure report (ADR-003), as the existing tests do. The layer label comes from `scripts/test.sh`.
+Follow `docs/unit-test-standards.md` for unit tests (AwesomeAssertions, NSubstitute, no I/O). CI blocks a merge under 80% line coverage by unit tests.
 Package versions go in `Directory.Packages.props`, never in a `.csproj`.
 
 ## Planned, not yet present
@@ -60,8 +64,9 @@ Package versions go in `Directory.Packages.props`, never in a `.csproj`.
 Do not assume these exist:
 - Domain: appointments, resources, recurrence, reminders, JWT auth, iCalendar export
 - EF Core, database tables and SQL Server in Docker
-- Testcontainers, AwesomeAssertions and NSubstitute
+- Testcontainers
 - MSW for web tests
-- CD workflow (deployment)
+- CD workflow (GitHub only, no cloud account; a cloud comes later, from a fork)
+- Requirements catalogue and functional coverage (E8), self-running pipeline (E9)
 - Dockerfiles and compose
 - Design docs other than the ADRs

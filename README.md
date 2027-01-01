@@ -8,7 +8,8 @@ test pyramid and the CI/CD pipeline (GitHub Actions). See [notes.md](notes.md).
 
 [install.md](install.md) explains how to run the project on Windows and how the pipeline runs on GitHub.
 
-The [published test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) shows the latest results on `main`.
+Latest results on `main`: [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) and
+[code coverage](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/).
 
 ## Documentation
 
@@ -18,6 +19,7 @@ The [published test report](https://steevessaillant.github.io/full-sdlc-schedule
 | [notes.md](notes.md) | What this project teaches |
 | [sdlc-description.md](sdlc-description.md) | How we work: Jira, pull requests, review, definition of done |
 | [agentic-sdlc_sdlc_explained.md](agentic-sdlc_sdlc_explained.md) | The SDLC phases, and how requirements map to epics, stories and tests |
+| [docs/unit-test-standards.md](docs/unit-test-standards.md) | How we write unit tests, and the code coverage gate |
 | [plan.md](plan.md) | Current plan |
 | [todo.md](todo.md) | Short checklist of what is done and what comes next |
 | [coverage_improvement_plan.md](coverage_improvement_plan.md) | Plan for code coverage, functional coverage and mutation testing |
@@ -71,5 +73,7 @@ Everything in this repository can be recreated or run from a script:
 | `scripts/build.sh` | Builds and lints everything |
 | `scripts/test.sh` | Runs the tests in pyramid order |
 | `scripts/report.sh` | Builds and opens one report for all test layers |
+| `scripts/coverage.sh` | Builds and opens the code coverage report, or checks the 80% gate |
+| `scripts/prove-coverage-gate.sh` | Proves that the coverage gate stops untested code |
 | `scripts/security-scan.sh` | Scans the packages for known vulnerabilities |
 | `scripts/configure-github.sh` | Applies the GitHub settings (admin only) |

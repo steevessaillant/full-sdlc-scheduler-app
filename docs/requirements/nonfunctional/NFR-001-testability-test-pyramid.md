@@ -30,10 +30,10 @@ This is a teaching project for test automation (`notes.md`). The scheduler is on
 5. E2E layer (SCRUM-33): Playwright, 5-8 critical journeys (sign in, create, edit, cancel, double-booking rejected, recurring series), run against the docker compose stack; traces only on failure; no retries; condition-based waits (no fixed sleeps).
 
 ## Current status
-PARTIAL. All three layers run with `scripts/test.sh`: xUnit and Vitest (10 tests), WebApplicationFactory (1) and Playwright (1). The Allure report shows the mix (ADR-003). Not present yet: Testcontainers, AwesomeAssertions, NSubstitute, MSW and tests of business behaviour.
+PARTIAL. All three layers run with `scripts/test.sh`: xUnit and Vitest (14 tests), WebApplicationFactory (1) and Playwright (1). The Allure report shows the mix (ADR-003). Requirements 1 and 2 are met: see `docs/unit-test-standards.md` (SCRUM-30). Not present yet: Testcontainers, MSW and tests of business behaviour.
 
 ## Verification
 CI runs each layer (see NFR-002). Related: FR-003 (test-suites).
 
 ## Open questions
-- None specific beyond those in NFR-002 (coverage gate scope).
+- None.

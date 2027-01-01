@@ -45,11 +45,16 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: ./scripts/test.sh unit
+      - name: Coverage gate (80%)
+        run: ./scripts/coverage.sh gate
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: unit-test-results
           path: TestResults/
+      - name: Prove that the coverage gate still stops untested code
+        if: github.event_name == 'schedule'
+        run: ./scripts/prove-coverage-gate.sh
 
   integration:
     name: Integration tests
@@ -94,7 +99,7 @@ jobs:
           name: e2e-allure-results
           path: TestResults/
 
-  # ---- Test report: one Allure report for all layers, also when tests fail ----
+  # ---- Reports: tests (Allure) and code coverage, for all layers, also when a layer fails ----
   test-report:
     name: Test report
     if: always() && needs.build.result == 'success'
@@ -103,6 +108,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
@@ -127,8 +135,20 @@ jobs:
         with:
           name: allure-report
           path: TestResults/allure-report/index.html
-      - if: github.event_name != 'pull_request'
-        run: cp TestResults/allure-history.jsonl TestResults/allure-report/
+      - name: Code coverage report
+        id: coverage
+        if: hashFiles('TestResults/**/*cobertura*.xml') != ''
+        run: ./scripts/coverage.sh --no-open
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: steps.coverage.outcome == 'success'
+        with:
+          name: coverage-report
+          path: TestResults/coverage-report/
+      - name: Prepare the published site
+        if: github.event_name != 'pull_request'
+        run: |
+          cp TestResults/allure-history.jsonl TestResults/allure-report/
+          if [ -d TestResults/coverage-report ]; then cp -r TestResults/coverage-report TestResults/allure-report/coverage; fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         if: github.event_name != 'pull_request'
         with:

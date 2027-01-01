@@ -7,20 +7,25 @@ Pipelines: GitHub Actions. This is a test-automation teaching project (see `note
 
 Sprint 1 "Walking skeleton" (goal: a tested, CI-built skeleton where a user can create and
 list appointments through the API, with the unit and integration test foundations in place):
-SCRUM-11, 12, 14, 15, 16, 30, 31, 34, and the tasks and stories 35 to 38, 40 to 42, 45 and 47.
-Done so far: SCRUM-12, 35, 36, 40, 41, 42 and 45.
+SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47 and 48.
+Done so far: SCRUM-12, 35, 36, 40, 41, 42, 45, 47 and 48. SCRUM-34 is in the next sprint.
+Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95 and 104 to 110).
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
 - SCRUM-11 (5) Solution skeleton: layered .NET 10 solution, web app and test projects (SCRUM-40, done); EF Core on SQL Server without migrations; the database project publishes to an empty server; `docker compose up` starts db, api, web; `install.md`.
 - SCRUM-12 (5, done) CI pipeline (GitHub Actions `.github/workflows/ci.yml`): on every PR build, unit, integration, then Playwright E2E, in pyramid order, fail fast; publish test and coverage reports; branch protection on main.
 - SCRUM-13 (3) Seed data and one-command local setup; seed never applied in production config.
 - SCRUM-3 (3) Health checks (`/health/live`, `/health/ready` with DB check), structured JSON logs with correlation id, global exception handler returning RFC 7807 problem details, covered by integration tests.
-- SCRUM-34 (5, task) CD pipeline (GitHub Actions): after CI passes on main build versioned Docker images for api and web, push to GHCR; publish the database `.dacpac` safely before the new API starts, stopping if data would be lost; deploy to staging then smoke test (health + one Playwright journey); production via GitHub Environment with required-reviewer approval and rollback to previous image tag; secrets from GitHub Secrets; documented; script recreates setup.
-- SCRUM-37 (8, task) SDLC Define phase: FR, NFR and US documents, reviewer gate, requirements sign-off.
-- SCRUM-38 (task) SDLC Design phase: architecture, component specs, ADRs, design sign-off.
+- SCRUM-34 (5, task) CD pipeline on GitHub only: after CI passes on main, build versioned Docker images for api and web and push them to GHCR; start them with SQL Server in a temporary staging environment, publish the `.dacpac`, stopping if data would be lost, and run a smoke test (health check and one Playwright journey); after approval, release the same images; one command runs any released version; nothing specific to one cloud; secrets from GitHub Secrets; an ADR records the hosting decision.
+- SCRUM-37 (3, task) SDLC Define phase, first feature: requirements for creating and listing appointments, reviewer gate, sign-off.
+- SCRUM-38 (3, task) SDLC Design phase, first feature: architecture, component specs, ADRs, sign-off.
+- SCRUM-97 (5, task) SDLC Define phase, the rest of the backlog.
+- SCRUM-98 (5, task) SDLC Design phase, the rest of the backlog.
 - SCRUM-40 (subtask of SCRUM-11, done) Layered, multi-project C# solution.
 - SCRUM-42 (5, done) One Allure report for every test layer, with the pyramid, Jira links and history; published from `main`.
 - SCRUM-44 (3) The AI review checks library usage against current documentation (Context7).
+- SCRUM-94 (5) Deploy the released images to a cloud, from a fork.
+- SCRUM-99 (2, task) The CVE scan fails when the vulnerability source cannot be reached.
 
 ## E2 Appointment scheduling API & data (SCRUM-6)
 - SCRUM-14 (3) DB schema: tables Resource and Appointment (title, start, end, resourceId, status, notes); constraints (end after start, required fields, FKs, indexes on start/resource); schema kept as SQL files in the database project, whose `.dacpac` recreates it from scratch.
@@ -50,28 +55,35 @@ Done so far: SCRUM-12, 35, 36, 40, 41, 42 and 45.
 - SCRUM-29 (3) Data isolation: appointments and resources scoped to owner; another user's record returns 404; admin role manages resources, standard role cannot.
 
 ## E6 Quality & test pyramid (SCRUM-10)
-- SCRUM-30 (5) Unit test standards: xUnit + AwesomeAssertions + NSubstitute for C#, Vitest for TS; no I/O in unit tests; CI fails under 80% line coverage of domain/services; documented mix about 70% unit, 20% integration, 10% E2E.
+- SCRUM-30 (5) Unit test standards: xUnit + AwesomeAssertions + NSubstitute for C#, Vitest for TS; no I/O in unit tests; readable code coverage report; CI fails under 80% line coverage of Domain and Application, or of the web app's logic; documented mix about 70% unit, 20% integration, 10% E2E.
 - SCRUM-31 (5) API integration tests: WebApplicationFactory + Testcontainers (SQL Server); each endpoint happy path, validation errors, 404, 409; DB reset between tests.
 - SCRUM-32 (3) React component tests: Testing Library + Vitest + MSW; forms, calendar, error and empty states; query by role/label.
 - SCRUM-33 (5) Playwright E2E: 5-8 journeys (sign in, create, edit, cancel, double-booking rejected, recurring series); run in CI against docker compose stack; traces only on failure; no retries, condition-based waits.
 - SCRUM-43 (3) UI tests start signed in through the API; only the sign-in page test uses the real form. Needs SCRUM-28.
-- SCRUM-48 (2, task) Coverage plan and list of sources.
+- SCRUM-48 (2, task, done) Coverage plan and list of sources.
 
 ## E7 Bootstrapping and plumbing (SCRUM-46)
 - SCRUM-35 (task, done) App bootstrapping.
 - SCRUM-36 (task, done) Process description.
 - SCRUM-41 (task, done) `install.md` and README links.
 - SCRUM-45 (3, done) Setup script, shared Node version and VS Code tasks.
-- SCRUM-47 (2, task) Documentation refresh.
+- SCRUM-47 (2, task, done) Documentation refresh.
 
 ## E8 Functional coverage (SCRUM-49)
 Details in `coverage_improvement_plan.md`.
 - SCRUM-39 (5, task) Link tests to requirements, calculate what is proven, gate in CI.
 - SCRUM-50 (3) Requirements catalogue.
-- SCRUM-51 (3) Functional coverage on the published report.
+- SCRUM-51 (3) Separate Allure report for functional coverage, per epic, story and requirement, on GitHub Pages.
 - SCRUM-52 (5) Read the listed sources automatically, starting with Jira.
 - SCRUM-53 (5) AI agent chooses the sources and proposes the missing requirements.
 - SCRUM-54 (5) Mutation testing on the business rules.
 - SCRUM-55 (3) Warning when a source changes an approved requirement.
-- SCRUM-56 (2) AI review checks that a test proves the requirement it names.
+- SCRUM-56 (3) A second AI checks that each acceptance criterion is proven by its test and met by the code.
 - SCRUM-57 (5) Another type of source, such as a URL or a PDF.
+
+## E9 Self-running pipeline (SCRUM-96)
+Every 2 hours, build the stories that are clear enough and ask questions about the others. The owner approves every merge.
+- SCRUM-100 (5) Readiness check: only complete stories are built; otherwise, precise questions in Jira.
+- SCRUM-101 (8) AI agents build a ready story, tests first; the code author cannot change the tests.
+- SCRUM-102 (3) Look for work every 2 hours, one story at a time, with a limited number of attempts.
+- SCRUM-103 (5) `review` command: scorecard, tests and code per acceptance criterion, approve or reject.

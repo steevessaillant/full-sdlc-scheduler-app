@@ -13,7 +13,9 @@
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="Allure.Xunit" />
+    <PackageReference Include="AwesomeAssertions" />
     <Using Include="Xunit" />
+    <Using Include="AwesomeAssertions" />
     <Using Include="Allure.Net.Commons.Attributes" />
     <None Include="$(MSBuildThisFileDirectory)allureConfig.json" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
