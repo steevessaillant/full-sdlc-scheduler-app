@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Hard rules
 
+- **CRITICAL: Never guess. If you are not sure, search the web, then weigh your options.**
 - **Everything created must have a script that recreates it** (scaffold, database and migrations, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
 - Commit messages end with:
   ```
