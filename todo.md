@@ -10,17 +10,21 @@ ticket is not closed while a subtask is open.
 
 ## The goal
 
-Every 2 hours, the pipeline looks at the Jira stories. If a story is clear enough, AI agents build it
-and prove every requirement with a test. If not, the pipeline asks its questions in Jira.
+You start the pipeline with one command, `run-full-cicd.sh`, when you want. It takes the story you
+choose, or the next one in Jira. If the story is clear enough, AI builds it, proves each acceptance
+criterion with a test, and opens a pull request. If not, it asks its questions in Jira.
 You approve every merge.
 
-We build the first feature by hand, step by step. Then we automate the steps that worked.
+This is how we test functional coverage: one story at a time. We keep it simple, to learn.
 
 ## 1. Now
 
 - [x] **You:** give the go for this list
-- [x] **Claude:** reshape the work in Jira: first feature only, epic "Self-running pipeline" (SCRUM-96)
+- [x] **Claude:** reshape the work in Jira: first feature only, epic "One-command pipeline" (SCRUM-96)
 - [x] **Claude:** assign every Jira issue to you, finished ones included
+- [ ] **Claude:** `run-full-cicd.sh` and the GitHub Actions workflow it starts (SCRUM-102)
+- [ ] **You:** create a Jira API token, which the pipeline needs to read and update the stories (SCRUM-102)
+- [ ] **You:** run it on one story, then check its functional coverage in the pull request
 
 ## 2. Sprint 1: coverage
 
@@ -55,20 +59,19 @@ Create and list appointments, through the API only. The screens come later.
       (SCRUM-103)
 - [ ] Deployment pipeline on GitHub only: images, temporary staging, approval, release (SCRUM-34)
 
-## 5. Then: the self-running pipeline
+## 5. Then: improve the one-command pipeline, only if needed
 
 - [ ] Read the sources in [business_rules_sources_list.md](business_rules_sources_list.md), starting
       with Jira (SCRUM-52)
 - [ ] AI agent proposes the missing requirements, you approve (SCRUM-53)
-- [ ] Readiness check: can this story be built from A to Z? If not, ask in Jira (SCRUM-100)
-- [ ] Builder agents: one writes the tests, another writes the code (SCRUM-101)
-- [ ] Run every 2 hours, one story at a time, with a limited number of attempts (SCRUM-102)
+- [ ] Stricter check that a story can be built from A to Z (SCRUM-100)
+- [ ] Two AI agents: one writes the tests, another writes the code (SCRUM-101)
 - [ ] Warn when a source changes an approved requirement (SCRUM-55)
 
 ## 6. Later
 
 - [ ] Requirements and design for the rest of the app (SCRUM-97 and 98)
-- [ ] The 16 other app stories, built by the self-running pipeline (epics E2 to E5)
+- [ ] The 16 other app stories, built with the same command (epics E2 to E5)
 - [ ] React component tests (SCRUM-32) and Playwright journeys (SCRUM-33)
 - [ ] UI tests start already signed in (SCRUM-43, needs SCRUM-28)
 - [ ] Demo data and one-command setup (SCRUM-13), logs and error handling (SCRUM-3)
@@ -82,6 +85,7 @@ Create and list appointments, through the API only. The screens come later.
 - [x] The 5 decisions in the coverage plan
 - [x] Hosting: GitHub only for now, a cloud later from a fork
 - [x] You approve every merge
+- [x] You start the pipeline yourself, with one command. It does not run every 2 hours
 - [x] First feature only, then the rest
 - [x] Second AI reviewer: another Claude model to start, as a setting we can change
 - [ ] Move from Node 22 to Node 24? Support for Node 22 ends in April 2027.
@@ -100,4 +104,5 @@ Create and list appointments, through the API only. The screens come later.
 | All documents updated | SCRUM-47 | [7](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/7) |
 | Coverage plan and list of sources | SCRUM-48 | [8](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/8) |
 | Code coverage report and 80% gate | SCRUM-30 | [9](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/9) |
+| Check on the shared test packages, you as the assignee | SCRUM-111 | [10](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/10) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |
