@@ -32,16 +32,17 @@ The 17 tests cover those, the layer rules and the unit test standards.
 
 ## The goal
 
-Every 2 hours, the pipeline looks at the Jira stories. AI agents build the ones that are clear enough
-and prove every requirement with a test. For the others, the pipeline asks its questions in Jira.
-The owner approves every merge.
+The owner starts the pipeline with one command, `run-full-cicd.sh`. It takes the chosen story, or the
+next one in Jira. If the story is clear enough, AI builds it, proves each acceptance criterion with a
+test, and opens a pull request. If not, it asks its questions in Jira. The owner approves every merge.
 
-The first feature, creating and listing appointments through the API, is built by hand with the same
-steps. Then the steps that worked are automated.
+Functional coverage is tested this way, one story at a time.
 
 ## Next, in this order
 
 Details: [coverage_improvement_plan.md](coverage_improvement_plan.md) (SCRUM-48).
+
+**Now:** SCRUM-102, `run-full-cicd.sh` and the GitHub Actions workflow it starts.
 
 **Sprint 1: the first feature**
 
@@ -58,10 +59,10 @@ Details: [coverage_improvement_plan.md](coverage_improvement_plan.md) (SCRUM-48)
 7. SCRUM-56: second AI reviewer, and SCRUM-103: the `review` command
 8. SCRUM-34: CD pipeline, on GitHub only
 
-**Then: the self-running pipeline (SCRUM-96)**
+**Then: improve the one-command pipeline, only if needed (SCRUM-96)**
 
 9. SCRUM-52 and 53: an AI agent reads the sources and proposes requirements
-10. SCRUM-100: readiness check, SCRUM-101: builder agents, SCRUM-102: every 2 hours
+10. SCRUM-100: stricter readiness check, SCRUM-101: separate AI agents for tests and code
 11. SCRUM-55: warning when a source changes an approved requirement
 
 **Later:** requirements and design for the rest (SCRUM-97 and 98), the 16 other app stories, other
@@ -75,6 +76,7 @@ to NFR-004 exist, as unreviewed drafts.
 - **Hosting (2027-01-01):** GitHub only, with no cloud account. Staging is temporary, inside the
   pipeline. The images contain nothing specific to one cloud, so a fork can deploy them later.
 - **Merges:** the owner approves each one.
+- **Start of the pipeline (2027-01-01):** by hand, with one command, not every 2 hours.
 - **Second AI reviewer:** another Claude model to start, as a setting that can change.
 
 ## Open decisions

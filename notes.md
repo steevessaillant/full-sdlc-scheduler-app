@@ -28,8 +28,8 @@ work on. This is a **teaching project for test automation**.
 4. **Two kinds of coverage.** Code coverage shows which lines the tests ran, and blocks a merge under
    80% ([unit test standards](docs/unit-test-standards.md)). Functional coverage shows which
    requirements are proven, and matters more ([plan](coverage_improvement_plan.md)).
-5. **The self-running pipeline** (planned, epic SCRUM-96): every 2 hours, AI agents build the stories
-   that are clear enough, and ask questions about the others. A person approves every merge.
+5. **The one-command pipeline** (planned, epic SCRUM-96): one command starts it for one story. AI
+   builds the story if it is clear enough, or asks questions in Jira. A person approves every merge.
 6. **Repeatability:** everything is created by a script, so the whole project can be
    rebuilt from the repository (see `scripts/`).
 
