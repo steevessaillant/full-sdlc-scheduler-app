@@ -19,7 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   3. Move it to **En cours de revue** when its pull request is opened.
   4. Move it to **Terminé** only after checking on GitHub that the pull request is merged, and after all its subtasks are **Terminé**.
 - **One pull request per story**, with its tests and its documents. The "Update docs" subtask covers the README and every other document the story affects, including `todo.md`.
-- **Every issue has an assignee**: `ai_auto_user` by default, the owner for the owner's own work.
+- **Every issue has an assignee**: the owner, Steeves Saillant.
 - **Everything created must have a script that recreates it** (scaffold, database, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
 
 ## Toolchain

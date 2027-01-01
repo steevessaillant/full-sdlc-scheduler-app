@@ -20,8 +20,7 @@ We build the first feature by hand, step by step. Then we automate the steps tha
 
 - [x] **You:** give the go for this list
 - [x] **Claude:** reshape the work in Jira: first feature only, epic "Self-running pipeline" (SCRUM-96)
-- [ ] **You:** invite `ai_auto_user` to Jira
-- [ ] **Claude:** assign every issue, finished ones included: `ai_auto_user` by default, you for your own work
+- [x] **Claude:** assign every Jira issue to you, finished ones included
 
 ## 2. Sprint 1: coverage
 

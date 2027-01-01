@@ -27,7 +27,7 @@ of the work and the open decisions.
 | Unit test standards, code coverage report and 80% gate | SCRUM-30 | 9 |
 
 There is no business code yet: only the wiring, `/health/live` and a web page with a heading.
-The 16 tests cover those, the layer rules and the unit test standards.
+The 17 tests cover those, the layer rules and the unit test standards.
 
 ## The goal
 

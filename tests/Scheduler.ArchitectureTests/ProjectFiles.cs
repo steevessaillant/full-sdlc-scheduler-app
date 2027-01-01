@@ -11,7 +11,14 @@ internal static class ProjectFiles
     /// <param name="itemType">"ProjectReference" or "PackageReference".</param>
     /// <returns>The names of the referenced projects or packages.</returns>
     public static IEnumerable<string> References(string folder, string project, string itemType) =>
-        XDocument.Load(Path.Combine(Root, folder, project, $"{project}.csproj"))
+        ReadItems(Path.Combine(folder, project, $"{project}.csproj"), itemType);
+
+    /// <returns>The names of the packages that every test project gets.</returns>
+    public static IEnumerable<string> SharedTestPackages() =>
+        ReadItems(Path.Combine("tests", "Directory.Build.props"), "PackageReference");
+
+    private static IEnumerable<string> ReadItems(string file, string itemType) =>
+        XDocument.Load(Path.Combine(Root, file))
             .Descendants(itemType)
             .Select(reference => reference.Attribute("Include")!.Value)
             .Select(name => itemType == "ProjectReference"
