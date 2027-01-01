@@ -2,6 +2,7 @@
 # Runs the tests in pyramid order and stops at the first layer that fails.
 # Usage: ./scripts/test.sh [unit|integration|e2e|all]   (default: all)
 # First run of e2e on a new machine: (cd tests/e2e && npx playwright install chromium)
+# Every test also writes an Allure result, labelled with its layer. See scripts/report.sh.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -14,6 +15,7 @@ dotnet_test() {
 
 unit() {
   echo "== Unit =="
+  export ALLURE_LABEL_layer=unit
   dotnet_test Scheduler.ArchitectureTests
   dotnet_test Scheduler.Domain.UnitTests
   dotnet_test Scheduler.Application.UnitTests
@@ -23,11 +25,13 @@ unit() {
 
 integration() {
   echo "== Integration =="
+  export ALLURE_LABEL_layer=integration
   dotnet_test Scheduler.Api.IntegrationTests
 }
 
 e2e() {
   echo "== End-to-end =="
+  export ALLURE_LABEL_layer=e2e
   install src/scheduler-web
   install tests/e2e
   (cd tests/e2e && npm test -- --trace "${E2E_TRACE:-retain-on-failure}")
@@ -35,6 +39,6 @@ e2e() {
 
 case "${1:-all}" in
   unit | integration | e2e) "$1" ;;
-  all) unit; integration; e2e ;;
+  all) rm -rf TestResults/allure-results; unit; integration; e2e ;;
   *) echo "Usage: $0 [unit|integration|e2e|all]" >&2; exit 2 ;;
 esac

@@ -26,6 +26,7 @@ Run from the repo root unless stated:
 - Build and lint exactly as CI does: `./scripts/build.sh`
 - CVE scan: `./scripts/security-scan.sh`
 - All tests in pyramid order: `./scripts/test.sh` (or one layer: `unit`, `integration`, `e2e`)
+- Test report (Allure, after the tests): `./scripts/report.sh`
 - Single C# test: `dotnet test tests/<project> --filter "FullyQualifiedName~TestName"`
 - Run the API: `dotnet run --project src/Scheduler.Api` (http://localhost:5214/swagger)
 - Run the worker: `dotnet run --project src/Scheduler.Worker`
@@ -44,6 +45,7 @@ One solution, one project per layer. Rules and reasons are in `docs/design/adrs/
 - `tests/`: `Domain.UnitTests` and `Application.UnitTests` (no tests yet), `ArchitectureTests`, `Api.IntegrationTests`, and `e2e` (Playwright, TypeScript).
 
 Project references are checked by `LayerDependencyTests`. When you add a source project, add its rule there.
+Give each new test class or file its epic, feature, story and Jira issue for the Allure report (ADR-003), as the existing tests do. The layer label comes from `scripts/test.sh`.
 Package versions go in `Directory.Packages.props`, never in a `.csproj`.
 
 ## Planned, not yet present

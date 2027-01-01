@@ -79,11 +79,23 @@ write tests/Directory.Build.props <<'XML'
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Allure.Xunit" />
     <Using Include="Xunit" />
+    <Using Include="Allure.Net.Commons.Attributes" />
+    <None Include="$(MSBuildThisFileDirectory)allureConfig.json" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 
 </Project>
 XML
+
+write tests/allureConfig.json <<'JSON'
+{
+  "allure": {
+    "directory": "../../../../../TestResults/allure-results",
+    "links": ["https://steevessaillant.atlassian.net/browse/{issue}"]
+  }
+}
+JSON
 
 write Directory.Packages.props <<'XML'
 <Project>
@@ -99,6 +111,7 @@ write Directory.Packages.props <<'XML'
   </ItemGroup>
 
   <ItemGroup Label="Tests">
+    <PackageVersion Include="Allure.Xunit" Version="2.15.0" />
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
@@ -168,7 +181,8 @@ fi
 if [ ! -f src/scheduler-web/package.json ]; then
   (cd src && npm create vite@latest scheduler-web -- --template react-ts --no-interactive)
   (cd src/scheduler-web && npm install &&
-    npm install -D vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event)
+    npm install -D vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event \
+      allure-vitest@3.17.0 allure-js-commons@3.17.0)
 fi
 
 # ---- End-to-end tests (Playwright + TypeScript) ----
@@ -183,11 +197,50 @@ write tests/e2e/package.json <<'JSON'
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
+    "allure-js-commons": "3.17.0",
+    "allure-playwright": "3.17.0",
     "@types/node": "^22.0.0",
     "typescript": "~5.9.0"
   }
 }
 JSON
 [ -f tests/e2e/package-lock.json ] || (cd tests/e2e && npm install)
+
+# ---- Test report (Allure) ----
+write tests/report/package.json <<'JSON'
+{
+  "name": "scheduler-test-report",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "allure": "3.34.1"
+  }
+}
+JSON
+write tests/report/allurerc.mjs <<'JS'
+import { defineConfig } from 'allure'
+
+export default defineConfig({
+  name: 'Scheduler test report',
+  output: '../../TestResults/allure-report',
+  historyPath: '../../TestResults/allure-history.jsonl',
+  plugins: {
+    awesome: {
+      options: {
+        singleFile: true,
+        groupBy: ['layer', 'epic', 'feature', 'story'],
+        charts: [
+          { type: 'testingPyramid', title: 'Test pyramid', layers: ['unit', 'integration', 'e2e'] },
+          { type: 'currentStatus', title: 'Current status' },
+          { type: 'durations', title: 'Durations by layer', groupBy: 'layer' },
+          { type: 'statusDynamics', title: 'Results over time' },
+          { type: 'durationDynamics', title: 'Duration over time' },
+        ],
+      },
+    },
+  },
+})
+JS
+[ -f tests/report/package-lock.json ] || (cd tests/report && npm install)
 
 echo "Scaffold ready in $ROOT"

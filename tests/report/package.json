@@ -1,0 +1,8 @@
+{
+  "name": "scheduler-test-report",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "allure": "3.34.1"
+  }
+}

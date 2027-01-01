@@ -6,5 +6,15 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test-setup.ts',
+    reporters: [
+      'default',
+      [
+        'allure-vitest/reporter',
+        {
+          resultsDir: '../../TestResults/allure-results',
+          links: { issue: { urlTemplate: 'https://steevessaillant.atlassian.net/browse/%s' } },
+        },
+      ],
+    ],
   },
 })

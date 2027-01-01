@@ -6,6 +6,10 @@ namespace Scheduler.ArchitectureTests;
 /// Guards ADR-001. Reads the project files, so a forbidden reference fails
 /// even before any code uses it.
 /// </summary>
+[AllureEpic("E1: Project foundation & CI/CD")]
+[AllureFeature("Architecture rules")]
+[AllureStory("Layered solution")]
+[AllureIssue("SCRUM-40")]
 public class LayerDependencyTests
 {
     private static readonly string SourceDirectory = Path.Combine(FindRepositoryRoot(), "src");
