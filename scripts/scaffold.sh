@@ -1,23 +1,191 @@
 #!/usr/bin/env bash
-# Recreates the project skeleton (idempotent). Requires: .NET SDK 8, Node 20+.
+# Recreates the solution layout: projects, references, shared build settings, web app and e2e project.
+# Existing files are never overwritten, so it is safe to re-run.
+# Usage: ./scripts/scaffold.sh [target-directory]   (default: this repository)
+# Requires: .NET SDK 10, Node 20.19+ (or 22.12+).
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+ROOT="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+mkdir -p "$ROOT"
 cd "$ROOT"
 
-# ---- API (C# / ASP.NET Core 8) ----
-if [ ! -f api/Scheduler.sln ]; then
-  mkdir -p api && cd api
-  dotnet new sln -n Scheduler
-  dotnet new webapi -n Scheduler.Api -o src/Scheduler.Api --use-controllers --no-https
-  dotnet new xunit -n Scheduler.Api.Tests -o tests/Scheduler.Api.Tests
-  dotnet sln add src/Scheduler.Api tests/Scheduler.Api.Tests
-  dotnet add tests/Scheduler.Api.Tests reference src/Scheduler.Api
-  cd "$ROOT"
+# write <path>: create a file from stdin, unless it already exists.
+write() {
+  if [ -e "$1" ]; then cat >/dev/null; return; fi
+  mkdir -p "$(dirname "$1")"
+  cat >"$1"
+  echo "created $1"
+}
+
+# project <path> <sdk> [item...]: create a .csproj. An item is a project name or "pkg:<package>".
+project() {
+  local path="$1" sdk="$2" item
+  shift 2
+  {
+    echo "<Project Sdk=\"$sdk\">"
+    if [ $# -gt 0 ]; then
+      printf '\n  <ItemGroup>\n'
+      for item in "$@"; do
+        case "$item" in
+          pkg:*) echo "    <PackageReference Include=\"${item#pkg:}\" />" ;;
+          *)
+            case "$path" in
+              src/*) echo "    <ProjectReference Include=\"..\\$item\\$item.csproj\" />" ;;
+              *) echo "    <ProjectReference Include=\"..\\..\\src\\$item\\$item.csproj\" />" ;;
+            esac ;;
+        esac
+      done
+      printf '  </ItemGroup>\n'
+    fi
+    printf '\n</Project>\n'
+  } | write "$path"
+}
+
+# ---- Shared standards ----
+write global.json <<'JSON'
+{
+  "sdk": { "version": "10.0.400", "rollForward": "latestFeature" },
+  "msbuild-sdks": { "Microsoft.Build.Sql": "2.4.0" }
+}
+JSON
+
+write Directory.Build.props <<'XML'
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>
+XML
+
+write tests/Directory.Build.props <<'XML'
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>
+XML
+
+write Directory.Packages.props <<'XML'
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup Label="Application">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests">
+    <PackageVersion Include="coverlet.collector" Version="6.0.2" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageVersion Include="xunit" Version="2.9.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>
+XML
+
+# ---- Source projects ----
+DI=pkg:Microsoft.Extensions.DependencyInjection.Abstractions
+project src/Scheduler.Domain/Scheduler.Domain.csproj Microsoft.NET.Sdk
+project src/Scheduler.Contracts/Scheduler.Contracts.csproj Microsoft.NET.Sdk
+project src/Scheduler.Application/Scheduler.Application.csproj Microsoft.NET.Sdk Scheduler.Domain $DI
+project src/Scheduler.Infrastructure/Scheduler.Infrastructure.csproj Microsoft.NET.Sdk Scheduler.Application $DI
+project src/Scheduler.Api/Scheduler.Api.csproj Microsoft.NET.Sdk.Web \
+  Scheduler.Application Scheduler.Contracts Scheduler.Infrastructure pkg:Swashbuckle.AspNetCore
+project src/Scheduler.Worker/Scheduler.Worker.csproj Microsoft.NET.Sdk.Worker \
+  Scheduler.Application Scheduler.Infrastructure pkg:Microsoft.Extensions.Hosting
+
+write src/Scheduler.Api/Program.cs <<'CS'
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+app.Run();
+CS
+
+write src/Scheduler.Worker/Program.cs <<'CS'
+var builder = Host.CreateApplicationBuilder(args);
+builder.Build().Run();
+CS
+
+# ---- Database project (builds a .dacpac; holds the schema as SQL files) ----
+write src/Scheduler.Database/Scheduler.Database.sqlproj <<'XML'
+<Project>
+
+  <Sdk Name="Microsoft.Build.Sql" />
+
+  <PropertyGroup>
+    <Name>Scheduler.Database</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+</Project>
+XML
+
+write src/Scheduler.Database/Schemas/scheduling.sql <<'SQL'
+CREATE SCHEMA [scheduling];
+SQL
+
+# ---- Test projects, one per pyramid layer ----
+project tests/Scheduler.Domain.UnitTests/Scheduler.Domain.UnitTests.csproj Microsoft.NET.Sdk Scheduler.Domain
+project tests/Scheduler.Application.UnitTests/Scheduler.Application.UnitTests.csproj Microsoft.NET.Sdk Scheduler.Application
+project tests/Scheduler.ArchitectureTests/Scheduler.ArchitectureTests.csproj Microsoft.NET.Sdk
+project tests/Scheduler.Api.IntegrationTests/Scheduler.Api.IntegrationTests.csproj Microsoft.NET.Sdk \
+  Scheduler.Api pkg:Microsoft.AspNetCore.Mvc.Testing
+
+# ---- Solution ----
+if [ ! -f Scheduler.sln ]; then
+  dotnet new sln -n Scheduler --format sln
+  dotnet sln add src/*/*.csproj src/Scheduler.Database/Scheduler.Database.sqlproj --solution-folder src
+  dotnet sln add tests/*/*.csproj --solution-folder tests
 fi
 
-# ---- Web (React + TypeScript + Vite + Vitest) ----
-if [ ! -f web/package.json ]; then
-  npm create vite@latest web -- --template react-ts
-  (cd web && npm install && npm install -D vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event)
+# ---- Web app (React + TypeScript) ----
+if [ ! -f src/scheduler-web/package.json ]; then
+  (cd src && npm create vite@latest scheduler-web -- --template react-ts --no-interactive)
+  (cd src/scheduler-web && npm install &&
+    npm install -D vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event)
 fi
-echo "Scaffold ready."
+
+# ---- End-to-end tests (Playwright + TypeScript) ----
+write tests/e2e/package.json <<'JSON'
+{
+  "name": "scheduler-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.0"
+  }
+}
+JSON
+[ -f tests/e2e/package-lock.json ] || (cd tests/e2e && npm install)
+
+echo "Scaffold ready in $ROOT"

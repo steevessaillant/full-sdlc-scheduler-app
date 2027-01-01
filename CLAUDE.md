@@ -14,51 +14,43 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **CRITICAL: Never guess. If you are not sure, search the web, then weigh your options.**
 - **Everything created must have a script that recreates it** (scaffold, database and migrations, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
-- Commit messages end with:
-  ```
-  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-  Claude-Session: https://claude.ai/code/session_01L2voNE1HLP6vEroWPZogW7
-  ```
 
 ## Toolchain
 
-.NET SDK 8.0 and Node 22 (scaffold needs .NET 8, Node 20+). Bootstrap with `./scripts/scaffold.sh` (idempotent; creates `api/` and `web/` only if missing).
+.NET SDK 10 and Node 22. `./scripts/scaffold.sh [dir]` recreates the solution layout and never overwrites existing files.
 
 ## Commands
 
-Backend (run from `api/`):
-- Build: `dotnet build` (0 warnings/errors currently)
-- Test: `dotnet test`
-- Single test: `dotnet test --filter "FullyQualifiedName~TestName"`
-- Coverage: `dotnet test --collect:"XPlat Code Coverage"` (not yet run)
-- Run: `dotnet run --project src/Scheduler.Api`
+Run from the repo root unless stated:
+- Build: `dotnet build` (warnings are errors; also builds the database `.dacpac`)
+- All tests in pyramid order: `./scripts/test.sh` (or one layer: `unit`, `integration`, `e2e`)
+- Single C# test: `dotnet test tests/<project> --filter "FullyQualifiedName~TestName"`
+- Run the API: `dotnet run --project src/Scheduler.Api` (http://localhost:5214/swagger)
+- Run the worker: `dotnet run --project src/Scheduler.Worker`
 
-Frontend (run from `web/`):
-- Install: `npm ci` (or `npm install`)
-- Build: `npm run build` (`tsc -b && vite build`)
-- Lint: `npm run lint` (oxlint, not ESLint)
-- Dev server: `npm run dev`
-- Tests: `npx vitest run` (single file: `npx vitest run path/to/file.test.tsx`). It currently exits 1 because there are no test files, and there is no `test` script or vitest config yet.
+Web (from `src/scheduler-web`): `npm ci`, `npm run dev`, `npm run build`, `npm run lint` (oxlint), `npm test`.
 
-No formatter is configured in either stack.
+E2E (from `tests/e2e`): `npm ci`, `npx playwright install chromium` once per machine, `npm test`, `npm run typecheck`.
 
 ## Architecture
 
-Two independent projects in one repo:
+One solution, one project per layer. Rules and reasons are in `docs/design/adrs/ADR-001-layered-solution.md`.
 
-- `api/Scheduler.sln`
-  - `src/Scheduler.Api`: net8.0 Web API with controllers and Swashbuckle 6.6.2. It is still the unmodified webapi template, including the WeatherForecast sample.
-  - `tests/Scheduler.Api.Tests`: xunit 2.4.2, Test.Sdk 17.6.0 (old), coverlet.collector. It has one empty placeholder test.
-- `web/`: Vite react-ts app (React 19, TypeScript, vite 8, vitest 5, React Testing Library, jsdom). `App.tsx` is still the counter demo.
+- `src/Scheduler.Domain`, `.Application`, `.Infrastructure`, `.Contracts`, `.Api`, `.Worker`: C# projects. Still mostly empty: only the wiring and `/health/live` exist.
+- `src/Scheduler.Database`: SQL database project (`.dacpac`). It owns the schema; do not add EF Core migrations.
+- `src/scheduler-web`: React + TypeScript (Vite).
+- `tests/`: `Domain.UnitTests` and `Application.UnitTests` (no tests yet), `ArchitectureTests`, `Api.IntegrationTests`, and `e2e` (Playwright, TypeScript).
+
+Project references are checked by `LayerDependencyTests`. When you add a source project, add its rule there.
+Package versions go in `Directory.Packages.props`, never in a `.csproj`.
 
 ## Planned, not yet present
 
 Do not assume these exist:
 - Domain: appointments, resources, recurrence, reminders, JWT auth, iCalendar export
-- EF Core + SQL Server (Docker) and migrations
-- Testcontainers integration tests; xUnit with FluentAssertions and NSubstitute
-- Web tests: vitest config, `test` script, MSW
-- Playwright E2E
+- EF Core, database tables and SQL Server in Docker
+- Testcontainers, FluentAssertions and NSubstitute
+- MSW for web tests
 - GitHub Actions CI and CD workflows
 - Dockerfiles and compose
-- A real README (currently one line) and ADRs/design docs
+- Design docs other than ADR-001

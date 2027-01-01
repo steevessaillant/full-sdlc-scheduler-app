@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Scheduler.Domain\Scheduler.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

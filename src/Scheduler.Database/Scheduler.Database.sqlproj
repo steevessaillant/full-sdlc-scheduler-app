@@ -1,0 +1,11 @@
+<Project>
+
+  <Sdk Name="Microsoft.Build.Sql" />
+
+  <PropertyGroup>
+    <Name>Scheduler.Database</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+</Project>
