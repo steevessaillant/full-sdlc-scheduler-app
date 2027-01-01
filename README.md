@@ -19,6 +19,9 @@ The [published test report](https://steevessaillant.github.io/full-sdlc-schedule
 | [sdlc-description.md](sdlc-description.md) | How we work: Jira, pull requests, review, definition of done |
 | [agentic-sdlc_sdlc_explained.md](agentic-sdlc_sdlc_explained.md) | The SDLC phases, and how requirements map to epics, stories and tests |
 | [plan.md](plan.md) | Current plan |
+| [todo.md](todo.md) | Short checklist of what is done and what comes next |
+| [coverage_improvement_plan.md](coverage_improvement_plan.md) | Plan for code coverage, functional coverage and mutation testing |
+| [business_rules_sources_list.md](business_rules_sources_list.md) | Where the business rules are written, for people and for the AI agent |
 | [Jira backlog snapshot](docs/requirements/jira-backlog-snapshot.md) | Epics and stories |
 | [CLAUDE.md](CLAUDE.md) | Instructions for Claude Code |
 

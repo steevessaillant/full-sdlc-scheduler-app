@@ -16,7 +16,7 @@ Done so far: SCRUM-12, 35, 36, 40, 41, 42 and 45.
 - SCRUM-13 (3) Seed data and one-command local setup; seed never applied in production config.
 - SCRUM-3 (3) Health checks (`/health/live`, `/health/ready` with DB check), structured JSON logs with correlation id, global exception handler returning RFC 7807 problem details, covered by integration tests.
 - SCRUM-34 (5, task) CD pipeline (GitHub Actions): after CI passes on main build versioned Docker images for api and web, push to GHCR; publish the database `.dacpac` safely before the new API starts, stopping if data would be lost; deploy to staging then smoke test (health + one Playwright journey); production via GitHub Environment with required-reviewer approval and rollback to previous image tag; secrets from GitHub Secrets; documented; script recreates setup.
-- SCRUM-37 (task) SDLC Define phase: FR, NFR and US documents, reviewer gate, requirements sign-off.
+- SCRUM-37 (8, task) SDLC Define phase: FR, NFR and US documents, reviewer gate, requirements sign-off.
 - SCRUM-38 (task) SDLC Design phase: architecture, component specs, ADRs, design sign-off.
 - SCRUM-40 (subtask of SCRUM-11, done) Layered, multi-project C# solution.
 - SCRUM-42 (5, done) One Allure report for every test layer, with the pyramid, Jira links and history; published from `main`.
@@ -50,12 +50,12 @@ Done so far: SCRUM-12, 35, 36, 40, 41, 42 and 45.
 - SCRUM-29 (3) Data isolation: appointments and resources scoped to owner; another user's record returns 404; admin role manages resources, standard role cannot.
 
 ## E6 Quality & test pyramid (SCRUM-10)
-- SCRUM-30 (3) Unit test standards: xUnit + FluentAssertions + NSubstitute for C#, Vitest for TS; no I/O in unit tests; CI fails under 80% line coverage of domain/services; documented mix about 70% unit, 20% integration, 10% E2E.
+- SCRUM-30 (5) Unit test standards: xUnit + AwesomeAssertions + NSubstitute for C#, Vitest for TS; no I/O in unit tests; CI fails under 80% line coverage of domain/services; documented mix about 70% unit, 20% integration, 10% E2E.
 - SCRUM-31 (5) API integration tests: WebApplicationFactory + Testcontainers (SQL Server); each endpoint happy path, validation errors, 404, 409; DB reset between tests.
 - SCRUM-32 (3) React component tests: Testing Library + Vitest + MSW; forms, calendar, error and empty states; query by role/label.
 - SCRUM-33 (5) Playwright E2E: 5-8 journeys (sign in, create, edit, cancel, double-booking rejected, recurring series); run in CI against docker compose stack; traces only on failure; no retries, condition-based waits.
-- SCRUM-39 (task) Test traceability: tag tests with layer and requirement, generate the matrix, check it in CI.
 - SCRUM-43 (3) UI tests start signed in through the API; only the sign-in page test uses the real form. Needs SCRUM-28.
+- SCRUM-48 (2, task) Coverage plan and list of sources.
 
 ## E7 Bootstrapping and plumbing (SCRUM-46)
 - SCRUM-35 (task, done) App bootstrapping.
@@ -63,3 +63,15 @@ Done so far: SCRUM-12, 35, 36, 40, 41, 42 and 45.
 - SCRUM-41 (task, done) `install.md` and README links.
 - SCRUM-45 (3, done) Setup script, shared Node version and VS Code tasks.
 - SCRUM-47 (2, task) Documentation refresh.
+
+## E8 Functional coverage (SCRUM-49)
+Details in `coverage_improvement_plan.md`.
+- SCRUM-39 (5, task) Link tests to requirements, calculate what is proven, gate in CI.
+- SCRUM-50 (3) Requirements catalogue.
+- SCRUM-51 (3) Functional coverage on the published report.
+- SCRUM-52 (5) Read the listed sources automatically, starting with Jira.
+- SCRUM-53 (5) AI agent chooses the sources and proposes the missing requirements.
+- SCRUM-54 (5) Mutation testing on the business rules.
+- SCRUM-55 (3) Warning when a source changes an approved requirement.
+- SCRUM-56 (2) AI review checks that a test proves the requirement it names.
+- SCRUM-57 (5) Another type of source, such as a URL or a PDF.
