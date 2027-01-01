@@ -5,13 +5,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `full-sdlc-scheduler-app` is an appointment scheduler built as a **teaching project for test automation**. The app is only a vehicle; the emphasis is the test pyramid (about 70% unit / 20% integration / 10% E2E) and CI/CD. See `notes.md`.
 
-- Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). For now, push directly to `main`; no PRs.
+- Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). **Pull requests only**: never push directly to `main`. Every story and task is tracked in Jira and goes through review; see `sdlc-description.md`. Branches are `feature/SCRUM-<n>-<slug>`; commit messages start with the Jira key. (Exception: SCRUM-35 "App bootstrapping", done before this process.)
 - CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002).
-- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10; stories SCRUM-1..4 and 11..33; CD task SCRUM-34. Sprint 1 is "Walking skeleton".
+- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, process and SDLC tasks SCRUM-35..39. Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
 ## Hard rules
 
+- **CRITICAL: Never guess. If you are not sure, search the web, then weigh your options.**
 - **Everything created must have a script that recreates it** (scaffold, database and migrations, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
 
 ## Toolchain
