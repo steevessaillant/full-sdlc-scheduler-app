@@ -32,20 +32,21 @@ Jira holds the details and the official status; this is the short list.
 
 ## Now: coverage
 
-Order and details: [coverage_improvement_plan.md](coverage_improvement_plan.md). COV-n becomes a real Jira key once you approve the plan.
+Order and details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
 
 - [x] **Claude:** write the coverage plan (SCRUM-48)
-- [ ] **You:** review the plan, answer its 4 open decisions, and merge the pull request (SCRUM-48)
-- [ ] **Claude:** create the epic and the tickets in Jira, and update SCRUM-30, 37 and 39
+- [x] **You:** approve the plan and its decisions (SCRUM-48)
+- [ ] **You:** merge [pull request 8](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/8) (SCRUM-48)
+- [x] **Claude:** create the epic (SCRUM-49) and the tickets in Jira, and update SCRUM-30, 37 and 39
 - [ ] **Claude:** readable code coverage and the 80% gate (SCRUM-30)
-- [ ] **Claude:** requirements catalogue and its check (COV-1)
+- [ ] **Claude:** requirements catalogue and its check (SCRUM-50)
 
 ## Then: requirements and design
 
 - [ ] **Claude:** fill the catalogue and write the requirements, one epic at a time (SCRUM-37)
 - [ ] **You:** sign off the requirements (SCRUM-37)
 - [ ] **Claude:** functional coverage: matching, calculation and gates (SCRUM-39)
-- [ ] **Claude:** functional coverage on the published report (COV-2)
+- [ ] **Claude:** functional coverage on the published report (SCRUM-51)
 - [ ] **Claude:** write the design documents (SCRUM-38)
 - [ ] **You:** sign off the design (SCRUM-38)
 
@@ -56,22 +57,21 @@ Order and details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
 - [ ] Create an appointment (SCRUM-15)
 - [ ] List appointments (SCRUM-16)
 - [ ] API integration tests on a real SQL Server (SCRUM-31)
-- [ ] Mutation testing on the business rules, C# and TypeScript (COV-5)
+- [ ] Mutation testing on the business rules, C# and TypeScript (SCRUM-54)
 - [ ] Deployment pipeline (SCRUM-34)
 
 ## Later: requirements straight from the sources
 
-- [ ] Read the sources in [business_rules_sources_list.md](business_rules_sources_list.md), starting with Jira (COV-3)
-- [ ] AI agent chooses the sources and proposes the missing requirements, you approve (COV-4)
-- [ ] Warn when a source changes an approved requirement (COV-6)
-- [ ] AI review checks that a test proves what it claims (COV-7)
-- [ ] Add another type of source: URL, PDF, SharePoint (COV-8)
+- [ ] Read the sources in [business_rules_sources_list.md](business_rules_sources_list.md), starting with Jira (SCRUM-52)
+- [ ] AI agent chooses the sources and proposes the missing requirements, you approve (SCRUM-53)
+- [ ] Warn when a source changes an approved requirement (SCRUM-55)
+- [ ] AI review checks that a test proves what it claims (SCRUM-56)
+- [ ] Add another type of source: URL, PDF, SharePoint (SCRUM-57)
 - [ ] UI tests start signed in through the API; only the sign-in page test uses the real form (SCRUM-43, needs SCRUM-28)
 
 ## Your decisions
 
-- [x] Sources: no Confluence, a sources list with Jira only
-- [ ] The 4 open decisions in the coverage plan: public text, Jira credential, assertion library, 100% rule per story
+- [x] The 5 decisions in the coverage plan
 - [ ] Where should staging and production be hosted? Needed for SCRUM-34.
 - [ ] Move from Node 22 to Node 24? Support for Node 22 ends in April 2027.
 

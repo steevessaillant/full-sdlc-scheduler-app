@@ -1,7 +1,7 @@
 # Coverage improvement plan
 
-Status: proposed, for the owner's approval ([SCRUM-48](https://steevessaillant.atlassian.net/browse/SCRUM-48)).
-No ticket listed here exists in Jira until the plan is approved, except those marked "exists".
+Status: approved by the owner on 2027-01-01 ([SCRUM-48](https://steevessaillant.atlassian.net/browse/SCRUM-48)).
+All tickets listed here exist in Jira, which holds their official text and status.
 
 ## 1. The goal
 
@@ -101,6 +101,8 @@ The Allure results already hold every test's layer and outcome, so one script ca
 | **Not tested** | No test, or only skipped tests |
 | **Changed** | The source text changed after approval |
 
+Which state wins when a requirement is both changed and failing is settled in SCRUM-55.
+
 Functional coverage = proven ÷ approved requirements with `verify: test`, per story, feature and epic.
 Requirements with `verify: review` are listed separately and never counted as proven by a test.
 
@@ -112,7 +114,7 @@ Requirements with `verify: review` are listed separately and never counted as pr
 | Functional, no step back | A requirement proven on `main` no longer is | SCRUM-39 |
 | Links | A test names an ID that is not in the catalogue | SCRUM-39 |
 | Code | Line coverage of Domain and Application, or of the web app's logic, is under 80% | SCRUM-30 |
-| Mutation | The mutation score of changed business rules is under the threshold | COV-5 |
+| Mutation | The mutation score of changed business rules is under the threshold | SCRUM-54 |
 
 Coverage of the whole backlog is **shown but never blocks**: most stories are simply not built yet.
 
@@ -135,50 +137,49 @@ It also protects functional coverage: a test can carry the right tag and still c
 
 ## 4. Jira tickets
 
-`COV-n` is a placeholder until Jira gives the real key. The new tickets go in a **new epic, "E8:
-Functional coverage"**.
+The new tickets are in the epic **E8, "Functional coverage"** (SCRUM-49).
 
-### Existing tickets to change
+### Existing tickets, changed
 
 | Ticket | Change | Points |
 |---|---|---|
-| SCRUM-30 (exists) | Add: readable code coverage report for C# and TypeScript in every run; gate proven with a planted gap | 3 → 5 |
-| SCRUM-37 (exists) | Add: the catalogue is filled for every story and signed off. Each FR and US points to its catalogue IDs | none → 8 |
-| SCRUM-39 (exists) | Reword: tests point to catalogue IDs instead of FR numbers; calculates functional coverage and applies its three gates. Keeps the 70/20/10 check. Moves to E8 | none → 5 |
+| SCRUM-30 | Add: readable code coverage report for C# and TypeScript in every run; gate proven with a planted gap | 3 → 5 |
+| SCRUM-37 | Add: the catalogue is filled for every story and signed off. Each FR and US points to its catalogue IDs | none → 8 |
+| SCRUM-39 | Reword: tests point to catalogue IDs instead of FR numbers; calculates functional coverage and applies its three gates. Keeps the 70/20/10 check. Moves to E8 | none → 5 |
 
 ### New tickets
 
 | ID | Story | Points | Needs |
 |---|---|---|---|
-| COV-1 | As a test architect, I want one requirements catalogue so that every test can point to an exact behaviour | 3 | none |
-| COV-2 | As a product owner, I want functional coverage per feature and story on the published report so that I can see what is proven | 3 | SCRUM-39 |
-| COV-3 | As a product owner, I want the listed sources read automatically, starting with Jira, so that the catalogue follows the business rules | 5 | COV-1 |
-| COV-4 | As a product owner, I want an AI agent to choose the sources and propose the missing requirements so that I only review and approve | 5 | COV-3 |
-| COV-5 | As a developer, I want mutation testing on the business rules so that weak tests are found | 5 | SCRUM-30, first business rule |
-| COV-6 | As a product owner, I want a warning when a source changes an approved requirement so that no test is silently out of date | 3 | COV-3 |
-| COV-7 | As a reviewer, I want the AI review to check that a test really proves the requirement it names | 2 | SCRUM-39 |
-| COV-8 | As a product owner, I want to add another type of source, such as a URL or a PDF, so that rules written outside Jira are covered | 5 | COV-4, a real source to add |
+| SCRUM-50 | As a test architect, I want one requirements catalogue so that every test can point to an exact behaviour | 3 | none |
+| SCRUM-51 | As a product owner, I want functional coverage per feature and story on the published report so that I can see what is proven | 3 | SCRUM-39 |
+| SCRUM-52 | As a product owner, I want the listed sources read automatically, starting with Jira, so that the catalogue follows the business rules | 5 | SCRUM-50 |
+| SCRUM-53 | As a product owner, I want an AI agent to choose the sources and propose the missing requirements so that I only review and approve | 5 | SCRUM-52 |
+| SCRUM-54 | As a developer, I want mutation testing on the business rules so that weak tests are found | 5 | SCRUM-30, first business rule |
+| SCRUM-55 | As a product owner, I want a warning when a source changes an approved requirement so that no test is silently out of date | 3 | SCRUM-52 |
+| SCRUM-56 | As a reviewer, I want the AI review to check that a test really proves the requirement it names | 2 | SCRUM-39 |
+| SCRUM-57 | As a product owner, I want to add another type of source, such as a URL or a PDF, so that rules written outside Jira are covered | 5 | SCRUM-53, a real source to add |
 
 **Acceptance criteria**
 
-- **COV-1:** the format is documented and recorded in ADR-004; a script rejects duplicate or reused
+- **SCRUM-50:** the format is documented and recorded in ADR-004; a script rejects duplicate or reused
   IDs, missing sources and unknown features; it runs in CI; SCRUM-15 and SCRUM-18 are entered as
   examples.
-- **COV-2:** a page next to the Allure report shows both coverages, each requirement's state, its
+- **SCRUM-51:** a page next to the Allure report shows both coverages, each requirement's state, its
   tests and its Jira link; each pull request shows the result for its own story.
-- **COV-3:** a script checks that every entry of the sources list is complete and has a known type;
+- **SCRUM-52:** a script checks that every entry of the sources list is complete and has a known type;
   the Jira reader uses a read-only credential; the same Jira content gives the same file; no names or
   email addresses are saved; it runs on demand and weekly.
-- **COV-4:** the agent uses only active sources from the list and reports which it used and why;
+- **SCRUM-53:** the agent uses only active sources from the list and reports which it used and why;
   proposals arrive as a pull request, each quoting its source; gaps and conflicts are listed as
   questions; existing IDs are untouched; text in a source cannot make the agent do anything else, and
   the agent has no access to secrets other than its own.
-- **COV-5:** C# and TypeScript business rules are covered; changed files run on pull requests and
+- **SCRUM-54:** C# and TypeScript business rules are covered; changed files run on pull requests and
   everything runs weekly; a planted weak test is caught; the threshold is recorded in an ADR.
-- **COV-6:** a changed or deleted criterion marks its requirement "Changed" and names the tests to
+- **SCRUM-55:** a changed or deleted criterion marks its requirement "Changed" and names the tests to
   check.
-- **COV-7:** a planted test with the right tag and no real check is reported.
-- **COV-8:** one new type of source works by adding its reader and one entry in the list; the agent
+- **SCRUM-56:** a planted test with the right tag and no real check is reported.
+- **SCRUM-57:** one new type of source works by adding its reader and one entry in the list; the agent
   itself does not change; the `publish` setting is respected.
 
 Total: 31 points of new tickets, and 18 for the three existing ones.
@@ -190,17 +191,17 @@ One row is one branch and one pull request. Commit messages start with the ticke
 | # | Ticket | Planned commits |
 |---|---|---|
 | 1 | SCRUM-30 | unit test standards and libraries · readable C# and TypeScript coverage report · 80% gate, with its proof |
-| 2 | COV-1 | ADR-004 · catalogue format and check · first two stories · check in CI |
+| 2 | SCRUM-50 | ADR-004 · catalogue format and check · first two stories · check in CI |
 | 3 | SCRUM-37 | catalogue and FR, NFR, US documents, one epic per commit · review and sign-off |
 | 4 | SCRUM-39 | `covers` label on the existing tests · functional coverage script and its own tests · gates in CI |
-| 5 | COV-2 | coverage page · summary on each pull request · published with the Allure report |
+| 5 | SCRUM-51 | coverage page · summary on each pull request · published with the Allure report |
 | 6 | SCRUM-14, 15, 16 | the first real feature, tests first, each test naming its requirement |
-| 7 | COV-5 | Stryker.NET · StrykerJS · pull request and weekly runs · threshold and ADR |
-| 8 | COV-3 | check of the sources list · Jira reader · workflow · `install.md` setup |
-| 9 | COV-4 | agent that chooses sources · proposals as a pull request · injection test |
-| 10 | COV-6 | change detection · report state |
-| 11 | COV-7 | review prompt · planted test |
-| 12 | COV-8 | reader for the new type · its entry in the list |
+| 7 | SCRUM-54 | Stryker.NET · StrykerJS · pull request and weekly runs · threshold and ADR |
+| 8 | SCRUM-52 | check of the sources list · Jira reader · workflow · `install.md` setup |
+| 9 | SCRUM-53 | agent that chooses sources · proposals as a pull request · injection test |
+| 10 | SCRUM-55 | change detection · report state |
+| 11 | SCRUM-56 | review prompt · planted test |
+| 12 | SCRUM-57 | reader for the new type · its entry in the list |
 
 The design phase (SCRUM-38) and its sign-off still come before step 6. SCRUM-11 (database) also comes
 before step 6.
@@ -208,26 +209,27 @@ before step 6.
 **First visible result:** after step 5, the published page shows functional coverage at 0% of the
 product requirements. From step 6 on, it rises with each feature.
 
-## 6. Decisions for the owner
+## 6. Decisions
 
-1. **Sources.** *Decided on 2027-01-01:* no Confluence support for now. The agent uses the sources
-   list, with Jira as the only source.
+All taken by the owner on 2027-01-01.
+
+1. **Sources.** No Confluence support for now. The agent uses the sources list, with Jira as the only
+   source.
 2. **Public text.** The repository and the report are public, so the imported Jira text becomes public
-   too. *Recommended: accept it for this teaching project.* Each source has its own `publish` setting.
-3. **Jira credential.** GitHub Actions needs a read-only Atlassian token, stored as a GitHub secret.
-   Needed for COV-3 only.
-4. **Assertion library.** SCRUM-30 names FluentAssertions. Version 8 is free for open-source and
-   non-commercial use, and paid for commercial use. Students may reuse this at work. *Recommended:
-   AwesomeAssertions, a free alternative.*
+   too. Accepted. The stories are checked for private data before the first import (SCRUM-52).
+3. **Jira credential.** A read-only Atlassian token, stored as a GitHub secret, is created when SCRUM-52
+   starts.
+4. **Assertion library.** AwesomeAssertions, which is free. FluentAssertions 8 is paid for commercial
+   use, and students may reuse this at work.
 5. **The 100% rule per story.** A story cannot be finished with an unproven requirement.
-   *Recommended: yes, with `verify: review` as the visible exception.*
+   `verify: review` is the visible exception.
 
 ## 7. Still to check
 
-- Stryker.NET on this project's .NET 10 version: its documentation does not name it (COV-5).
-- Which Atlassian token scopes are enough: reports differ (COV-3).
+- Stryker.NET on this project's .NET 10 version: its documentation does not name it (SCRUM-54).
+- Which Atlassian token scopes are enough: reports differ (SCRUM-52).
 - Checks do not start by themselves on a pull request opened with the default GitHub Actions token;
-  COV-4 must find the right way.
+  SCRUM-53 must find the right way.
 
 ## 8. Sources
 

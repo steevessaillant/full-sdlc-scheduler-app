@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). **Pull requests only**: never push directly to `main`. Every story and task is tracked in Jira and goes through review; see `sdlc-description.md`. Branches are `feature/SCRUM-<n>-<slug>`; commit messages start with the Jira key. (Exception: SCRUM-35 "App bootstrapping", done before this process.)
 - CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002).
-- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup); stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..47 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
+- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup), E8 "Functional coverage" = SCRUM-49; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..57 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
 ## Hard rules
@@ -60,7 +60,7 @@ Package versions go in `Directory.Packages.props`, never in a `.csproj`.
 Do not assume these exist:
 - Domain: appointments, resources, recurrence, reminders, JWT auth, iCalendar export
 - EF Core, database tables and SQL Server in Docker
-- Testcontainers, FluentAssertions and NSubstitute
+- Testcontainers, AwesomeAssertions and NSubstitute
 - MSW for web tests
 - CD workflow (deployment)
 - Dockerfiles and compose

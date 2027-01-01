@@ -3,7 +3,7 @@
 Where the business rules of this project are written. An AI agent reads this file, decides which
 sources can answer its question, and reads only those. People edit this file to add a source.
 
-The agent described here is planned (COV-3 and COV-4 in
+The agent described here is planned (SCRUM-52 and SCRUM-53 in
 [coverage_improvement_plan.md](coverage_improvement_plan.md)).
 
 ## Instructions for the agent
@@ -80,7 +80,7 @@ Every source has the same fields, in the same order.
 | `confluence` | `site`, `space`, `label` |
 | `file` | `path` in this repository |
 
-Only `jira` is planned for now. Another type needs its reader first (COV-8).
+Only `jira` is planned for now. Another type needs its reader first (SCRUM-57).
 
 ## Adding a source
 

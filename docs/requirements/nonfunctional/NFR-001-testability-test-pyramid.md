@@ -24,13 +24,13 @@ This is a teaching project for test automation (`notes.md`). The scheduler is on
 
 ## Requirements
 1. The automated test mix SHALL be approximately 70% unit, 20% integration, 10% end-to-end (ratio is a target, not a hard gate). The mix SHALL be documented.
-2. Unit layer (SCRUM-30): xUnit + FluentAssertions + NSubstitute for C#, Vitest for TypeScript. Unit tests SHALL perform no I/O.
+2. Unit layer (SCRUM-30): xUnit + AwesomeAssertions + NSubstitute for C#, Vitest for TypeScript. Unit tests SHALL perform no I/O.
 3. API integration layer (SCRUM-31): WebApplicationFactory + Testcontainers (real SQL Server). Each endpoint SHALL have happy-path, validation-error, 404 and 409 cases where applicable. The database SHALL be reset between tests.
 4. Component layer (SCRUM-32): Testing Library + Vitest + MSW; forms, calendar, error and empty states; queries by role/label.
 5. E2E layer (SCRUM-33): Playwright, 5-8 critical journeys (sign in, create, edit, cancel, double-booking rejected, recurring series), run against the docker compose stack; traces only on failure; no retries; condition-based waits (no fixed sleeps).
 
 ## Current status
-PARTIAL. All three layers run with `scripts/test.sh`: xUnit and Vitest (10 tests), WebApplicationFactory (1) and Playwright (1). The Allure report shows the mix (ADR-003). Not present yet: Testcontainers, FluentAssertions, NSubstitute, MSW and tests of business behaviour.
+PARTIAL. All three layers run with `scripts/test.sh`: xUnit and Vitest (10 tests), WebApplicationFactory (1) and Playwright (1). The Allure report shows the mix (ADR-003). Not present yet: Testcontainers, AwesomeAssertions, NSubstitute, MSW and tests of business behaviour.
 
 ## Verification
 CI runs each layer (see NFR-002). Related: FR-003 (test-suites).
