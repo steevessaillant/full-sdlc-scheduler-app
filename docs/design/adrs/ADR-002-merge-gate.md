@@ -1,0 +1,57 @@
+---
+id: "ADR-002"
+title: "Merge gate: automated checks, AI review, then human approval"
+status: "proposed"
+date: "2027-01-01"
+focus_track: "security"
+supersedes: ""
+superseded_by: ""
+---
+
+# ADR-002: Merge gate: automated checks, AI review, then human approval
+
+## Status
+Proposed. Accepted when the SCRUM-12 pull request is merged.
+
+## Context
+Changes reach `main` only through pull requests. We want an agent to review each one, known
+vulnerabilities to block a merge, and a person to make the final decision.
+
+GitHub does not let authors approve their own pull request. This repository has one
+maintainer, so requiring an approving review would block every merge.
+
+## Decision
+We will require two checks on `main`, both from `.github/workflows/ci.yml`.
+
+```mermaid
+flowchart LR
+    PR[Pull request] --> B[Build and lint]
+    B --> U[Unit] --> I[Integration] --> E[End-to-end]
+    B --> A[AI review]
+    PR --> C[CVE scan]
+    PR --> Q[CodeQL]
+    E --> G{Quality gate}
+    A --> G
+    C --> G
+    Q --> G
+    G -- pass --> H{Human approval}
+    H -- approved --> M[Squash merge, branch deleted]
+```
+
+- **Quality gate** passes only if every job before it succeeded. A skipped job counts as a failure.
+- **CVE scan** fails on a High or Critical vulnerability in any NuGet or npm dependency. It also
+  runs weekly, because vulnerabilities are published after code is merged.
+- **CodeQL** looks for vulnerabilities in our own code. Branch rules block High or Critical alerts.
+- **AI review** comments on the pull request and blocks the merge if it requests changes.
+- **Human approval** uses the protected `human-review` environment, which a sole maintainer can
+  approve. When a second maintainer joins, require an approving review instead.
+- Third-party actions are pinned to a commit, so a moved tag cannot change what runs.
+- `scripts/configure-github.sh` applies the repository settings.
+
+## Consequences
+- The reviewer is asked only after the automated checks pass.
+- A new vulnerability in an existing dependency can block an unrelated pull request.
+- The agent can be wrong. Re-run its job or fix the finding; there is no bypass.
+- Pull requests from forks cannot pass, because GitHub withholds secrets from them.
+- The agent needs a Claude credential and uses its quota on every push.
+- There is no coverage threshold yet, because the domain has no code to measure.
