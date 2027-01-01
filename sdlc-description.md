@@ -36,6 +36,21 @@ Statuses on the SCRUM board:
 | En cours de revue | In review: the pull request is open, waiting for the reviewer |
 | Terminé | Done: the pull request is merged and the definition of done is met |
 
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> todo: issue created and refined
+    todo: À faire
+    doing: En cours
+    review: En cours de revue
+    done: Terminé
+    todo --> doing: branch created
+    doing --> review: pull request opened
+    review --> doing: changes requested
+    review --> done: approved and merged
+    done --> [*]
+```
+
 Rules:
 - An issue moves to **En cours** when its branch is created, to **En cours de revue** when
   its pull request is opened, and to **Terminé** only after the merge.
@@ -60,6 +75,48 @@ Rules:
   - Target branch: `main`.
 - **Merge**: squash merge once the review is approved and CI is green; delete the branch.
   Then move the Jira issue to **Terminé**.
+
+The life of one change, from Jira issue to merge:
+
+```mermaid
+flowchart TD
+    A["Jira issue SCRUM-n exists<br/>status: À faire"] --> B["Create branch<br/>feature/SCRUM-n-slug<br/>status: En cours"]
+    B --> C["Write tests first, then code<br/>run the scripts locally"]
+    C --> D["Push branch and open pull request to main<br/>status: En cours de revue"]
+    D --> E{"CI green?<br/>unit, integration, E2E,<br/>coverage gate"}
+    E -- "No" --> C
+    E -- "Yes" --> F{"Reviewer approves?<br/>reviewer is not the author"}
+    F -- "Changes requested" --> C
+    F -- "Approved" --> G["Squash merge to main<br/>delete the branch"]
+    G --> H["Jira issue moves to Terminé"]
+    F -. "same blocker 3 times" .-> X["Escalate to the repository owner"]
+```
+
+Who acts at each step:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Author
+    participant Jira
+    participant GitHub as GitHub pull request
+    participant CI as GitHub Actions CI
+    actor Reviewer
+    Author->>Jira: Pick issue, move to En cours
+    Author->>GitHub: Push feature/SCRUM-n branch, open PR
+    Author->>Jira: Move to En cours de revue
+    GitHub->>CI: Run unit, integration, E2E, coverage
+    CI-->>GitHub: Status checks
+    Reviewer->>GitHub: Review against the checklist
+    alt Changes requested
+        Reviewer-->>Author: List each blocker
+        Author->>GitHub: Push fixes
+    else Approved
+        Reviewer->>GitHub: Approve
+        Author->>GitHub: Squash merge
+        Author->>Jira: Move to Terminé
+    end
+```
 
 ## 4. The review process
 
@@ -103,13 +160,44 @@ An issue is done when:
 Jira is the system of record for **work**; the repository (`docs/`) is the system of record for
 **requirements and design**. They are linked by key:
 
-```
-Jira epic -> Jira story/task (SCRUM-n) -> US (records the Jira key) -> FR / NFR
-   -> design (ADR, CS, DI) -> PLAN -> branch feature/SCRUM-n-... -> pull request -> tests -> CI -> CD
+```mermaid
+flowchart LR
+    EP["Jira epic"] --> ST["Jira story or task<br/>SCRUM-n"]
+    ST --> US["US file<br/>records the Jira key"]
+    US --> REQ["FR and NFR"]
+    REQ --> DES["Design<br/>ADR, CS, DI"]
+    DES --> PLAN["PLAN"]
+    PLAN --> BR["Branch<br/>feature/SCRUM-n-slug"]
+    BR --> PR["Pull request<br/>SCRUM-n title"]
+    PR --> TST["Tests<br/>unit, integration, E2E"]
+    TST --> CI["CI"]
+    CI --> CD["CD"]
+    REQ -. "traceability matrix" .-> TST
 ```
 
 Every US file names its Jira key, every branch and pull request name its Jira key, and the
 traceability matrix maps requirements to stories and tests.
+
+### Where the process sits in the SDLC phases
+
+```mermaid
+flowchart LR
+    P1["1 Prepare"] --> P2["2 Define"]
+    P2 --> S1{{"Human sign-off:<br/>requirements"}}
+    S1 --> P3["3 Design"]
+    P3 --> S2{{"Human sign-off:<br/>design and ADRs"}}
+    S2 --> P4["4 Develop"]
+    P4 --> P5["5 Verify"]
+    P5 --> P6["6 Release"]
+    P6 --> P7["7 Operate"]
+    P7 --> S3{{"Human go or no-go:<br/>next cycle"}}
+    S3 -. "next cycle" .-> P2
+    P4 -. "each change" .-> PRF["Pull request and review<br/>section 3 and 4"]
+    P5 -. "rework needed" .-> P4
+```
+
+Every phase's work is itself a Jira task delivered by pull request (for example SCRUM-37 for
+Define and SCRUM-38 for Design).
 
 ## 7. Current status
 
