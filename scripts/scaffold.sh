@@ -80,13 +80,29 @@ write tests/Directory.Build.props <<'XML'
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="Allure.Xunit" />
+    <PackageReference Include="AwesomeAssertions" />
     <Using Include="Xunit" />
+    <Using Include="AwesomeAssertions" />
     <Using Include="Allure.Net.Commons.Attributes" />
     <None Include="$(MSBuildThisFileDirectory)allureConfig.json" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 
 </Project>
 XML
+
+write .config/dotnet-tools.json <<'JSON'
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnet-reportgenerator-globaltool": {
+      "version": "5.6.5",
+      "commands": ["reportgenerator"],
+      "rollForward": false
+    }
+  }
+}
+JSON
 
 write tests/allureConfig.json <<'JSON'
 {
@@ -112,9 +128,11 @@ write Directory.Packages.props <<'XML'
 
   <ItemGroup Label="Tests">
     <PackageVersion Include="Allure.Xunit" Version="2.15.0" />
+    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="xunit" Version="2.9.2" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
   </ItemGroup>
@@ -165,7 +183,8 @@ SQL
 
 # ---- Test projects, one per pyramid layer ----
 project tests/Scheduler.Domain.UnitTests/Scheduler.Domain.UnitTests.csproj Microsoft.NET.Sdk Scheduler.Domain
-project tests/Scheduler.Application.UnitTests/Scheduler.Application.UnitTests.csproj Microsoft.NET.Sdk Scheduler.Application
+project tests/Scheduler.Application.UnitTests/Scheduler.Application.UnitTests.csproj Microsoft.NET.Sdk \
+  Scheduler.Application pkg:NSubstitute
 project tests/Scheduler.ArchitectureTests/Scheduler.ArchitectureTests.csproj Microsoft.NET.Sdk
 project tests/Scheduler.Api.IntegrationTests/Scheduler.Api.IntegrationTests.csproj Microsoft.NET.Sdk \
   Scheduler.Api pkg:Microsoft.AspNetCore.Mvc.Testing
@@ -181,7 +200,7 @@ fi
 if [ ! -f src/scheduler-web/package.json ]; then
   (cd src && npm create vite@latest scheduler-web -- --template react-ts --no-interactive)
   (cd src/scheduler-web && npm install &&
-    npm install -D vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event \
+    npm install -D vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event \
       allure-vitest@3.17.0 allure-js-commons@3.17.0)
 fi
 

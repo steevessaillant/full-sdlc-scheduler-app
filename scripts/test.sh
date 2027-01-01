@@ -3,6 +3,7 @@
 # Usage: ./scripts/test.sh [unit|integration|e2e|all]   (default: all)
 # First run of e2e on a new machine: (cd tests/e2e && npx playwright install chromium)
 # Every test also writes an Allure result, labelled with its layer. See scripts/report.sh.
+# Unit and integration tests also measure code coverage. See scripts/coverage.sh.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -13,6 +14,7 @@ install() {
 
 # Writes results and coverage to TestResults/<project>.
 dotnet_test() {
+  rm -rf "TestResults/$1" # or older coverage would be counted too
   dotnet test "tests/$1" --logger trx --collect "XPlat Code Coverage" --results-directory "TestResults/$1"
 }
 
@@ -23,7 +25,9 @@ unit() {
   dotnet_test Scheduler.Domain.UnitTests
   dotnet_test Scheduler.Application.UnitTests
   install src/scheduler-web
-  (cd src/scheduler-web && npm test)
+  (cd src/scheduler-web && npm test -- --coverage)
+  # So that the coverage report says which part of the app each folder belongs to.
+  sed -i 's/<package name="/&scheduler-web./' TestResults/scheduler-web/cobertura-coverage.xml
 }
 
 integration() {

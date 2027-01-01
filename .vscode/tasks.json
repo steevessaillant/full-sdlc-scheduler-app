@@ -38,6 +38,15 @@
       "args": ["scripts/report.sh"],
       "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
       "problemMatcher": []
+    },
+    {
+      "label": "Coverage report",
+      "detail": "Open the code coverage report for the last test run",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/coverage.sh"],
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "problemMatcher": []
     }
   ]
 }
