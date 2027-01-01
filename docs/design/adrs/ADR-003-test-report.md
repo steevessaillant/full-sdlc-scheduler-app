@@ -1,7 +1,7 @@
 ---
 id: "ADR-003"
 title: "One test report for every layer: Allure Report 3"
-status: "proposed"
+status: "accepted"
 date: "2027-01-01"
 focus_track: "testing"
 supersedes: ""
@@ -11,7 +11,7 @@ superseded_by: ""
 # ADR-003: One test report for every layer: Allure Report 3
 
 ## Status
-Proposed. Accepted when the SCRUM-42 pull request is merged.
+Accepted on 2027-01-01, when pull request 6 was merged.
 
 ## Context
 xUnit, Vitest and Playwright each have their own output, so nobody can see the whole test

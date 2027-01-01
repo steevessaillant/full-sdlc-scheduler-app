@@ -108,6 +108,7 @@ The mapping rules:
 | E4 (SCRUM-8) | Recurrence and reminders | FR-008, FR-009 |
 | E5 (SCRUM-9) | Authentication and users | FR-010 |
 | E6 (SCRUM-10) | Quality and test pyramid | FR-003 |
+| E7 (SCRUM-46) | Bootstrapping and plumbing | none: it supports the team, not a product capability |
 
 Note the deliberate wrinkles, good for discussion in class:
 - **SCRUM-1** (search and filter) sits in epic E2 in Jira, but it implements both FR-004 (API
@@ -115,6 +116,7 @@ Note the deliberate wrinkles, good for discussion in class:
 - **FR-006** spans two epics, because the API and the screen are built in different epics.
 - **SCRUM-34** is a Jira *task*, but it is written as a story (US-028) from the operator's point of
   view so the chain stays uniform.
+- Stories added after this numbering (SCRUM-42 to SCRUM-45) get their US numbers in the Define phase.
 
 ### NFRs and where they show up
 
@@ -126,7 +128,7 @@ Note the deliberate wrinkles, good for discussion in class:
 | NFR-004 security-auth-isolation | JWT, hashed passwords, secrets, isolation | SCRUM-28, 29, 34, 13 | code, CD secrets |
 | NFR-005 observability | Health checks, JSON logs, RFC 7807 | SCRUM-3 | API, integration tests |
 | NFR-006 accessibility | Keyboard, ARIA, axe clean | SCRUM-24 | component and E2E tests |
-| NFR-007 data-integrity | UTC, DB-level conflict guard, migrations | SCRUM-14, 15, 18, 2 | database, integration tests |
+| NFR-007 data-integrity | UTC, DB-level conflict guard, schema in the database project | SCRUM-14, 15, 18, 2 | database, integration tests |
 | NFR-008 deployability | Versioned images, staging, approval, rollback | SCRUM-34, 11, 33 | GitHub Actions CD |
 | NFR-009 maintainability-docs | Docs, lint, strict typing | all | repo |
 | NFR-010 compatibility-runtimes | Supported runtimes and platforms | all | CI matrix |
@@ -164,8 +166,10 @@ Take **SCRUM-18** "double bookings rejected" (US-012, implements FR-005, NFR-007
 
 ## 7. Current status
 
-- Jira backlog: done (6 epics, 28 stories and tasks, Sprint 1 planned).
 - Phase 1 Prepare: complete.
-- Phase 2 Define: stopped by the user. The ID allocation above is decided, but the FR and US files
-  are not written yet, and NFR-001 to NFR-004 exist only as unreviewed drafts.
-- Phases 3 to 7: not started. See `plan.md`.
+- Phase 2 Define: the ID allocation above is decided, but the FR and US files are not written yet, and
+  NFR-001 to NFR-004 exist only as unreviewed drafts.
+- Phases 3 to 7: not started as phases. ADR-001 to ADR-003 already record the decisions behind the
+  solution layout, the merge gate and the test report.
+
+See [plan.md](plan.md) for the order of the work.

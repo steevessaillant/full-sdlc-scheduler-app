@@ -5,11 +5,11 @@ type: "nonfunctional"
 category: "quality"
 focus_track: "quality"
 priority: "P0"
-status: "approved"
+status: "draft"
 version: "1.0"
 created: "2027-01-01"
 author: "requirement-author-agent"
-reviewer: "requirement-reviewer-agent"
+reviewer: ""
 source_files: ["docs/requirements/jira-backlog-snapshot.md", "CLAUDE.md", "notes.md"]
 test_files: []
 verification_method: "ci-matrix"
@@ -30,7 +30,7 @@ This is a teaching project for test automation (`notes.md`). The scheduler is on
 5. E2E layer (SCRUM-33): Playwright, 5-8 critical journeys (sign in, create, edit, cancel, double-booking rejected, recurring series), run against the docker compose stack; traces only on failure; no retries; condition-based waits (no fixed sleeps).
 
 ## Current status
-PLANNED. Only an empty placeholder xunit test exists; Vitest has no config, `test` script or test files (it currently exits 1); MSW, Testcontainers, FluentAssertions, NSubstitute and Playwright are not present (`CLAUDE.md`, "Planned, not yet present").
+PARTIAL. All three layers run with `scripts/test.sh`: xUnit and Vitest (10 tests), WebApplicationFactory (1) and Playwright (1). The Allure report shows the mix (ADR-003). Not present yet: Testcontainers, FluentAssertions, NSubstitute, MSW and tests of business behaviour.
 
 ## Verification
 CI runs each layer (see NFR-002). Related: FR-003 (test-suites).

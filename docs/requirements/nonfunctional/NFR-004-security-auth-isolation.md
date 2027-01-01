@@ -5,11 +5,11 @@ type: "nonfunctional"
 category: "security"
 focus_track: "security"
 priority: "P0"
-status: "approved"
+status: "draft"
 version: "1.0"
 created: "2027-01-01"
 author: "requirement-author-agent"
-reviewer: "requirement-reviewer-agent"
+reviewer: ""
 source_files: ["docs/requirements/jira-backlog-snapshot.md", "CLAUDE.md"]
 test_files: []
 verification_method: "test"
@@ -29,7 +29,7 @@ Anchor: ISO/IEC 27001. Jira: SCRUM-28, SCRUM-29, SCRUM-34, SCRUM-13. Related: FR
 7. Authorization and isolation behaviours SHALL be covered by integration tests (NFR-001).
 
 ## Current status
-PLANNED. No authentication code exists; the API is the unmodified webapi template. The scaffold uses `--no-https`.
+PLANNED. No authentication code exists. Requirement 5 is met for CI: the Claude credential is a GitHub secret. CI also scans the packages for known vulnerabilities and the code with CodeQL (ADR-002).
 
 ## Open questions (not decided; nothing invented)
 - Password hashing algorithm and parameters.

@@ -83,7 +83,7 @@ flowchart TD
     A["Jira issue SCRUM-n exists<br/>status: À faire"] --> B["Create branch<br/>feature/SCRUM-n-slug<br/>status: En cours"]
     B --> C["Write tests first, then code<br/>run the scripts locally"]
     C --> D["Push branch and open pull request to main<br/>status: En cours de revue"]
-    D --> E{"CI green?<br/>unit, integration, E2E,<br/>coverage gate"}
+    D --> E{"Quality gate green?<br/>tests, scans, AI review"}
     E -- "No" --> C
     E -- "Yes" --> F{"Reviewer approves?<br/>reviewer is not the author"}
     F -- "Changes requested" --> C
@@ -105,14 +105,14 @@ sequenceDiagram
     Author->>Jira: Pick issue, move to En cours
     Author->>GitHub: Push feature/SCRUM-n branch, open PR
     Author->>Jira: Move to En cours de revue
-    GitHub->>CI: Run unit, integration, E2E, coverage
-    CI-->>GitHub: Status checks
+    GitHub->>CI: Run the tests, the scans and the AI review
+    CI-->>GitHub: Quality gate, then wait for approval
     Reviewer->>GitHub: Review against the checklist
     alt Changes requested
         Reviewer-->>Author: List each blocker
         Author->>GitHub: Push fixes
     else Approved
-        Reviewer->>GitHub: Approve
+        Reviewer->>GitHub: Approve the human-review step
         Author->>GitHub: Squash merge
         Author->>Jira: Move to Terminé
     end
@@ -124,14 +124,15 @@ A pull request is ready to merge only when **all** of these hold:
 
 | # | Check | Who / what |
 |---|---|---|
-| 1 | CI is green: build, unit tests, integration tests, E2E (pyramid order, fail fast) | GitHub Actions (once SCRUM-12 exists; until then the author runs the scripted tests and pastes the output) |
-| 2 | Coverage gate met (80% line coverage of domain and services) | CI |
-| 3 | Acceptance criteria of the Jira issue are each met and demonstrated | Reviewer |
-| 4 | Tests exist at the right pyramid layers for the change, with the layer and requirement tags | Reviewer |
-| 5 | Requirements and design stay in sync: FR, NFR, US, ADR and the traceability matrix are updated where the behaviour changed | Reviewer |
-| 6 | No secrets, no unreviewed dependencies, input validated (security check) | Reviewer |
-| 7 | Anything created has a script that recreates it | Reviewer |
-| 8 | Documentation updated (README, CLAUDE.md, this file when the process changes) | Reviewer |
+| 1 | CI is green: build, unit tests, integration tests, E2E (pyramid order, fail fast) | GitHub Actions ([ADR-002](docs/design/adrs/ADR-002-merge-gate.md)) |
+| 2 | No High or Critical vulnerability (CVE scan, CodeQL), and the AI review approves | GitHub Actions |
+| 3 | Coverage gate met (80% line coverage of domain and services) | CI, once SCRUM-30 is done |
+| 4 | Acceptance criteria of the Jira issue are each met and demonstrated | Reviewer |
+| 5 | Tests exist at the right pyramid layers for the change, with the layer and requirement tags | Reviewer |
+| 6 | Requirements and design stay in sync: FR, NFR, US, ADR and the traceability matrix are updated where the behaviour changed | Reviewer |
+| 7 | No secrets, no unreviewed dependencies, input validated (security check) | Reviewer |
+| 8 | Anything created has a script that recreates it | Reviewer |
+| 9 | Documentation updated (README, CLAUDE.md, this file when the process changes) | Reviewer |
 
 Reviewer rules:
 - The reviewer is **not the author**. For work written by Claude, the reviewer is the
@@ -201,7 +202,4 @@ Define and SCRUM-38 for Design).
 
 ## 7. Current status
 
-- Done: SCRUM-35 App bootstrapping (exempt from review).
-- In review: SCRUM-36 (this document and the process changes), the first item to use this
-  process.
-- Next: SCRUM-37 (Define), SCRUM-38 (Design), then the Sprint 1 stories.
+See [plan.md](plan.md) for what is done and what comes next, and Jira for the official status.

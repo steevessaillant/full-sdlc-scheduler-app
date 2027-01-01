@@ -1,7 +1,7 @@
 ---
 id: "ADR-001"
 title: "Layered, multi-project solution"
-status: "proposed"
+status: "accepted"
 date: "2027-01-01"
 focus_track: "quality"
 supersedes: ""
@@ -11,7 +11,7 @@ superseded_by: ""
 # ADR-001: Layered, multi-project solution
 
 ## Status
-Proposed. Accepted when the SCRUM-40 pull request is approved and merged.
+Accepted on 2027-01-01, when pull request 2 was merged.
 
 ## Context
 The first scaffold put all the C# code in one API project with one test project. That does
@@ -51,6 +51,6 @@ flowchart TD
 - Business rules can be unit tested without a database or a web server.
 - Each pyramid layer has its own test project, so CI can run the layers as separate stages.
 - There are more projects to maintain, and API types must be mapped to domain types.
-- Deployments publish a `.dacpac` instead of running EF Core migrations. Stories that
-  mention migrations (SCRUM-11, SCRUM-14, SCRUM-34) need rewording.
+- Deployments publish a `.dacpac` instead of running EF Core migrations. SCRUM-11,
+  SCRUM-14 and SCRUM-34 were reworded to match.
 - SQL Server becomes harder to replace, because the schema is written for it.
