@@ -3,6 +3,10 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Scheduler.Api.IntegrationTests;
 
+[AllureEpic("E1: Project foundation & CI/CD")]
+[AllureFeature("Health check")]
+[AllureStory("Layered solution")]
+[AllureIssue("SCRUM-40")]
 public class HealthTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     [Fact]

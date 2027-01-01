@@ -8,6 +8,8 @@ test pyramid and the CI/CD pipeline (GitHub Actions). See [notes.md](notes.md).
 
 [install.md](install.md) explains how to run the project on Windows and how the pipeline runs on GitHub.
 
+The [published test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) shows the latest results on `main`.
+
 ## Documentation
 
 | Document | What it covers |
@@ -24,6 +26,7 @@ test pyramid and the CI/CD pipeline (GitHub Actions). See [notes.md](notes.md).
 
 - [ADR-001: Layered, multi-project solution](docs/design/adrs/ADR-001-layered-solution.md)
 - [ADR-002: Merge gate](docs/design/adrs/ADR-002-merge-gate.md)
+- [ADR-003: Test report](docs/design/adrs/ADR-003-test-report.md)
 
 **Non-functional requirements (drafts, not reviewed yet)**
 
@@ -51,6 +54,7 @@ tests/
   Scheduler.ArchitectureTests
   Scheduler.Api.IntegrationTests
   e2e                         Playwright + TypeScript
+  report                      Allure Report settings
 ```
 
 ## Scripts
@@ -63,5 +67,6 @@ Everything in this repository can be recreated or run from a script:
 | `scripts/scaffold.sh` | Recreates the solution layout |
 | `scripts/build.sh` | Builds and lints everything |
 | `scripts/test.sh` | Runs the tests in pyramid order |
+| `scripts/report.sh` | Builds and opens one report for all test layers |
 | `scripts/security-scan.sh` | Scans the packages for known vulnerabilities |
 | `scripts/configure-github.sh` | Applies the GitHub settings (admin only) |

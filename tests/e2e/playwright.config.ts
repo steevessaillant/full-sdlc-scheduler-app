@@ -6,7 +6,17 @@ export default defineConfig({
   testDir: './specs',
   forbidOnly: !!process.env.CI,
   retries: 0,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    [
+      'allure-playwright',
+      {
+        resultsDir: '../../TestResults/allure-results',
+        links: { issue: { urlTemplate: 'https://steevessaillant.atlassian.net/browse/%s' } },
+      },
+    ],
+  ],
   use: { baseURL, trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {

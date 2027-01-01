@@ -25,6 +25,10 @@ gh api -X PUT "repos/$REPO/environments/human-review" --silent --input - <<JSON
 }
 JSON
 
+echo "Publishing the test report with GitHub Pages"
+if gh api "repos/$REPO/pages" --silent 2>/dev/null; then method=PUT; else method=POST; fi
+gh api -X "$method" "repos/$REPO/pages" --silent -f build_type=workflow
+
 echo "Protecting main"
 # 15368 is the GitHub Actions app: no other app can report these checks.
 id=$(gh api "repos/$REPO/rulesets" --jq ".[] | select(.name == \"$RULESET\") | .id")

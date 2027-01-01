@@ -1,0 +1,6 @@
+{
+  "allure": {
+    "directory": "../../../../../TestResults/allure-results",
+    "links": ["https://steevessaillant.atlassian.net/browse/{issue}"]
+  }
+}

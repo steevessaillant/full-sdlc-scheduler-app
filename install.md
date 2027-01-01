@@ -58,6 +58,7 @@ In VS Code, choose **Terminal > Run Task**, then a task. Start with **Setup**.
 | **Setup** | Checks Git, .NET and Node, then installs the packages and the test browser | `scripts/setup.ps1` |
 | **Build** | Builds and lints everything | `scripts/build.sh` |
 | **Test** | Runs unit, integration, then end-to-end tests | `scripts/test.sh` |
+| **Test report** | Opens one [Allure](docs/design/adrs/ADR-003-test-report.md) report for the tests you just ran. The pyramid is under **Report > Graphs** | `scripts/report.sh` |
 
 If Setup reports a problem, it also prints the command that fixes it. Run Setup again after
 pulling changes that add or update packages.
@@ -113,10 +114,11 @@ Nothing to install: GitHub runs [`.github/workflows/ci.yml`](.github/workflows/c
 
 1. **Build and lint**
 2. **Unit**, then **integration**, then **end-to-end tests**. Each layer runs only if the previous one passed.
-3. **CVE scan** of the packages, and **CodeQL** on our own code.
-4. **AI review**, which comments on the pull request.
-5. **Quality gate**, which passes only if all of the above passed.
-6. **Human approval**, which pauses the run until the reviewer approves it.
+3. **Test report** for all layers. Runs on `main` also [publish it](https://steevessaillant.github.io/full-sdlc-scheduler-app/).
+4. **CVE scan** of the packages, and **CodeQL** on our own code.
+5. **AI review**, which comments on the pull request.
+6. **Quality gate**, which passes only if all of the above passed.
+7. **Human approval**, which pauses the run until the reviewer approves it.
 
 The reasons are in [ADR-002](docs/design/adrs/ADR-002-merge-gate.md).
 
@@ -139,7 +141,8 @@ winget install --id Anthropic.ClaudeCode --exact --source winget
    gh auth login
    ```
 
-2. In **Git Bash**, apply the repository settings: the branch rules on `main`, the reviewer, and branch deletion after a merge.
+2. In **Git Bash**, apply the repository settings: the branch rules on `main`, the reviewer, GitHub Pages,
+   and branch deletion after a merge. Run it again whenever the script changes.
 
    ```bash
    ./scripts/configure-github.sh
@@ -168,7 +171,8 @@ Never commit a token or paste it into an issue, a chat or a screenshot. This rep
 
 1. Open the pull request and look at the checks at the bottom, or open the
    [Actions tab](https://github.com/steevessaillant/full-sdlc-scheduler-app/actions).
-2. If a check fails, click it to read the log. Test results are under **Artifacts** on the run's page.
+2. If a check fails, click it to read the log. Download **allure-report** under
+   **Artifacts** on the run's page, unzip it and open `index.html`.
    To try again without a new commit, choose **Re-run jobs > Re-run failed jobs**.
 3. When the quality gate is green, the run waits. On the run's page, click **Review deployments**,
    tick **human-review**, and click **Approve and deploy**. Nothing is deployed; that is GitHub's

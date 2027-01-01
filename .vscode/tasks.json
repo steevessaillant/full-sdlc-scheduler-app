@@ -29,6 +29,15 @@
       "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": []
+    },
+    {
+      "label": "Test report",
+      "detail": "Open the Allure report for the last test run (Ctrl+C to stop)",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/report.sh"],
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "problemMatcher": []
     }
   ]
 }
