@@ -15,7 +15,7 @@ cd C:\sources\ai\agentic\full-ci-cd\example\ghactions
 
 ## Prerequisites
 
-- .NET SDK 8
+- .NET SDK 10.0.400 or later (required by C# Dev Kit)
 - Node 22
 - Docker (planned: SQL Server and integration tests)
 - Git Bash or WSL to run the bash scripts in `scripts/`

@@ -2,7 +2,7 @@
 # Recreates the solution layout: projects, references, shared build settings, web app and e2e project.
 # Existing files are never overwritten, so it is safe to re-run.
 # Usage: ./scripts/scaffold.sh [target-directory]   (default: this repository)
-# Requires: .NET SDK 8, Node 20.19+ (or 22.12+).
+# Requires: .NET SDK 10, Node 20.19+ (or 22.12+).
 set -euo pipefail
 
 ROOT="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
@@ -44,7 +44,7 @@ project() {
 # ---- Shared standards ----
 write global.json <<'JSON'
 {
-  "sdk": { "version": "8.0.100", "rollForward": "latestFeature" },
+  "sdk": { "version": "10.0.400", "rollForward": "latestFeature" },
   "msbuild-sdks": { "Microsoft.Build.Sql": "2.4.0" }
 }
 JSON
@@ -53,7 +53,7 @@ write Directory.Build.props <<'XML'
 <Project>
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -93,14 +93,14 @@ write Directory.Packages.props <<'XML'
   </PropertyGroup>
 
   <ItemGroup Label="Application">
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" />
   </ItemGroup>
 
   <ItemGroup Label="Tests">
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.11" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageVersion Include="xunit" Version="2.9.2" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
@@ -159,7 +159,7 @@ project tests/Scheduler.Api.IntegrationTests/Scheduler.Api.IntegrationTests.cspr
 
 # ---- Solution ----
 if [ ! -f Scheduler.sln ]; then
-  dotnet new sln -n Scheduler
+  dotnet new sln -n Scheduler --format sln
   dotnet sln add src/*/*.csproj src/Scheduler.Database/Scheduler.Database.sqlproj --solution-folder src
   dotnet sln add tests/*/*.csproj --solution-folder tests
 fi
