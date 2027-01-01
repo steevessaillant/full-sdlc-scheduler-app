@@ -1,9 +1,10 @@
-// Tests the scripts that the pipeline uses for Jira, for the functional coverage of a story, and to protect the checks.
+// Tests the scripts that the pipeline uses for Jira, for the functional coverage of a story, and to protect the checks,
+// and the one that stores the Jira email and token on GitHub.
 // Jira is a small imitation that runs in this file. Needs bash, curl and jq, so CI runs it on Linux.
 // Usage: node --test tests/scripts/*.test.mjs
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -104,6 +105,13 @@ describe('jira.sh', () => {
     assert.match(output, /configure-github\.sh/)
   })
 
+  test('SCRUM-129: shows what Jira answered and what to do, instead of a jq error', async () => {
+    const { code, output } = await jira(['next', 'SCRUM-404'])
+    assert.notEqual(code, 0)
+    assert.match(output, /::error::Jira refused GET issue\/SCRUM-404: Issue does not exist .*configure-github\.sh/)
+    assert.doesNotMatch(output, /jq: error/)
+  })
+
   test('SCRUM-117: moves a story and its subtasks, but never reopens a finished subtask', async () => {
     await jira(['move', 'SCRUM-1', 'En cours'])
     assert.deepEqual([issues['SCRUM-1'].status, issues['SCRUM-2'].status], ['En cours', 'En cours'])
@@ -133,6 +141,87 @@ describe('jira.sh', () => {
       summary: 'Bug: tests fail', labels: ['bug'], assignee: { id: 'owner' }, description: 'First run',
     })
     assert.deepEqual(comments, ['Second run\n'])
+  })
+})
+
+// gh is a small imitation too: it notes its arguments in calls.txt, and stores a secret in a file with its name.
+describe('SCRUM-127 and SCRUM-129: configure-github.sh', () => {
+  let folder, server, env
+
+  const configure = (input, more = {}) => run(join(SCRIPTS, 'configure-github.sh'), [], { input, env: { ...env, ...more } })
+  const secret = (name) => (existsSync(join(folder, name)) ? readFileSync(join(folder, name), 'utf8') : undefined)
+
+  before(async () => {
+    const accounts = { 'owner@b:good': ['myself', 'project'], 'guest@b:good': ['myself'] }
+    server = createServer((request, response) => {
+      const user = atob(request.headers.authorization.replace('Basic ', ''))
+      const resource = request.url.split('/')[4]
+      response.writeHead(accounts[user]?.includes(resource) ? 200 : user in accounts ? 404 : 401).end()
+    })
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  })
+  after(() => server.close())
+  beforeEach(() => {
+    folder = mkdtempSync(join(tmpdir(), 'configure-'))
+    writeFileSync(
+      join(folder, 'gh'),
+      `#!/usr/bin/env bash
+cd '${folder}'
+echo "$*" >>calls.txt
+case "$1 $2" in
+  'auth status') [ -z "\${SIGNED_OUT:-}" ] ;;
+  'secret list') ls | grep '^JIRA_' || true ;;
+  'secret set') cat >"$3" ;;
+esac
+`,
+      { mode: 0o755 },
+    )
+    env = { PATH: `${folder}:${process.env.PATH}`, JIRA_SITE: `http://127.0.0.1:${server.address().port}` }
+  })
+  afterEach(() => rmSync(folder, { recursive: true }))
+
+  test('stores the email and the token that Jira accepts, without the spaces around them', async () => {
+    const { code, output } = await configure(' owner@b \ngood \r\n')
+    assert.equal(code, 0, output)
+    assert.deepEqual([secret('JIRA_EMAIL'), secret('JIRA_API_TOKEN')], ['owner@b', 'good'])
+  })
+
+  test('stores nothing that Jira refuses, and asks again', async () => {
+    const refused = await configure('owner@b\nbad\n')
+    assert.match(refused.output, /refuses this email or this token \(HTTP 401\)/)
+    assert.equal(secret('JIRA_API_TOKEN'), undefined)
+
+    const { code } = await configure('owner@b\nbad\nowner@b\ngood\n')
+    assert.equal(code, 0)
+    assert.equal(secret('JIRA_API_TOKEN'), 'good')
+  })
+
+  test('refuses an account that cannot open the project', async () => {
+    const { output } = await configure('guest@b\ngood\n')
+    assert.match(output, /cannot open the project SCRUM \(HTTP 404\)/)
+    assert.equal(secret('JIRA_EMAIL'), undefined)
+  })
+
+  test('keeps or replaces an email and a token that are already stored', async () => {
+    writeFileSync(join(folder, 'JIRA_EMAIL'), 'old')
+    writeFileSync(join(folder, 'JIRA_API_TOKEN'), 'old')
+    assert.equal((await configure('\n')).code, 0)
+    assert.equal(secret('JIRA_EMAIL'), 'old')
+    assert.equal((await configure('owner@b\ngood\n')).code, 0)
+    assert.equal(secret('JIRA_EMAIL'), 'owner@b')
+  })
+
+  test('says what to do, and changes nothing, when gh is missing or signed out', async () => {
+    const signedOut = await configure('', { SIGNED_OUT: 'yes' })
+    assert.match(signedOut.output, /^Sign in to GitHub first: gh auth login/)
+    assert.equal(readFileSync(join(folder, 'calls.txt'), 'utf8'), 'auth status\n')
+
+    rmSync(join(folder, 'gh'))
+    const bash = execFileSync('which', ['bash'], { encoding: 'utf8' }).trim()
+    cpSync(bash, join(folder, 'bash'))
+    const missing = await configure('', { PATH: folder })
+    assert.equal(missing.code, 1)
+    assert.match(missing.output, /^Install the GitHub CLI first: winget install/)
   })
 })
 

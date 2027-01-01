@@ -56,6 +56,15 @@
       "args": ["scripts/run-full-cicd.sh", "${input:story}"],
       "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
       "problemMatcher": []
+    },
+    {
+      "label": "Configure GitHub",
+      "detail": "Apply the repository settings, then check and store the Jira email and token (admin only)",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/configure-github.sh"],
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "problemMatcher": []
     }
   ],
   "inputs": [

@@ -13,9 +13,17 @@ if [ -z "${JIRA_EMAIL:-}" ] || [ -z "${JIRA_API_TOKEN:-}" ]; then
 fi >&2
 
 api() { # METHOD PATH [curl options]
-  curl --silent --show-error --fail-with-body --max-time 30 --retry 3 \
+  local answer
+  if answer=$(curl --silent --show-error --fail-with-body --max-time 30 --retry 3 \
     --user "$JIRA_EMAIL:$JIRA_API_TOKEN" --header 'Content-Type: application/json' \
-    --request "$1" "$SITE/rest/api/2/$2" "${@:3}"
+    --request "$1" "$SITE/rest/api/2/$2" "${@:3}"); then
+    printf %s "$answer"
+    return
+  fi
+  # Jira also says that an issue does not exist when it does not accept the email or the token.
+  echo "::error::Jira refused $1 ${2%%\?*}: $(jq -r '[.errorMessages[]?, .errors[]?] | join(" ")' <<<"$answer" 2>/dev/null)" \
+    "If that issue exists, store the Jira email and token again with ./scripts/configure-github.sh (see install.md)." >&2
+  return 1
 }
 
 # Prints nothing when there is no story to do.
