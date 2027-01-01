@@ -33,6 +33,9 @@ Write-Host '== Tools ==' -ForegroundColor Cyan
 if (Test-Tool git) { Write-Ok (git --version) }
 else { Write-Problem 'Git is not installed' 'winget install --id Git.Git --exact --source winget' }
 
+if (Test-Tool gh) { Write-Ok (gh --version | Select-Object -First 1) }
+else { Write-Problem 'The GitHub CLI is not installed' 'winget install --id GitHub.cli --exact --source winget' }
+
 # dotnet itself applies global.json: it fails when no installed SDK is suitable.
 $sdk = (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version
 $sdkFix = "winget install --id Microsoft.DotNet.SDK.$($sdk.Split('.')[0]) --exact --source winget"

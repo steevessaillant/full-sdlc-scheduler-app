@@ -25,8 +25,9 @@ This is how we test functional coverage: one story at a time. We keep it simple,
 - [x] **Claude:** assign every Jira issue to you, finished ones included
 - [x] **Claude:** `run-full-cicd.sh` and the GitHub Actions workflow it starts (SCRUM-102)
 - [x] **You:** review and merge the pull requests of SCRUM-113, then SCRUM-102
-- [ ] **You:** create a Jira API token, then run `configure-github.sh` once
-      ([install.md](install.md#one-time-setup), steps 2 and 3)
+- [x] **Claude:** the setup checks the Jira email and token before it stores them (SCRUM-127)
+- [ ] **You:** store the Jira email and token again with **Run Task > Configure GitHub**
+      ([install.md](install.md#one-time-setup), steps 2 and 3). Jira refused the first ones
 - [ ] **You:** run `./scripts/run-full-cicd.sh SCRUM-11`, and answer its questions in Jira if it has any
 - [ ] **You:** check the functional coverage of the story in its pull request, then merge it
 - [ ] **You and Claude:** fix what the first run shows, then the same with SCRUM-14, 15 and 16
@@ -118,4 +119,5 @@ Create and list appointments, through the API only. The screens come later.
 | Plan changed: one command instead of every 2 hours | SCRUM-113 | [11](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/11) |
 | `run-full-cicd.sh`: AI builds one story and opens its pull request | SCRUM-102 | [12](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/12) |
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
+| The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |
