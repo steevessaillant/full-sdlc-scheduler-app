@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `full-sdlc-scheduler-app` is an appointment scheduler built as a **teaching project for test automation**. The app is only a vehicle; the emphasis is the test pyramid (about 70% unit / 20% integration / 10% E2E) and CI/CD. See `notes.md`.
 
 - Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). For now, push directly to `main`; no PRs.
-- CI/CD is GitHub Actions only (`.github/workflows`, not yet written).
+- CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002).
 - Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10; stories SCRUM-1..4 and 11..33; CD task SCRUM-34. Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
@@ -22,6 +22,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Run from the repo root unless stated:
 - Build: `dotnet build` (warnings are errors; also builds the database `.dacpac`)
+- Build and lint exactly as CI does: `./scripts/build.sh`
+- CVE scan: `./scripts/security-scan.sh`
 - All tests in pyramid order: `./scripts/test.sh` (or one layer: `unit`, `integration`, `e2e`)
 - Single C# test: `dotnet test tests/<project> --filter "FullyQualifiedName~TestName"`
 - Run the API: `dotnet run --project src/Scheduler.Api` (http://localhost:5214/swagger)
@@ -50,6 +52,6 @@ Do not assume these exist:
 - EF Core, database tables and SQL Server in Docker
 - Testcontainers, FluentAssertions and NSubstitute
 - MSW for web tests
-- GitHub Actions CI and CD workflows
+- CD workflow (deployment)
 - Dockerfiles and compose
-- Design docs other than ADR-001
+- Design docs other than the ADRs

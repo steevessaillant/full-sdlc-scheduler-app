@@ -7,18 +7,23 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 install() { [ -d "$1/node_modules" ] || (cd "$1" && npm ci); }
 
+# Writes results and coverage to TestResults/<project>.
+dotnet_test() {
+  dotnet test "tests/$1" --logger trx --collect "XPlat Code Coverage" --results-directory "TestResults/$1"
+}
+
 unit() {
   echo "== Unit =="
-  dotnet test tests/Scheduler.ArchitectureTests
-  dotnet test tests/Scheduler.Domain.UnitTests
-  dotnet test tests/Scheduler.Application.UnitTests
+  dotnet_test Scheduler.ArchitectureTests
+  dotnet_test Scheduler.Domain.UnitTests
+  dotnet_test Scheduler.Application.UnitTests
   install src/scheduler-web
   (cd src/scheduler-web && npm test)
 }
 
 integration() {
   echo "== Integration =="
-  dotnet test tests/Scheduler.Api.IntegrationTests
+  dotnet_test Scheduler.Api.IntegrationTests
 }
 
 e2e() {

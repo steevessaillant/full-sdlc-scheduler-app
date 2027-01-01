@@ -61,6 +61,43 @@ Run every test layer in pyramid order:
 ./scripts/test.sh
 ```
 
+Scan the dependencies for known vulnerabilities:
+
+```bash
+./scripts/security-scan.sh
+```
+
+## Pipeline and merge gate
+
+Every pull request runs `.github/workflows/ci.yml`. `main` accepts a merge only when both gates pass:
+
+1. **Quality gate:** build and lint, unit, integration and end-to-end tests, CVE scan, CodeQL, and the AI review.
+2. **Human approval:** the pipeline then pauses until the reviewer (`steevessaillant`) approves the run. A new push needs a new approval.
+
+GitHub deletes the branch after the merge. The reasons are in [ADR-002](docs/design/adrs/ADR-002-merge-gate.md).
+
+### One-time setup (repository admin)
+
+1. Sign in with `gh auth login`, then apply the repository settings:
+
+   ```bash
+   ./scripts/configure-github.sh
+   ```
+
+2. Create a token for the review agent. This uses a Claude Pro or Max subscription:
+
+   ```bash
+   claude setup-token
+   ```
+
+3. Store it. The command prompts for the value, so the token stays out of the shell history:
+
+   ```bash
+   gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo steevessaillant/full-sdlc-scheduler-app
+   ```
+
+To pay per use with an API key instead, store it as `ANTHROPIC_API_KEY`.
+
 ## Recreate the layout
 
 ```bash
