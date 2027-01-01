@@ -1,13 +1,13 @@
-// Tests the scripts that the pipeline uses for Jira and for the functional coverage of a story.
+// Tests the scripts that the pipeline uses for Jira, for the functional coverage of a story, and to protect the checks.
 // Jira is a small imitation that runs in this file. Needs bash, curl and jq, so CI runs it on Linux.
 // Usage: node --test tests/scripts/*.test.mjs
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { after, before, beforeEach, describe, test } from 'node:test'
+import { after, afterEach, before, beforeEach, describe, test } from 'node:test'
 
 const SCRIPTS = join(import.meta.dirname, '../../scripts')
 const STATUSES = ['À faire', 'En cours', 'En cours de revue', 'Terminé']
@@ -196,4 +196,58 @@ describe('test results', () => {
   test('lists each failed test once', async () => {
     assert.deepEqual(await script('failed-tests.sh'), { code: 0, output: '* Tests.Passes_for_some_cases\n' })
   })
+})
+
+describe('SCRUM-120: protect-checks.sh', () => {
+  const files = {
+    'src/scheduler-web/package.json': '{"scripts":{"test":"vitest"},"dependencies":{}}',
+    'src/Scheduler.Domain/Rule.cs': 'class Rule;',
+    'tests/Scheduler.ArchitectureTests/LayerDependencyTests.cs': 'class LayerDependencyTests;',
+  }
+  let folder
+
+  // Commits the files above and the scripts, then checks a change to them.
+  const check = (change) => {
+    const git = (...args) => execFileSync('git', ['-C', folder, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args])
+    const write = (path, text) => {
+      mkdirSync(join(folder, path, '..'), { recursive: true })
+      writeFileSync(join(folder, path), text)
+    }
+    folder = mkdtempSync(join(tmpdir(), 'protect-checks-'))
+    cpSync(SCRIPTS, join(folder, 'scripts'), { recursive: true })
+    Object.entries(files).forEach(([path, text]) => write(path, text))
+    git('init', '--quiet')
+    git('add', '--all')
+    git('commit', '--quiet', '--message', 'before')
+    Object.entries(change).forEach(([path, text]) => write(path, text))
+    git('add', '--all')
+    return run('-c', [`cd '${folder}' && bash <(git show HEAD:scripts/protect-checks.sh)`]) // as the pipeline does
+  }
+  afterEach(() => rmSync(folder, { recursive: true }))
+
+  test('accepts new code, a new script and a new package', async () => {
+    const { code, output } = await check({
+      'src/Scheduler.Domain/New.cs': 'class New;',
+      'scripts/seed.sh': 'echo seed',
+      'src/scheduler-web/package.json': '{"scripts":{"test":"vitest"},"dependencies":{"new":"1.0.0"}}',
+    })
+    assert.deepEqual({ code, output }, { code: 0, output: '' })
+  })
+
+  const refused = {
+    'a workflow': ['.github/workflows/new.yml', 'on: push'],
+    'a change to itself': ['scripts/protect-checks.sh', 'exit 0'],
+    'the coverage gate': ['scripts/coverage.sh', 'exit 0'],
+    'an architecture test': ['tests/Scheduler.ArchitectureTests/LayerDependencyTests.cs', ''],
+    'the npm test command': ['src/scheduler-web/package.json', '{"scripts":{"test":"true"}}'],
+    'C# code excluded from coverage': ['src/Scheduler.Domain/Rule.cs', '[ExcludeFromCodeCoverage] class Rule;'],
+    'web code excluded from coverage': ['src/scheduler-web/src/a.ts', '/* v8 ignore next */'],
+  }
+  for (const [name, [path, text]] of Object.entries(refused)) {
+    test(`refuses ${name}`, async () => {
+      const { code, output } = await check({ [path]: text })
+      assert.equal(code, 1)
+      assert.ok(output.includes(path), output)
+    })
+  }
 })

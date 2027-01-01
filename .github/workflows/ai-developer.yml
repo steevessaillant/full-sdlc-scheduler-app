@@ -13,13 +13,6 @@ on:
 permissions:
   contents: read
 
-# These files decide whether the checks pass, so AI cannot change them.
-env:
-  PROTECTED: >-
-    .github .config global.json Directory.Build.props tests/Directory.Build.props
-    src/scheduler-web/vite.config.ts tests/e2e/playwright.config.ts
-    scripts/build.sh scripts/test.sh scripts/coverage.sh scripts/story-coverage.sh scripts/failed-tests.sh scripts/jira.sh
-
 # One story at a time.
 concurrency:
   group: ai-developer
@@ -70,7 +63,7 @@ jobs:
             - a business rule or a decision that the story, its comments and the documents do not give;
             - work from another story that is not in the code yet;
             - a person's sign-off or a credential, which this pipeline does not have;
-            - a change in one of these files, which this pipeline refuses: ${{ env.PROTECTED }}
+            - a change that scripts/protect-checks.sh refuses.
 
             Do not ask about details that a good developer decides alone, or that the documents settle.
             If it is not ready, write short and precise questions that the product owner can answer in
@@ -154,9 +147,7 @@ jobs:
             4. Run ./scripts/build.sh, ./scripts/test.sh and ./scripts/coverage.sh gate, and fix what
                fails, until all three pass. Never weaken, skip or delete a test or a gate to get there.
 
-            Do not change these files, or the run fails: ${{ env.PROTECTED }}
-
-            Do not guess a business rule: leave that criterion without a test and
+            Do not make a change that scripts/protect-checks.sh refuses, or the run fails. Do not guess a business rule: leave that criterion without a test and
             explain it in "note". If you find a bug that this story does not cover, do not fix it: describe
             it in "summary", so that it first gets its own Jira bug.
 
@@ -173,15 +164,13 @@ jobs:
             --allowedTools "Read,Grep,Glob,Edit,Write,Bash(./scripts/*),Bash(dotnet *),Bash(npm *),Bash(npx *),Bash(docker *),Bash(git status *),Bash(git diff *)"
             --json-schema '{"type":"object","properties":{"title":{"type":"string"},"summary":{"type":"string"},"criteria":{"type":"array","items":{"type":"object","properties":{"criterion":{"type":"string"},"test":{"type":"string"},"note":{"type":"string"}},"required":["criterion","test","note"],"additionalProperties":false}}},"required":["title","summary","criteria"],"additionalProperties":false}'
       # Before the checks, so that the pull request contains exactly what AI wrote.
-      - name: Save the change, unless it touches a protected file
+      - name: Save the change, unless it weakens the checks
         env:
           RESULT: ${{ runner.temp }}/result
         run: |
           mkdir "$RESULT"
           git add --all
-          read -ra files <<<"$PROTECTED"
-          touched=$(git diff --cached --name-only -- "${files[@]}")
-          if [ -n "$touched" ]; then echo "::error::AI changed a protected file: ${touched//$'\n'/, }"; exit 1; fi
+          bash <(git show HEAD:scripts/protect-checks.sh) # the version that AI did not change
           if git diff --cached --quiet; then echo "::error::AI changed nothing."; exit 1; fi
           git diff --cached --binary >"$RESULT/change.patch"
       - run: ./scripts/build.sh
@@ -220,6 +209,8 @@ jobs:
       pull-requests: write
     env:
       KEY: ${{ needs.check.outputs.key }}
+    outputs:
+      pull-request: ${{ steps.open.outputs.url }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -227,6 +218,7 @@ jobs:
           name: result
           path: ${{ runner.temp }}/result
       - name: Push the branch and open the pull request
+        id: open
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ runner.temp }}/result
@@ -261,6 +253,7 @@ jobs:
           Written by AI. Click **Approve workflows to run** to start the checks, then review as usual.
           EOF
           url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$RESULT/body.md")
+          echo "url=$url" >>"$GITHUB_OUTPUT"
           proven=$(grep -oE '[0-9]+ of [0-9]+ criteria proven' "$RESULT/coverage.md")
           echo "::notice title=Pull request with $proven::$url"
       - name: Move the story to review
@@ -269,11 +262,11 @@ jobs:
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
         run: ./scripts/jira.sh move "$KEY" "En cours de revue"
 
-  # ---- Something failed: give the story back, so that the next run can take it again ----
+  # ---- Something failed before the pull request: give the story back, so that the next run can take it ----
   give-back:
     name: Give the story back
     needs: [check, build, publish]
-    if: (failure() || cancelled()) && needs.check.outputs.ready == 'true'
+    if: (failure() || cancelled()) && needs.check.outputs.ready == 'true' && needs.publish.outputs.pull-request == ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
