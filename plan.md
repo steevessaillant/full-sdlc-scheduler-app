@@ -10,7 +10,7 @@ Status as of 2027-01-01. This file is the working plan. It is updated at every c
 - **Stop when asked.** Background agents are stopped and the state is reported.
 - **Everything created has a script that recreates it** (in `/scripts`).
 - **Pipelines are GitHub Actions only.**
-- **Push straight to `main`, no pull requests** (for now).
+- **Pull requests only; nothing is pushed directly to `main`.** Every story and task is tracked in Jira and reviewed (see `sdlc-description.md`). The only exemption is SCRUM-35 "App bootstrapping".
 - This is a **teaching project for test automation**. The app is a vehicle (see `notes.md`).
 
 ## Where things are
@@ -18,6 +18,9 @@ Status as of 2027-01-01. This file is the working plan. It is updated at every c
 | Item | State |
 |---|---|
 | Jira SCRUM backlog: 6 epics (SCRUM-5..10), 28 stories/tasks (SCRUM-1..4, 11..34) | Done |
+| SCRUM-35 App bootstrapping | Done (exempt from review) |
+| SCRUM-36 process description (`sdlc-description.md`) | In review (this pull request) |
+| SCRUM-37 Define, SCRUM-38 Design, SCRUM-39 test traceability | To do |
 | Jira Sprint 1 "Walking skeleton" (planned, not started): SCRUM-11, 12, 14, 15, 16, 30, 31, 34 | Done |
 | GitHub repo `steevessaillant/full-sdlc-scheduler-app`; user has cloned to `C:\sources\ai\agentic\full-ci-cd\example\ghactions` | Done |
 | Scaffold (API + web) and `scripts/scaffold.sh`; `dotnet build` and `npm run build` pass | Done |
@@ -68,8 +71,8 @@ Status as of 2027-01-01. This file is the working plan. It is updated at every c
 
 - Approve the approach for Define (one author at a time, with a report after each).
 - Staging and production hosting target for the CD pipeline (unspecified in Jira).
-- Conflict between "push straight to `main`" and SCRUM-12, which expects pull-request CI
-  and branch protection on `main`. Which wins?
+- ~~Push straight to `main` vs pull requests~~: resolved, pull requests from now on
+  (`sdlc-description.md`). Branch protection on `main` still has to be enabled in GitHub.
 - Gaps the backlog leaves open (recorded as open questions in the requirements): HTTP code
   for a duplicate resource name, 403 for non-admin, 503 for a failed readiness check, auth
   routes, appointment statuses beyond Cancelled, `.ics` content type, reminder API.
