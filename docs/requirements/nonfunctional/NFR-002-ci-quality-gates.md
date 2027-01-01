@@ -5,11 +5,11 @@ type: "nonfunctional"
 category: "quality"
 focus_track: "quality"
 priority: "P0"
-status: "approved"
+status: "draft"
 version: "1.0"
 created: "2027-01-01"
 author: "requirement-author-agent"
-reviewer: "requirement-reviewer-agent"
+reviewer: ""
 source_files: ["docs/requirements/jira-backlog-snapshot.md", "CLAUDE.md", "notes.md"]
 test_files: []
 verification_method: "ci-matrix"
@@ -28,12 +28,8 @@ ISO/IEC 25010 characteristic: Maintainability / Testability, Reliability. Jira: 
 6. The pipeline definition SHALL be recreatable by a script in `/scripts` (NFR-003).
 
 ## Current status
-PLANNED. `.github/workflows` does not exist. Coverage collection (`dotnet test --collect:"XPlat Code Coverage"`) has never been run.
-
-## Documented tension (needs a decision)
-`CLAUDE.md` says: for now push directly to `main`, no PRs. SCRUM-12 specifies CI on every PR and branch protection on `main`. These conflict: PR-triggered CI and required-check branch protection are not exercised if commits go straight to `main`. Until resolved, the CI workflow should also be considered for `push` to `main` triggers; this is a proposal, not an approved decision.
+PARTIAL. Requirements 1, 2, 5 and 6 are met (SCRUM-12, ADR-002); `scripts/configure-github.sh` recreates the branch rules. Requirement 4 is met for test results; coverage is collected and uploaded as raw data, without a readable report. Requirement 3, the 80% gate, is not built yet (SCRUM-30).
 
 ## Open questions
 - Which projects/namespaces count as "domain/services" for the 80% gate, and is it a per-stack or combined figure (C# and TypeScript)?
-- Resolution of the direct-push vs PR tension above.
 - No CI duration target is set; none is invented here.

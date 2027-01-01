@@ -18,9 +18,11 @@ work on. This is a **teaching project for test automation**.
    - Target mix: roughly 70% unit, 20% integration, 10% end-to-end.
 2. **The CI pipeline** (GitHub Actions): every pull request builds the code and runs the
    test layers in pyramid order (unit, then integration, then E2E), failing fast and
-   publishing test and coverage reports.
-3. **The CD pipeline** (GitHub Actions): after CI passes on `main`, build versioned
-   Docker images, apply database migrations, deploy to staging, run a smoke test, and
+   publishing one [Allure](docs/design/adrs/ADR-003-test-report.md) report
+   with the pyramid and links to Jira. Security scans, an AI review and a human approval
+   complete the [merge gate](docs/design/adrs/ADR-002-merge-gate.md).
+3. **The CD pipeline** (GitHub Actions, planned in SCRUM-34): after CI passes on `main`, build versioned
+   Docker images, publish the database project, deploy to staging, run a smoke test, and
    promote to production behind a manual approval gate.
 4. **Repeatability:** everything is created by a script, so the whole project can be
    rebuilt from the repository (see `scripts/`).

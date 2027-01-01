@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). **Pull requests only**: never push directly to `main`. Every story and task is tracked in Jira and goes through review; see `sdlc-description.md`. Branches are `feature/SCRUM-<n>-<slug>`; commit messages start with the Jira key. (Exception: SCRUM-35 "App bootstrapping", done before this process.)
 - CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002).
-- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup); stories SCRUM-1..4 and 11..33; CD task SCRUM-34, process and SDLC tasks SCRUM-35..39. Sprint 1 is "Walking skeleton".
+- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup); stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..47 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
 ## Hard rules
@@ -18,7 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   2. Move it to **En cours** when its branch is created.
   3. Move it to **En cours de revue** when its pull request is opened.
   4. Move it to **Terminé** only after checking on GitHub that the pull request is merged.
-- **Everything created must have a script that recreates it** (scaffold, database and migrations, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
+- **Everything created must have a script that recreates it** (scaffold, database, seed data, pipeline, Docker, test runs). Put scripts in `/scripts`.
 
 ## Toolchain
 

@@ -1,7 +1,7 @@
 ---
 id: "ADR-002"
 title: "Merge gate: automated checks, AI review, then human approval"
-status: "proposed"
+status: "accepted"
 date: "2027-01-01"
 focus_track: "security"
 supersedes: ""
@@ -11,7 +11,7 @@ superseded_by: ""
 # ADR-002: Merge gate: automated checks, AI review, then human approval
 
 ## Status
-Proposed. Accepted when the SCRUM-12 pull request is merged.
+Accepted on 2027-01-01, when pull request 3 was merged.
 
 ## Context
 Changes reach `main` only through pull requests. We want an agent to review each one, known
@@ -26,11 +26,11 @@ We will require two checks on `main`, both from `.github/workflows/ci.yml`.
 ```mermaid
 flowchart LR
     PR[Pull request] --> B[Build and lint]
-    B --> U[Unit] --> I[Integration] --> E[End-to-end]
+    B --> U[Unit] --> I[Integration] --> E[End-to-end] --> R[Test report]
     B --> A[AI review]
     PR --> C[CVE scan]
     PR --> Q[CodeQL]
-    E --> G{Quality gate}
+    R --> G{Quality gate}
     A --> G
     C --> G
     Q --> G
