@@ -35,7 +35,7 @@ Jira holds the details and the official status; this is the short list.
 Order and details: [coverage_improvement_plan.md](coverage_improvement_plan.md). COV-n becomes a real Jira key once you approve the plan.
 
 - [x] **Claude:** write the coverage plan (SCRUM-48)
-- [ ] **You:** review the plan, answer its 5 decisions, and merge the pull request (SCRUM-48)
+- [ ] **You:** review the plan, answer its 4 open decisions, and merge the pull request (SCRUM-48)
 - [ ] **Claude:** create the epic and the tickets in Jira, and update SCRUM-30, 37 and 39
 - [ ] **Claude:** readable code coverage and the 80% gate (SCRUM-30)
 - [ ] **Claude:** requirements catalogue and its check (COV-1)
@@ -59,18 +59,19 @@ Order and details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
 - [ ] Mutation testing on the business rules, C# and TypeScript (COV-5)
 - [ ] Deployment pipeline (SCRUM-34)
 
-## Later: requirements straight from Jira and Confluence
+## Later: requirements straight from the sources
 
-- [ ] Import the Jira stories automatically (COV-3)
-- [ ] AI proposes the missing requirements, you approve (COV-4)
-- [ ] Warn when Jira changes an approved requirement (COV-6)
+- [ ] Read the sources in [business_rules_sources_list.md](business_rules_sources_list.md), starting with Jira (COV-3)
+- [ ] AI agent chooses the sources and proposes the missing requirements, you approve (COV-4)
+- [ ] Warn when a source changes an approved requirement (COV-6)
 - [ ] AI review checks that a test proves what it claims (COV-7)
-- [ ] Import Confluence pages (COV-8, needs Confluence)
+- [ ] Add another type of source: URL, PDF, SharePoint (COV-8)
 - [ ] UI tests start signed in through the API; only the sign-in page test uses the real form (SCRUM-43, needs SCRUM-28)
 
 ## Your decisions
 
-- [ ] The 5 decisions in the coverage plan: Confluence, public text, Jira credential, assertion library, 100% rule per story
+- [x] Sources: no Confluence, a sources list with Jira only
+- [ ] The 4 open decisions in the coverage plan: public text, Jira credential, assertion library, 100% rule per story
 - [ ] Where should staging and production be hosted? Needed for SCRUM-34.
 - [ ] Move from Node 22 to Node 24? Support for Node 22 ends in April 2027.
 

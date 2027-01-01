@@ -5,8 +5,8 @@ No ticket listed here exists in Jira until the plan is approved, except those ma
 
 ## 1. The goal
 
-Every feature and user story has a complete list of functional requirements, taken from Jira and
-Confluence, and the pipeline shows which ones are **proven by a passing test**.
+Every feature and user story has a complete list of functional requirements, taken from the sources
+in [business_rules_sources_list.md](business_rules_sources_list.md), and the pipeline shows which ones are **proven by a passing test**.
 
 Two kinds of coverage answer two different questions:
 
@@ -31,10 +31,11 @@ measure.
 
 ```mermaid
 flowchart LR
-    J[Jira<br/>stories and criteria] --> I[Import<br/>script]
-    C[Confluence<br/>business rules] -.-> I
-    I --> A[AI proposes<br/>requirements]
-    A --> H{Owner approves<br/>the pull request}
+    L[Sources list] --> A[AI agent<br/>chooses the sources]
+    A <--> J[Jira]
+    A <-.-> O[Later: URL, PDF,<br/>SharePoint, other]
+    A --> P[Proposed<br/>requirements]
+    P --> H{Owner approves<br/>the pull request}
     H --> K[(Requirements<br/>catalogue)]
     T[Tests, tagged with<br/>requirement IDs] --> M[Match]
     K --> M
@@ -43,6 +44,17 @@ flowchart LR
 
 AI only **proposes** requirements, and a person approves them. Coverage itself is calculated by a
 plain script, so the same input always gives the same result.
+
+### The sources
+
+[business_rules_sources_list.md](business_rules_sources_list.md) lists every place where business
+rules are written. Jira is the only one for now. A URL, a PDF or a SharePoint site is one more entry.
+
+- **The agent decides where to look.** It matches its question with the topics each source covers, and
+  reports which sources it used or skipped, and why.
+- **A reader fetches the text**, one reader per type of source. The agent never sees a credential.
+- **A rule found outside Jira still needs a story.** If none fits, the agent asks the owner instead of
+  creating one.
 
 ### The catalogue
 
@@ -56,8 +68,9 @@ One file in the repository, `docs/requirements/catalogue.yml`, lists every requi
   layers: [unit, integration]
   verify: test            # test, or review for what a test cannot prove
   status: approved        # proposed, approved or retired
-  source: https://steevessaillant.atlassian.net/browse/SCRUM-15
-  source_hash: 3f9a...    # shows when the Jira text has changed since approval
+  source: SRC-001         # from business_rules_sources_list.md
+  source_ref: SCRUM-15, criterion 2
+  source_hash: 3f9a...    # shows when the source text has changed since approval
 ```
 
 - **One behaviour per requirement.** A Jira criterion that holds several rules is split. "Title
@@ -139,12 +152,12 @@ Functional coverage"**.
 |---|---|---|---|
 | COV-1 | As a test architect, I want one requirements catalogue so that every test can point to an exact behaviour | 3 | none |
 | COV-2 | As a product owner, I want functional coverage per feature and story on the published report so that I can see what is proven | 3 | SCRUM-39 |
-| COV-3 | As a product owner, I want Jira stories imported automatically so that the catalogue follows the backlog | 5 | COV-1 |
-| COV-4 | As a product owner, I want AI to propose the missing requirements so that I only review and approve | 5 | COV-3 |
+| COV-3 | As a product owner, I want the listed sources read automatically, starting with Jira, so that the catalogue follows the business rules | 5 | COV-1 |
+| COV-4 | As a product owner, I want an AI agent to choose the sources and propose the missing requirements so that I only review and approve | 5 | COV-3 |
 | COV-5 | As a developer, I want mutation testing on the business rules so that weak tests are found | 5 | SCRUM-30, first business rule |
-| COV-6 | As a product owner, I want a warning when Jira changes an approved requirement so that no test is silently out of date | 3 | COV-3 |
+| COV-6 | As a product owner, I want a warning when a source changes an approved requirement so that no test is silently out of date | 3 | COV-3 |
 | COV-7 | As a reviewer, I want the AI review to check that a test really proves the requirement it names | 2 | SCRUM-39 |
-| COV-8 | As a product owner, I want Confluence pages imported too so that business rules written there are covered | 5 | COV-4, Confluence |
+| COV-8 | As a product owner, I want to add another type of source, such as a URL or a PDF, so that rules written outside Jira are covered | 5 | COV-4, a real source to add |
 
 **Acceptance criteria**
 
@@ -153,18 +166,20 @@ Functional coverage"**.
   examples.
 - **COV-2:** a page next to the Allure report shows both coverages, each requirement's state, its
   tests and its Jira link; each pull request shows the result for its own story.
-- **COV-3:** a script reads epics, stories and criteria with a read-only credential; the same Jira
-  content gives the same file; no names or email addresses are saved; it runs on demand and weekly.
-- **COV-4:** proposals arrive as a pull request, each quoting its source; gaps are listed as
-  questions; existing IDs are untouched; text in Jira cannot make the agent do anything else, and the
-  agent has no access to secrets other than its own.
+- **COV-3:** a script checks that every entry of the sources list is complete and has a known type;
+  the Jira reader uses a read-only credential; the same Jira content gives the same file; no names or
+  email addresses are saved; it runs on demand and weekly.
+- **COV-4:** the agent uses only active sources from the list and reports which it used and why;
+  proposals arrive as a pull request, each quoting its source; gaps and conflicts are listed as
+  questions; existing IDs are untouched; text in a source cannot make the agent do anything else, and
+  the agent has no access to secrets other than its own.
 - **COV-5:** C# and TypeScript business rules are covered; changed files run on pull requests and
   everything runs weekly; a planted weak test is caught; the threshold is recorded in an ADR.
 - **COV-6:** a changed or deleted criterion marks its requirement "Changed" and names the tests to
   check.
 - **COV-7:** a planted test with the right tag and no real check is reported.
-- **COV-8:** requirements can come from a Confluence page and link to it; pages are chosen by label,
-  so nothing is imported by accident.
+- **COV-8:** one new type of source works by adding its reader and one entry in the list; the agent
+  itself does not change; the `publish` setting is respected.
 
 Total: 31 points of new tickets, and 18 for the three existing ones.
 
@@ -181,11 +196,11 @@ One row is one branch and one pull request. Commit messages start with the ticke
 | 5 | COV-2 | coverage page · summary on each pull request · published with the Allure report |
 | 6 | SCRUM-14, 15, 16 | the first real feature, tests first, each test naming its requirement |
 | 7 | COV-5 | Stryker.NET · StrykerJS · pull request and weekly runs · threshold and ADR |
-| 8 | COV-3 | Jira import script · workflow · `install.md` setup |
-| 9 | COV-4 | AI proposal step · pull request creation · injection test |
+| 8 | COV-3 | check of the sources list · Jira reader · workflow · `install.md` setup |
+| 9 | COV-4 | agent that chooses sources · proposals as a pull request · injection test |
 | 10 | COV-6 | change detection · report state |
 | 11 | COV-7 | review prompt · planted test |
-| 12 | COV-8 | Confluence import · page selection |
+| 12 | COV-8 | reader for the new type · its entry in the list |
 
 The design phase (SCRUM-38) and its sign-off still come before step 6. SCRUM-11 (database) also comes
 before step 6.
@@ -195,11 +210,10 @@ product requirements. From step 6 on, it rises with each feature.
 
 ## 6. Decisions for the owner
 
-1. **Confluence.** The Atlassian site has no Confluence today. Add it when COV-8 starts, or sooner if
-   business rules should be written there. *Recommended: start with Jira only.*
-2. **Public text.** The repository and the report are public, so imported Jira and Confluence text
-   becomes public too. *Recommended: accept it for this teaching project, and import only labelled
-   Confluence pages.*
+1. **Sources.** *Decided on 2027-01-01:* no Confluence support for now. The agent uses the sources
+   list, with Jira as the only source.
+2. **Public text.** The repository and the report are public, so the imported Jira text becomes public
+   too. *Recommended: accept it for this teaching project.* Each source has its own `publish` setting.
 3. **Jira credential.** GitHub Actions needs a read-only Atlassian token, stored as a GitHub secret.
    Needed for COV-3 only.
 4. **Assertion library.** SCRUM-30 names FluentAssertions. Version 8 is free for open-source and
