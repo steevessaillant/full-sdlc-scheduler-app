@@ -16,16 +16,53 @@ cd C:\sources\ai\agentic\full-ci-cd\example\ghactions
 ## Prerequisites
 
 - .NET SDK 8
-- Node 20 or later
+- Node 22
 - Docker (planned: SQL Server and integration tests)
 - Git Bash or WSL to run the bash scripts in `scripts/`
 
-## Recreate the skeleton
+## Solution layout
 
-Everything in this repo is created by a script (see `scripts/`):
+```
+Scheduler.sln
+src/
+  Scheduler.Domain            business rules
+  Scheduler.Application       use cases
+  Scheduler.Infrastructure    database access, email
+  Scheduler.Contracts         API request and response types
+  Scheduler.Api               HTTP API
+  Scheduler.Worker            background jobs
+  Scheduler.Database          SQL Server schema (.dacpac)
+  scheduler-web               React + TypeScript
+tests/
+  Scheduler.Domain.UnitTests
+  Scheduler.Application.UnitTests
+  Scheduler.ArchitectureTests
+  Scheduler.Api.IntegrationTests
+  e2e                         Playwright + TypeScript
+```
+
+The reasons are in [ADR-001](docs/design/adrs/ADR-001-layered-solution.md).
+
+## Build and test
+
+```bash
+dotnet build
+```
+
+Once per machine, install the browser for the end-to-end tests:
+
+```bash
+(cd tests/e2e && npm ci && npx playwright install chromium)
+```
+
+Run every test layer in pyramid order:
+
+```bash
+./scripts/test.sh
+```
+
+## Recreate the layout
 
 ```bash
 ./scripts/scaffold.sh
 ```
-
-Commands to build and test are in [CLAUDE.md](CLAUDE.md).
