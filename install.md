@@ -60,6 +60,7 @@ In VS Code, choose **Terminal > Run Task**, then a task. Start with **Setup**.
 | **Test** | Runs unit, integration, then end-to-end tests | `scripts/test.sh` |
 | **Test report** | Opens one [Allure](docs/design/adrs/ADR-003-test-report.md) report for the tests you just ran. The pyramid is under **Report > Graphs** | `scripts/report.sh` |
 | **Coverage report** | Shows which lines the unit and integration tests ran, for C# and TypeScript | `scripts/coverage.sh` |
+| **Configure GitHub** | Applies the repository settings and stores the Jira token ([one-time setup](#one-time-setup), admin only) | `scripts/configure-github.sh` |
 | **Build a story** | Starts the [pipeline that builds a Jira story](#build-a-story-with-one-command) on GitHub | `scripts/run-full-cicd.sh` |
 
 If Setup reports a problem, it also prints the command that fixes it. Run Setup again after
@@ -177,13 +178,14 @@ winget install --id Anthropic.ClaudeCode --exact --source winget
    ```
 
 2. Create a [Jira API token](https://id.atlassian.com/manage-profile/security/api-tokens), which the
-   pipeline uses to read and move the stories. Choose **Create API token**, give it a name and an
+   pipeline uses to read and move the stories. Choose **Create API token**, not the one with scopes, give it a name and an
    expiry date, then copy it.
 
-3. In **Git Bash**, apply the repository settings: the branch rules on `main`, the reviewer, GitHub Pages,
-   branch deletion after a merge, and pull requests opened by the pipeline. The first time, it also asks
-   for `JIRA_EMAIL` (the address of your Atlassian account) and `JIRA_API_TOKEN`, and stores them as
-   GitHub secrets. Run it again whenever the script changes.
+3. In VS Code, choose **Terminal > Run Task > Configure GitHub**. It applies the repository settings: the
+   branch rules on `main`, the reviewer, GitHub Pages, branch deletion after a merge, and pull requests
+   opened by the pipeline. It also asks for the email of your Atlassian account and the Jira token, tries
+   them on Jira, and stores them as the GitHub secrets `JIRA_EMAIL` and `JIRA_API_TOKEN`. Nothing shows
+   while you paste the token. Run it again whenever the script changes. Or in Git Bash:
 
    ```bash
    ./scripts/configure-github.sh
@@ -206,7 +208,7 @@ winget install --id Anthropic.ClaudeCode --exact --source winget
    The token lasts one year, then repeat steps 4 and 5. To use a Claude API key instead,
    store it as `ANTHROPIC_API_KEY`.
 
-When the Jira token expires, create a new one and store it the same way, as `JIRA_API_TOKEN`.
+When the Jira token expires, repeat steps 2 and 3.
 
 Never commit a token or paste it into an issue, a chat or a screenshot. This repository is public.
 

@@ -88,4 +88,4 @@ Everything in this repository can be recreated or run from a script:
 | `scripts/protect-checks.sh` | Refuses a change by AI that weakens the checks (used by the pipeline) |
 | `scripts/failed-tests.sh` | Lists the tests that failed in the last run (used by the pipeline) |
 | `scripts/jira.sh` | Reads and updates Jira (used by the pipeline) |
-| `scripts/configure-github.sh` | Applies the GitHub settings (admin only) |
+| `scripts/configure-github.sh` | Applies the GitHub settings, and checks and stores the Jira token (admin only) |
