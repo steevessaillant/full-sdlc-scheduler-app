@@ -28,17 +28,7 @@ winget install --id OpenJS.NodeJS.22 --exact --source winget
 winget install --id Microsoft.VisualStudioCode --exact --source winget
 ```
 
-Close every terminal and VS Code window, open a new PowerShell, and check the versions:
-
-```powershell
-dotnet --version
-```
-
-```powershell
-node --version
-```
-
-Expect `10.0.400` or higher for .NET, and `v22` for Node. Older .NET SDKs can stay installed.
+Step 4 checks the versions for you. Older .NET SDKs can stay installed.
 
 Docker is not needed yet. It will be when the SQL Server tests arrive.
 
@@ -59,32 +49,27 @@ cd C:\sources\ai\agentic\full-ci-cd\example\ghactions\full-sdlc-scheduler-app
 3. Wait until the four checks in the **C# Doctor** tab are green. The first time takes several minutes.
 4. In the file Explorer, expand **Solution Explorer** at the bottom to see the projects.
 
-### 4. Build and test
+### 4. Set up, build and test
 
-```powershell
-dotnet build
-```
+In VS Code, choose **Terminal > Run Task**, then a task. Start with **Setup**.
 
-```powershell
-dotnet test
-```
+| Task | What it does | Script |
+|---|---|---|
+| **Setup** | Checks Git, .NET and Node, then installs the packages and the test browser | `scripts/setup.ps1` |
+| **Build** | Builds and lints everything | `scripts/build.sh` |
+| **Test** | Runs unit, integration, then end-to-end tests | `scripts/test.sh` |
+
+If Setup reports a problem, it also prints the command that fixes it. Run Setup again after
+pulling changes that add or update packages.
 
 "No test is available" for `Domain.UnitTests` and `Application.UnitTests` is expected until
 those layers have code.
 
-To run everything the pipeline runs, open a **Git Bash** terminal (in VS Code, the arrow
-next to **+** in the Terminal panel). Install the test browser once per machine:
-
-```bash
-(cd tests/e2e && npm ci && npx playwright install chromium)
-```
-
-Then use the same scripts as the pipeline:
+The pipeline uses the same scripts. To run one in a terminal, use **Git Bash**:
 
 | Script | What it does |
 |---|---|
-| `./scripts/build.sh` | Builds and lints everything |
-| `./scripts/test.sh` | Runs unit, integration, then end-to-end tests. Add `unit`, `integration` or `e2e` to run one layer |
+| `./scripts/test.sh unit` | Runs one layer: `unit`, `integration` or `e2e` |
 | `./scripts/security-scan.sh` | Looks for known vulnerabilities in the NuGet and npm packages |
 
 ### 5. Run the application
@@ -98,7 +83,7 @@ dotnet run --project src/Scheduler.Api
 The web app, in a second terminal, then open the address it prints:
 
 ```powershell
-cd src/scheduler-web; npm ci; npm run dev
+cd src/scheduler-web; npm run dev
 ```
 
 ### Problems and fixes
@@ -108,6 +93,7 @@ cd src/scheduler-web; npm ci; npm run dev
 | C# Doctor: "global.json needs an update" | You have an old version of the code. Run `git pull`; do not let the Doctor change the file |
 | C# Doctor: "dotnetup bootstrap timed out" | Install the SDK with the winget command in step 1, then restart VS Code |
 | `dotnet --version` fails or shows an old version | Close **every** VS Code window and reopen the folder |
+| Setup: Node is too old, even after installing it | Close **every** VS Code window and reopen the folder. If it stays, run `where.exe node` to see which copy is used |
 | No Solution Explorer | Install **C# Dev Kit**; the plain **C#** extension does not have it |
 | A `.sh` script does not run | Use a Git Bash terminal, not PowerShell |
 
