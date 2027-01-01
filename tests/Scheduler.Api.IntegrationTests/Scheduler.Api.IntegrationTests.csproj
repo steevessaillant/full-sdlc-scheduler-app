@@ -1,7 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.DacFx" />
+    <PackageReference Include="Testcontainers.MsSql" />
     <ProjectReference Include="..\..\src\Scheduler.Api\Scheduler.Api.csproj" />
+    <!-- Builds the .dacpac that DatabaseTests publishes; nothing is referenced from it. -->
+    <ProjectReference Include="..\..\src\Scheduler.Database\Scheduler.Database.sqlproj" ReferenceOutputAssembly="false" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
   </ItemGroup>
 

@@ -30,7 +30,12 @@ winget install --id Microsoft.VisualStudioCode --exact --source winget
 
 Step 4 checks the versions for you. Older .NET SDKs can stay installed.
 
-Docker is not needed yet. It will be when the SQL Server tests arrive.
+Docker Desktop is needed too, for the integration tests (they start an empty SQL Server with
+Testcontainers) and for `docker compose up`. Install it, start it, and check that `docker version` works:
+
+```powershell
+winget install --id Docker.DockerDesktop --exact --source winget
+```
 
 ### 2. Get the code
 
@@ -80,7 +85,31 @@ The pipeline uses the same scripts. To run one in a terminal, use **Git Bash**:
 
 ### 5. Run the application
 
-The API, then open <http://localhost:5214/swagger>:
+#### The whole stack with Docker
+
+Copy `.env.example` to `.env` (it is not committed; the password in the example is for development
+only), then start the database, API and web app:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+A one-shot container publishes the `.dacpac` of `Scheduler.Database` to the SQL Server container, and
+the API starts after it has succeeded. The web app is <http://localhost:8080> (nginx serves it and
+passes `/api` on to the API). The API is <http://localhost:5214/health/live>. Stop with
+`docker compose down --volumes`.
+
+To check all of this in one command, which also removes what it started, use Git Bash:
+
+```bash
+bash scripts/compose-smoke.sh
+```
+
+#### Without Docker
+
+The API needs the SQL Server connection string `ConnectionStrings:Scheduler` only when it uses the
+database. Start it, then open <http://localhost:5214/swagger>:
 
 ```powershell
 dotnet run --project src/Scheduler.Api
@@ -102,6 +131,7 @@ cd src/scheduler-web; npm run dev
 | Setup: Node is too old, even after installing it | Close **every** VS Code window and reopen the folder. If it stays, run `where.exe node` to see which copy is used |
 | No Solution Explorer | Install **C# Dev Kit**; the plain **C#** extension does not have it |
 | A `.sh` script does not run | Use a Git Bash terminal, not PowerShell |
+| Integration tests or `docker compose up` fail with a Docker error | Start Docker Desktop and wait until it says it is running |
 
 ## Part 2: run the pipeline on GitHub
 

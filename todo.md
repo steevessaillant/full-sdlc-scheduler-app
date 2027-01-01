@@ -52,7 +52,8 @@ Create and list appointments, through the API only. The screens come later.
 
 - [ ] **Claude:** design of the first feature (SCRUM-38)
 - [ ] **You:** sign off the design
-- [ ] **Claude:** EF Core, SQL Server and Docker Compose (SCRUM-11)
+- [x] **Claude:** EF Core, SQL Server and Docker Compose (SCRUM-11). You still run
+      `bash scripts/compose-smoke.sh` by hand, once, to check the stack
 - [ ] **Claude:** database tables (SCRUM-14)
 - [ ] **Claude:** create an appointment (SCRUM-15)
 - [ ] **Claude:** list appointments (SCRUM-16)
