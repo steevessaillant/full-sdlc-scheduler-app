@@ -20,6 +20,7 @@ function run(script, args, { input = '', env = {} } = {}) {
     child.stdout.on('data', (data) => (output += data))
     child.stderr.on('data', (data) => (output += data))
     child.on('close', (code) => resolve({ code, output }))
+    child.stdin.on('error', () => {}) // SCRUM-149: a script may stop before it reads its input
     child.stdin.end(input)
   })
 }

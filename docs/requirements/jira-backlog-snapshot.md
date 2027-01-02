@@ -104,6 +104,7 @@ The owner starts the pipeline for one story. It builds the story if it is clear 
   Bugs fixed with it: SCRUM-114 to 117 and 120 to 122, and 126 (see [bugs.md](../../bugs.md)).
 - SCRUM-113 (1, task) Update the plan: one command instead of every 2 hours.
 - SCRUM-138 (2, bug, done) An issue became Terminé before the pipeline on `main` had passed (see [bugs.md](../../bugs.md)).
+- SCRUM-149 (1, bug, done) A test of the pipeline scripts crashed at random (see [bugs.md](../../bugs.md)).
 - SCRUM-145 (3, done) Published page of the tickets with the label `question`.
 - SCRUM-100 (5) Later, if needed: stricter readiness check.
 - SCRUM-101 (8) Later, if needed: one AI agent for the tests, another for the code.
