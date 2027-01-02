@@ -8,13 +8,22 @@ test pyramid and the CI/CD pipeline (GitHub Actions). See [notes.md](notes.md).
 
 [install.md](install.md) explains how to run the project on Windows and how the pipeline runs on GitHub.
 
-Latest results on `main`: [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) and
-[code coverage](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/).
-
 To have AI build a Jira story and open its pull request, run
 [`./scripts/run-full-cicd.sh SCRUM-15`](install.md#build-a-story-with-one-command).
 
 ## Documentation
+
+### Reports (GitHub Pages)
+
+Updated after every merge to `main`:
+
+| Report | What it shows | Link |
+|---|---|---|
+| Tests | Every test of every layer, in one Allure report. The pyramid is under **Report > Graphs** | [Open the test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) |
+| Code coverage | Which lines of C# and TypeScript the tests run | [Open the coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/) |
+| Functional coverage | Which requirements are proven by a test, per epic and story | Not built yet (SCRUM-51). For one story, see the **Acceptance criteria** table in its pull request |
+
+### Documents
 
 | Document | What it covers |
 |---|---|
@@ -25,6 +34,7 @@ To have AI build a Jira story and open its pull request, run
 | [docs/unit-test-standards.md](docs/unit-test-standards.md) | How we write unit tests, and the code coverage gate |
 | [plan.md](plan.md) | Current plan |
 | [todo.md](todo.md) | Short checklist of what is done and what comes next |
+| [user_stories.md](user_stories.md) | Every user story by epic: finished or not, functional or plumbing |
 | [bugs.md](bugs.md) | Every bug, with its story and its fix |
 | [how_to_ai_fix_bugs.md](how_to_ai_fix_bugs.md) | How a bug is created, gets into a sprint, and is fixed by AI |
 | [coverage_improvement_plan.md](coverage_improvement_plan.md) | Plan for code coverage, functional coverage and mutation testing |
