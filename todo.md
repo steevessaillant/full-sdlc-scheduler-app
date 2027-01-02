@@ -26,11 +26,15 @@ This is how we test functional coverage: one story at a time. We keep it simple,
 - [x] **Claude:** `run-full-cicd.sh` and the GitHub Actions workflow it starts (SCRUM-102)
 - [x] **You:** review and merge the pull requests of SCRUM-113, then SCRUM-102
 - [x] **Claude:** the setup checks the Jira email and token before it stores them (SCRUM-127)
-- [ ] **You:** store the Jira email and token again with **Run Task > Configure GitHub**
+- [x] **You:** store the Jira email and token again with **Run Task > Configure GitHub**
       ([install.md](install.md#one-time-setup), steps 2 and 3). Jira refused the first ones
-- [ ] **You:** run `./scripts/run-full-cicd.sh SCRUM-11`, and answer its questions in Jira if it has any
-- [ ] **You:** check the functional coverage of the story in its pull request, then merge it
-- [ ] **You and Claude:** fix what the first run shows, then the same with SCRUM-14, 15 and 16
+- [x] **You:** run the pipeline for SCRUM-11, and answer its questions in Jira
+- [x] **You:** check the functional coverage of SCRUM-11 in its pull request, then merge it
+- [ ] **You and Claude:** the same with SCRUM-14, then SCRUM-15, the first functional story
+- [ ] **Claude:** the AI review skill (SCRUM-130), then the same with SCRUM-16
+- [ ] **Claude:** fix what the first run showed, each with its Jira bug first: every database test starts its own
+      SQL Server, and Jira formatting such as `{{install.md}}` shows in the criteria table
+- [x] **Claude:** list of all user stories, by epic ([user_stories.md](user_stories.md))
 - [x] **Claude:** bug in `prove-coverage-gate.sh`, and [how AI fixes bugs](how_to_ai_fix_bugs.md) (SCRUM-118)
 
 ## 2. Sprint 1: coverage
@@ -52,8 +56,8 @@ Create and list appointments, through the API only. The screens come later.
 
 - [ ] **Claude:** design of the first feature (SCRUM-38)
 - [ ] **You:** sign off the design
-- [x] **Claude:** EF Core, SQL Server and Docker Compose (SCRUM-11). You still run
-      `bash scripts/compose-smoke.sh` by hand, once, to check the stack
+- [x] **Claude:** EF Core, SQL Server and Docker Compose (SCRUM-11). Claude ran
+      `scripts/compose-smoke.sh` once: it passed
 - [ ] **Claude:** database tables (SCRUM-14)
 - [ ] **Claude:** create an appointment (SCRUM-15)
 - [ ] **Claude:** list appointments (SCRUM-16)
@@ -62,7 +66,6 @@ Create and list appointments, through the API only. The screens come later.
 ## 4. Next: tools to review and release
 
 - [ ] Mutation testing: plant bugs to check that the tests notice (SCRUM-54)
-- [ ] The AI review uses a code review skill, kept only if it finds more planted bugs (SCRUM-130)
 - [ ] The AI developer uses skills for the story check and the test design (SCRUM-131)
 - [ ] Second AI reviewer (SCRUM-56)
 - [ ] `review` command: see the scorecard, run one criterion's tests, try the app, approve or reject
@@ -123,4 +126,5 @@ Create and list appointments, through the API only. The screens come later.
 | `run-full-cicd.sh`: AI builds one story and opens its pull request | SCRUM-102 | [12](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/12) |
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
+| EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |
