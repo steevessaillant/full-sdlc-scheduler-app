@@ -62,8 +62,8 @@ Create and list appointments, through the API only. The screens come later.
 ## 4. Next: tools to review and release
 
 - [ ] Mutation testing: plant bugs to check that the tests notice (SCRUM-54)
-- [ ] Question from Steeves: do the AI steps in CI load the right skills to work at their best, such as code
-      review instructions and bug detection techniques? Check each AI step, then add what is missing
+- [ ] The AI review uses a code review skill, kept only if it finds more planted bugs (SCRUM-130)
+- [ ] The AI developer uses skills for the story check and the test design (SCRUM-131)
 - [ ] Second AI reviewer (SCRUM-56)
 - [ ] `review` command: see the scorecard, run one criterion's tests, try the app, approve or reject
       (SCRUM-103)
