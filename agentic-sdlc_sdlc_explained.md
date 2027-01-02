@@ -77,9 +77,10 @@ The mapping rules:
    key, story points and whether it is in Sprint 1.
 2. **FR is a capability, not a ticket.** One FR is implemented by one or more stories, and a story
    can contribute to more than one FR. (The link is `implements_fr` in the US file.)
-3. **A Jira epic is a delivery grouping, an FR is a capability grouping.** They often line up, but
-   they are not the same thing, and the mapping is many-to-many. Example: the *resources*
-   capability (FR-006) has its API story in epic E2 and its screen story in epic E3.
+3. **A product epic is one capability, so it has one FR** ([methodology.md](methodology.md)). Its stories
+   are vertical slices, from the screen to the database. Until 2027-01-02, epics were technical layers:
+   the *resources* capability (FR-006) had its API story in one epic and its screen story in another.
+   Plumbing epics, such as E1, can have several FRs.
 4. **NFRs are cross-cutting.** They do not belong to one epic. They attach to many stories
    (`implements_nfr`) and show up as acceptance criteria and as pipeline gates.
 
@@ -90,32 +91,36 @@ The mapping rules:
 | FR-001 foundation-health | Skeleton, seed data, health checks, error handling | E1 (SCRUM-5) | SCRUM-11, 13, 3 | US-005, 007, 003 |
 | FR-002 ci-cd-pipelines | GitHub Actions CI and CD | E1 (SCRUM-5) | SCRUM-12, 34 | US-006, 028 |
 | FR-003 test-suites | Test standards and suites across the pyramid | E6 (SCRUM-10) | SCRUM-30, 31, 32, 33 | US-024 to 027 |
-| FR-004 appointments-api | Create, read, update, cancel, search; schema | E2 (SCRUM-6) | SCRUM-14, 15, 16, 17, 1 | US-008 to 011, 001 |
-| FR-005 conflict-detection | Double-booking prevention | E2 (SCRUM-6) | SCRUM-18 | US-012 |
-| FR-006 resources | Resource management (API and screen) | E2 and E3 | SCRUM-19 (API), SCRUM-23 (screen) | US-013, 017 |
-| FR-007 calendar-ui | Calendar views, forms, states, accessibility | E3 (SCRUM-7) | SCRUM-20, 21, 22, 24 (+ SCRUM-1 toolbar) | US-014 to 016, 018 |
+| FR-004 appointments | See, book, choose dates, edit, cancel, search, export | E2 (SCRUM-6) | SCRUM-14, 15, 16, 17, 1, 4 | US-008 to 011, 001, 004 |
+| FR-005 conflict-detection | Double-booking prevention | E10 (SCRUM-142) | SCRUM-18 | US-012 |
+| FR-006 resources | Resource management | E11 (SCRUM-143) | SCRUM-19, 23 | US-013, 017 |
+| FR-007 calendar | Calendar views, booking and editing from them, time zones, accessibility | E3 (SCRUM-7) | SCRUM-20, 21, 22, 24, 2 | US-014 to 016, 018, 002 |
 | FR-008 recurrence | Recurring appointments, series edits | E4 (SCRUM-8) | SCRUM-25, 26 | US-019, 020 |
-| FR-009 reminders | Appointment reminders | E4 (SCRUM-8) | SCRUM-27 | US-021 |
+| FR-009 reminders | Appointment reminders | E12 (SCRUM-144) | SCRUM-27 | US-021 |
 | FR-010 auth | Sign-in, authorization, data isolation | E5 (SCRUM-9) | SCRUM-28, 29 | US-022, 023 |
-| FR-011 ical-export | iCalendar (.ics) export | E2 (SCRUM-6) | SCRUM-4 | US-004 |
-| FR-012 timezones | Time zone handling | E3 (SCRUM-7) | SCRUM-2 | US-002 |
+
+FR-011 (calendar export) and FR-012 (time zones) were planned but never written. They are now part of
+FR-004 and FR-007, and their numbers are not used again.
 
 ### The same mapping seen from the epic side
 
 | Epic | Theme | FRs it delivers |
 |---|---|---|
 | E1 (SCRUM-5) | Foundation and CI/CD | FR-001, FR-002 |
-| E2 (SCRUM-6) | Appointment scheduling API and data | FR-004, FR-005, FR-006 (API), FR-011 |
-| E3 (SCRUM-7) | Calendar and scheduling UI | FR-006 (screen), FR-007, FR-012 |
-| E4 (SCRUM-8) | Recurrence and reminders | FR-008, FR-009 |
-| E5 (SCRUM-9) | Authentication and users | FR-010 |
+| E2 (SCRUM-6) | Book and manage appointments | FR-004 |
+| E3 (SCRUM-7) | Calendar views | FR-007 |
+| E4 (SCRUM-8) | Recurring appointments | FR-008 |
+| E5 (SCRUM-9) | Sign-in and permissions | FR-010 |
+| E10 (SCRUM-142) | Prevent double bookings | FR-005 |
+| E11 (SCRUM-143) | Manage resources | FR-006 |
+| E12 (SCRUM-144) | Reminders | FR-009 |
 | E6 (SCRUM-10) | Quality and test pyramid | FR-003 |
 | E7 (SCRUM-46) | Bootstrapping and plumbing | none: it supports the team, not a product capability |
 
 Note the deliberate wrinkles, good for discussion in class:
-- **SCRUM-1** (search and filter) sits in epic E2 in Jira, but it implements both FR-004 (API
-  filters) and FR-007 (toolbar). One story, two FRs.
-- **FR-006** spans two epics, because the API and the screen are built in different epics.
+- **SCRUM-1** (search and filter) belongs to E2, because finding an appointment is part of managing it,
+  but its search box is in the toolbar of the calendar (E3).
+- **SCRUM-24** (loading, errors, accessibility) is not a slice: it checks a quality of every screen.
 - **SCRUM-34** is a Jira *task*, but it is written as a story (US-028) from the operator's point of
   view so the chain stays uniform.
 - Stories added after this numbering (SCRUM-42 to SCRUM-45) get their US numbers in the Define phase.

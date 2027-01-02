@@ -1,10 +1,28 @@
 # Every requirement of the app, one behaviour each. The format and the rules are in
 # docs/design/adrs/ADR-005-requirements-catalogue.md. Check it with ./scripts/check-requirements.sh
+# One feature = one Jira epic (methodology.md).
 features:
   - id: FR-004
-    name: Appointments API
+    name: Book and manage appointments
+    epic: SCRUM-6
   - id: FR-005
-    name: Conflict detection
+    name: Prevent double bookings
+    epic: SCRUM-142
+  - id: FR-006
+    name: Manage resources
+    epic: SCRUM-143
+  - id: FR-007
+    name: Calendar views
+    epic: SCRUM-7
+  - id: FR-008
+    name: Recurring appointments
+    epic: SCRUM-8
+  - id: FR-009
+    name: Reminders
+    epic: SCRUM-144
+  - id: FR-010
+    name: Sign-in and permissions
+    epic: SCRUM-9
 
 requirements:
   - id: SCRUM-15-AC1

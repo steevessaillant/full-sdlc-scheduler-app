@@ -7,7 +7,7 @@ Jira holds the details and the official status; this is the short list.
 
 **Rules:** one pull request per story. Every story has an assignee and an "Update docs" subtask, and a
 ticket is not closed while a subtask is open. A bug is created in Jira before it is fixed
-([bugs.md](bugs.md)).
+([bugs.md](bugs.md)). How a ticket is written and proven is in [methodology.md](methodology.md).
 
 ## The goal
 
@@ -16,7 +16,7 @@ choose, or the next one in Jira. If the story is clear enough, AI builds it, pro
 criterion with a test, and opens a pull request. If not, it asks its questions in Jira.
 You approve every merge.
 
-This is how we test functional coverage: one story at a time. We keep it simple, to learn.
+This is how we test functional coverage: one story at a time, **100%** proven. We keep it simple, to learn.
 
 ## 1. Now
 
@@ -25,15 +25,19 @@ Next, in this order. Stories that others depend on come first:
 - [ ] **You:** look at the functional coverage of SCRUM-11: the **Acceptance criteria** table in
       [pull request 15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15)
 - [x] **Claude:** free method coverage in the code coverage report, with Istanbul (SCRUM-134)
-- [ ] **Claude:** requirements of the first feature (SCRUM-37), then **you** sign them off
-- [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge (SCRUM-39)
+- [x] **Claude:** Jira reorganised into features and vertical slices, and [methodology.md](methodology.md) (SCRUM-140)
+- [ ] **Claude:** specify SCRUM-15 with the method, steps 1 to 8: rules, examples, questions (SCRUM-37)
+- [ ] **You:** answer the questions and approve SCRUM-15. Then Claude does SCRUM-14 and 16 the same way
+- [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge under 100% (SCRUM-39)
 - [ ] **Claude:** separate Allure report for functional coverage, per epic, story and requirement, on
       GitHub Pages, and its link in the README (SCRUM-51)
 - [ ] **Claude:** design of the first feature (SCRUM-38), then **you** sign it off
-- [ ] **Pipeline:** database tables (SCRUM-14)
-- [ ] **Pipeline:** create an appointment (SCRUM-15), **the first functional story**
+- [ ] **Claude:** base of the integration, component and end-to-end tests (SCRUM-31, 32 and 33): the first
+      slice needs every layer
+- [ ] **Pipeline:** see the appointments in a list (SCRUM-14), **the first functional story**
+- [ ] **Pipeline:** book with a simple form (SCRUM-15)
 - [ ] **Claude:** code review skill for the AI review, kept only if it finds more planted bugs (SCRUM-130)
-- [ ] **Pipeline:** list appointments (SCRUM-16)
+- [ ] **Pipeline:** choose the dates of the list (SCRUM-16)
 - [ ] **Claude:** fix what the first run showed, each with its Jira bug first:
   - every database test starts its own SQL Server, which is slow
   - Jira formatting such as `{{install.md}}` shows in the criteria table
@@ -67,12 +71,11 @@ Details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
 
 ## 3. Sprint 1: the first feature, tests first
 
-Create and list appointments, through the API only. The screens come later.
+See and book appointments, from the screen to the database, one thin slice at a time.
 
 - [x] **Pipeline:** EF Core, SQL Server and Docker Compose (SCRUM-11). Claude ran
       `scripts/compose-smoke.sh` once: it passed
-- The design (SCRUM-38) and the stories SCRUM-14, 15 and 16 are in section 1
-- [ ] **Claude:** API integration tests on a real SQL Server (SCRUM-31)
+- The design (SCRUM-38), the test bases (SCRUM-31, 32, 33) and the slices SCRUM-14, 15 and 16 are in section 1
 
 ## 4. Next: tools to review and release
 
@@ -97,8 +100,7 @@ Create and list appointments, through the API only. The screens come later.
 ## 6. Later
 
 - [ ] Requirements and design for the rest of the app (SCRUM-97 and 98)
-- [ ] The 16 other app stories, built with the same command (epics E2 to E5)
-- [ ] React component tests (SCRUM-32) and Playwright journeys (SCRUM-33)
+- [ ] The 16 other app stories, built with the same command
 - [ ] UI tests start already signed in (SCRUM-43, needs SCRUM-28)
 - [ ] Demo data and one-command setup (SCRUM-13), logs and error handling (SCRUM-3)
 - [ ] CVE scan fails when the vulnerability source cannot be reached (SCRUM-99)
@@ -115,6 +117,8 @@ Create and list appointments, through the API only. The screens come later.
 - [x] You approve every merge
 - [x] You start the pipeline yourself, with one command. It does not run every 2 hours
 - [x] First feature only, then the rest
+- [x] One epic = one feature, one story = one slice from the screen to the database
+- [x] Functional coverage is 100%
 - [x] Second AI reviewer: another Claude model to start, as a setting we can change
 - [ ] Move from Node 22 to Node 24? Support for Node 22 ends in April 2027.
 
@@ -138,6 +142,7 @@ Create and list appointments, through the API only. The screens come later.
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
+| Jira reorganised into features and vertical slices, and the method | SCRUM-140 | [20](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/20) |
 | Bug: a Jira issue closes only when the pipeline on `main` has passed | SCRUM-138 | [19](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/19) |
 | Rule: verify the result after every merge | SCRUM-136 | [18](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/18) |
 | Method coverage in the code coverage report | SCRUM-134 | [17](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/17) |

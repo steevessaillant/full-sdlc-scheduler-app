@@ -26,6 +26,8 @@ export function problems(catalogue, sources, previous) {
   if (requirements.length === 0) found.push('the catalogue has no requirements')
 
   for (const id of repeated(features.map((feature) => feature.id))) found.push(`${id}: duplicate feature`)
+  for (const epic of repeated(features.map((feature) => feature.epic))) found.push(`${epic}: the epic of two features`)
+  for (const feature of features) if (!/^SCRUM-\d+$/.test(feature.epic)) found.push(`${feature.id}: "epic" must be a Jira key`)
   for (const id of repeated(requirements.map((requirement) => requirement.id))) found.push(`${id}: duplicate ID`)
 
   for (const requirement of requirements) {

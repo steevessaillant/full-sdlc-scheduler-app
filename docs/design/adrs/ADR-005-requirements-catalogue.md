@@ -27,6 +27,8 @@ behaviour to point to, with a name that never changes.
 
 ## Decision
 `docs/requirements/catalogue.yml` lists the features and every requirement. One requirement is one behaviour.
+Each feature has its `id`, its `name` and its `epic` in Jira: one feature is one epic
+([methodology](../../../methodology.md), added on 2027-01-02 by SCRUM-140).
 
 | Field | Meaning | Values |
 |---|---|---|

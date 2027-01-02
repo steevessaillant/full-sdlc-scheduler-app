@@ -3,6 +3,9 @@
 Status: approved by the owner on 2027-01-01 ([SCRUM-48](https://steevessaillant.atlassian.net/browse/SCRUM-48)).
 All tickets listed here exist in Jira, which holds their official text and status.
 
+**Decision of the owner, 2027-01-02: functional coverage is 100%.** Every rule of a finished story is
+proven. The method is in [methodology.md](methodology.md).
+
 ## 1. The goal
 
 Every feature and user story has a complete list of functional requirements, taken from the sources
@@ -22,7 +25,7 @@ Two kinds of coverage answer two different questions:
 | Measure | Today |
 |---|---|
 | C# line coverage, integration tests | 100% (18 of 18 lines) |
-| Product acceptance criteria proven by a test | **0 of 57**, in 19 stories (epics E2 to E5) |
+| Product acceptance criteria proven by a test | **0 of 57**, in 19 stories |
 
 The app does nothing useful yet, and code coverage says 100%. That is why it cannot be the main
 measure.
@@ -107,18 +110,19 @@ Which state wins when a requirement is both changed and failing is settled in SC
 
 Functional coverage = proven ÷ approved requirements with `verify: test`, per story, feature and epic.
 Requirements with `verify: review` are listed separately and never counted as proven by a test.
+**The target is 100% for every finished story.** Only "proven" counts: "partial" does not.
 
 ## 3. The gates
 
 | Gate | Blocks a pull request when | Ticket |
 |---|---|---|
-| Functional, per story | A requirement of the story being completed is not proven | SCRUM-39 |
+| Functional, per story: 100% | A requirement of the story being completed is not proven | SCRUM-39 |
 | Functional, no step back | A requirement proven on `main` no longer is | SCRUM-39 |
 | Links | A test names an ID that is not in the catalogue | SCRUM-39 |
 | Code | Line coverage of Domain and Application, or of the web app's logic, is under 80% | SCRUM-30 |
 | Mutation | The mutation score of changed business rules is under the threshold | SCRUM-54 |
 
-Coverage of the whole backlog is **shown but never blocks**: most stories are simply not built yet.
+The stories that are not built yet are **shown apart, and never block**.
 
 ### Mutation testing, where it is needed
 
@@ -199,7 +203,8 @@ One row is one branch and one pull request. Commit messages start with the ticke
 | 3 | SCRUM-37 | catalogue and FR, NFR, US documents for the first feature · review and sign-off |
 | 4 | SCRUM-39 | `covers` label on the existing tests · functional coverage script and its own tests · gates in CI |
 | 5 | SCRUM-51 | functional coverage report · summary on each pull request · published next to the test report |
-| 6 | SCRUM-14, 15, 16 | the first real feature, tests first, each test naming its requirement |
+| 6 | SCRUM-31, 32, 33 | the base of the integration, component and end-to-end tests |
+| 6b | SCRUM-14, 15, 16 | the first slices, from the screen to the database, tests first, each test naming its requirement |
 | 7 | SCRUM-54 | Stryker.NET · StrykerJS · pull request and weekly runs · threshold and ADR |
 | 8 | SCRUM-52 | check of the sources list · Jira reader · workflow · `install.md` setup |
 | 9 | SCRUM-53 | agent that chooses sources · proposals as a pull request · injection test |
@@ -211,7 +216,7 @@ The design phase (SCRUM-38) and its sign-off still come before step 6. SCRUM-11 
 before step 6.
 
 **First visible result:** after step 5, the published page shows functional coverage at 0% of the
-product requirements. From step 6 on, it rises with each feature.
+product requirements. From step 6b on, it rises with each feature.
 
 ## 6. Decisions
 
@@ -225,7 +230,8 @@ All taken by the owner on 2027-01-01.
    starts.
 4. **Assertion library.** AwesomeAssertions, which is free. FluentAssertions 8 is paid for commercial
    use, and students may reuse this at work.
-5. **The 100% rule per story.** A story cannot be finished with an unproven requirement.
+5. **The 100% rule.** A story cannot be finished with an unproven requirement. Confirmed on 2027-01-02:
+   no lower percentage is accepted.
    `verify: review` is the visible exception.
 
 ## 7. Still to check
