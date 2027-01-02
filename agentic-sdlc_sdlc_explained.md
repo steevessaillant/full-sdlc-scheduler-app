@@ -48,6 +48,8 @@ script, never by hand.
 
 ## 3. The artifacts and their IDs
 
+Every acronym is explained in the [glossary](docs/glossary.md).
+
 | Artifact | ID pattern | What it is | Example |
 |---|---|---|---|
 | Functional requirement | `FR-001` | A capability the system must have ("the system shall...") | FR-005 Double-booking prevention |

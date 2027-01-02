@@ -31,6 +31,7 @@ Updated after every merge to `main`:
 | [notes.md](notes.md) | What this project teaches |
 | [sdlc-description.md](sdlc-description.md) | How we work: Jira, pull requests, review, definition of done |
 | [agentic-sdlc_sdlc_explained.md](agentic-sdlc_sdlc_explained.md) | The SDLC phases, and how requirements map to epics, stories and tests |
+| [docs/glossary.md](docs/glossary.md) | What ADR, FR, NFR, CI and every other acronym mean |
 | [docs/unit-test-standards.md](docs/unit-test-standards.md) | How we write unit tests, and the code coverage gate |
 | [plan.md](plan.md) | Current plan |
 | [todo.md](todo.md) | Short checklist of what is done and what comes next |
