@@ -39,6 +39,7 @@ Updated after every merge to `main`:
 | [how_to_ai_fix_bugs.md](how_to_ai_fix_bugs.md) | How a bug is created, gets into a sprint, and is fixed by AI |
 | [coverage_improvement_plan.md](coverage_improvement_plan.md) | Plan for code coverage, functional coverage and mutation testing |
 | [business_rules_sources_list.md](business_rules_sources_list.md) | Where the business rules are written, for people and for the AI agent |
+| [Requirements catalogue](docs/requirements/catalogue.yml) | Every requirement, one behaviour each, with a permanent ID |
 | [Jira backlog snapshot](docs/requirements/jira-backlog-snapshot.md) | Epics and stories |
 | [CLAUDE.md](CLAUDE.md) | Instructions for Claude Code |
 
@@ -48,6 +49,7 @@ Updated after every merge to `main`:
 - [ADR-002: Merge gate](docs/design/adrs/ADR-002-merge-gate.md)
 - [ADR-003: Test report](docs/design/adrs/ADR-003-test-report.md)
 - [ADR-004: One-command pipeline](docs/design/adrs/ADR-004-one-command-pipeline.md)
+- [ADR-005: Requirements catalogue](docs/design/adrs/ADR-005-requirements-catalogue.md)
 
 **Non-functional requirements (drafts, not reviewed yet)**
 
@@ -77,6 +79,7 @@ tests/
   Scheduler.Api.IntegrationTests
   e2e                         Playwright + TypeScript
   scripts                     Tests of the pipeline scripts
+  requirements                Check of the requirements catalogue
   report                      Allure Report settings
 ```
 
@@ -94,6 +97,7 @@ Everything in this repository can be recreated or run from a script:
 | `scripts/report.sh` | Builds and opens one report for all test layers |
 | `scripts/coverage.sh` | Builds and opens the code coverage report, or checks the 80% gate |
 | `scripts/prove-coverage-gate.sh` | Proves that the coverage gate stops untested code |
+| `scripts/check-requirements.sh` | Checks the requirements catalogue |
 | `scripts/security-scan.sh` | Scans the packages for known vulnerabilities |
 | `scripts/run-full-cicd.sh` | Starts the pipeline that builds one Jira story, and follows it |
 | `scripts/story-coverage.sh` | Shows which acceptance criteria of a story are proven by a test (used by the pipeline) |

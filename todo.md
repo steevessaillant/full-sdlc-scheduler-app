@@ -20,11 +20,16 @@ This is how we test functional coverage: one story at a time. We keep it simple,
 
 ## 1. Now
 
-Next, in this order:
+Next, in this order. Stories that others depend on come first:
 
 - [ ] **You:** look at the functional coverage of SCRUM-11: the **Acceptance criteria** table in
       [pull request 15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15)
-- [ ] **Claude:** Jira ticket and pull request for this list and [user_stories.md](user_stories.md)
+- [x] **Claude:** requirements catalogue and its check (SCRUM-50)
+- [ ] **Claude:** requirements of the first feature (SCRUM-37), then **you** sign them off
+- [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge (SCRUM-39)
+- [ ] **Claude:** separate Allure report for functional coverage, per epic, story and requirement, on
+      GitHub Pages, and its link in the README (SCRUM-51)
+- [ ] **Claude:** design of the first feature (SCRUM-38), then **you** sign it off
 - [ ] **Pipeline:** database tables (SCRUM-14)
 - [ ] **Pipeline:** create an appointment (SCRUM-15), **the first functional story**
 - [ ] **Claude:** code review skill for the AI review, kept only if it finds more planted bugs (SCRUM-130)
@@ -55,22 +60,15 @@ Details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
 
 - [x] **Claude:** readable code coverage and the 80% gate (SCRUM-30)
 - [x] **You:** review and merge the pull request (SCRUM-30)
-- [ ] **Claude:** requirements catalogue and its check (SCRUM-50)
-- [ ] **Claude:** requirements of the first feature (SCRUM-37)
-- [ ] **You:** sign off these requirements
-- [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge (SCRUM-39)
-- [ ] **Claude:** separate Allure report for functional coverage, per epic, story and requirement, on
-      GitHub Pages (SCRUM-51)
+- The rest, SCRUM-50, 37, 39 and 51, is in section 1
 
 ## 3. Sprint 1: the first feature, tests first
 
 Create and list appointments, through the API only. The screens come later.
 
-- [ ] **Claude:** design of the first feature (SCRUM-38)
-- [ ] **You:** sign off the design
 - [x] **Pipeline:** EF Core, SQL Server and Docker Compose (SCRUM-11). Claude ran
       `scripts/compose-smoke.sh` once: it passed
-- The stories SCRUM-14, 15 and 16 are in section 1
+- The design (SCRUM-38) and the stories SCRUM-14, 15 and 16 are in section 1
 - [ ] **Claude:** API integration tests on a real SQL Server (SCRUM-31)
 
 ## 4. Next: tools to review and release
@@ -137,4 +135,5 @@ Create and list appointments, through the API only. The screens come later.
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
+| Requirements catalogue, list of user stories, links to the reports in the README | SCRUM-50 | [16](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/16) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |

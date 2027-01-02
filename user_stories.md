@@ -61,7 +61,7 @@ A story is checked when it is **Terminé** in Jira, in the pull request that del
 
 ## E8 Functional coverage (SCRUM-49)
 
-- [ ] SCRUM-50 - As a test architect, I want one requirements catalogue so that every test can point to an exact behaviour - E8 Functional coverage - Scrum Iteration 1 - IsFunctional [ ]
+- [x] SCRUM-50 - As a test architect, I want one requirements catalogue so that every test can point to an exact behaviour - E8 Functional coverage - Scrum Iteration 1 - IsFunctional [ ]
 - [ ] SCRUM-51 - As a product owner, I want a separate Allure report for functional coverage so that I can see which requirements are proven - E8 Functional coverage - Scrum Iteration 1 - IsFunctional [ ]
 - [ ] SCRUM-52 - As a product owner, I want the listed sources read automatically, starting with Jira, so that the catalogue follows the business rules - E8 Functional coverage - Not planned - IsFunctional [ ]
 - [ ] SCRUM-53 - As a product owner, I want an AI agent to choose the sources and propose the missing requirements so that I only review and approve - E8 Functional coverage - Not planned - IsFunctional [ ]

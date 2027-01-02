@@ -44,7 +44,7 @@ Functional coverage is tested this way, one story at a time.
 
 Details: [coverage_improvement_plan.md](coverage_improvement_plan.md) (SCRUM-48).
 
-**Now:** the first real run of `run-full-cicd.sh`, on SCRUM-11, then SCRUM-14, 15 and 16.
+**Now:** the list below, in order. `run-full-cicd.sh` built SCRUM-11, its first story. SCRUM-50 is done.
 
 **Sprint 1: the first feature**
 

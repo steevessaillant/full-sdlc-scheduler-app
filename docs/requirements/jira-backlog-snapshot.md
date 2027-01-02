@@ -7,12 +7,12 @@ Pipelines: GitHub Actions. This is a test-automation teaching project (see `note
 
 Sprint 1 "Walking skeleton" (goal: a tested, CI-built skeleton where a user can create and
 list appointments through the API, with the unit and integration test foundations in place):
-SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113, 118 and 127.
-Done so far: SCRUM-12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 102, 111, 113, 118 and 127. SCRUM-34 is in the next sprint.
-Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110, 112, 119, 125 and 128).
+SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113, 118, 127, 130 and 131.
+Done so far: SCRUM-11, 12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 50, 102, 111, 113, 118 and 127. SCRUM-34 is in the next sprint.
+Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110, 112, 119, 125, 128, 132 and 133).
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
-- SCRUM-11 (5) Solution skeleton: layered .NET 10 solution, web app and test projects (SCRUM-40, done); EF Core on SQL Server without migrations; the database project publishes to an empty server; `docker compose up` starts db, api, web; `install.md`.
+- SCRUM-11 (5, done) Solution skeleton: layered .NET 10 solution, web app and test projects (SCRUM-40, done); EF Core on SQL Server without migrations; the database project publishes to an empty server; `docker compose up` starts db, api, web; `install.md`.
 - SCRUM-12 (5, done) CI pipeline (GitHub Actions `.github/workflows/ci.yml`): on every PR build, unit, integration, then Playwright E2E, in pyramid order, fail fast; publish test and coverage reports; branch protection on main.
 - SCRUM-13 (3) Seed data and one-command local setup; seed never applied in production config.
 - SCRUM-3 (3) Health checks (`/health/live`, `/health/ready` with DB check), structured JSON logs with correlation id, global exception handler returning RFC 7807 problem details, covered by integration tests.
@@ -75,7 +75,7 @@ Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95,
 ## E8 Functional coverage (SCRUM-49)
 Details in `coverage_improvement_plan.md`.
 - SCRUM-39 (5, task) Link tests to requirements, calculate what is proven, gate in CI.
-- SCRUM-50 (3) Requirements catalogue.
+- SCRUM-50 (3, done) Requirements catalogue.
 - SCRUM-51 (3) Separate Allure report for functional coverage, per epic, story and requirement, on GitHub Pages.
 - SCRUM-52 (5) Read the listed sources automatically, starting with Jira.
 - SCRUM-53 (5) AI agent chooses the sources and proposes the missing requirements.
@@ -93,3 +93,5 @@ The owner starts the pipeline for one story. It builds the story if it is clear 
 - SCRUM-100 (5) Later, if needed: stricter readiness check.
 - SCRUM-101 (8) Later, if needed: one AI agent for the tests, another for the code.
 - SCRUM-103 (5) `review` command: scorecard, tests and code per acceptance criterion, approve or reject.
+- SCRUM-130 (3) The AI review uses a code review skill, kept only if it finds more planted bugs.
+- SCRUM-131 (3) The AI developer uses skills for the story check and the test design.
