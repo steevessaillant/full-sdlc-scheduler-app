@@ -184,7 +184,7 @@ open and a Jira comment names it.
 3. **Reports** for all layers: tests and code coverage. Runs on `main` also publish the
    [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) and the
    [coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/), and the
-   [open questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) from Jira. If Jira cannot be read, that page says so and the rest is still published.
+   [open questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) from Jira (job **Open questions**). If Jira cannot be read, that page says so and the rest is still published.
 4. **CVE scan** of the packages, and **CodeQL** on our own code.
 5. **AI review**, which comments on the pull request.
 6. **Quality gate**, which passes only if all of the above passed.
