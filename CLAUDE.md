@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). **Pull requests only**: never push directly to `main`. Every story and task is tracked in Jira and goes through review; see `sdlc-description.md`. Branches are `feature/SCRUM-<n>-<slug>`; commit messages start with the Jira key. (Exception: SCRUM-35 "App bootstrapping", done before this process.)
 - CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002). `ai-developer.yml` builds one Jira story with AI and opens its pull request, and `jira-done.yml` closes the issue after the merge (ADR-004).
-- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup), E8 "Functional coverage" = SCRUM-49; E9 "One-command pipeline" = SCRUM-96; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..57, 94, 97..103, 111, 113, 118, 124, 127, 130 and 131; "Update docs" subtasks SCRUM-58..93, 95, 104..110, 112, 119, 125, 128, 132 and 133; bugs and tests of SCRUM-102 = SCRUM-114..117, 120..123 and 126, of SCRUM-127 = SCRUM-129 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
+- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup), E8 "Functional coverage" = SCRUM-49; E9 "One-command pipeline" = SCRUM-96; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..57, 94, 97..103, 111, 113, 118, 124, 127, 130, 131 and 134; "Update docs" subtasks SCRUM-58..93, 95, 104..110, 112, 119, 125, 128, 132, 133 and 135; bugs and tests of SCRUM-102 = SCRUM-114..117, 120..123 and 126, of SCRUM-127 = SCRUM-129 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
 ## Hard rules
@@ -19,6 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   3. Move it to **En cours de revue** when its pull request is opened.
   4. Move it to **Terminé** only after checking on GitHub that the pull request is merged, and after all its subtasks are **Terminé**.
 - **One pull request per story**, with its tests and its documents. The "Update docs" subtask covers the README and every other document the story affects, including `todo.md`.
+- **A pull request explains itself.** The reviewer can be anyone, and has not seen the chat: fill in every section of `.github/pull_request_template.md`, with screenshots of anything visible that changed (kept in `docs/images`) and the steps to check it.
 - **Create the bug first, then fix it.** Before fixing anything that is broken, create a Jira issue labelled `bug` (the problem, how to reproduce it, what is expected), linked to its story, and add it to `bugs.md`. In the story being built: a subtask of that story, fixed in its pull request. In code already merged: a task of its own, linked to the story, with its own pull request. CI creates the bug for a test that fails on a pull request and for changes requested by the AI review: use that one.
 - **A critical bug that cannot wait** (broken `main`, security hole, data loss, blocked merges): fix it yourself, now, in the session. Never leave it to the pipeline or a subagent. It still gets its Jira bug first (active sprint, priority Highest), a test, and its own pull request. See `how_to_ai_fix_bugs.md`.
 - **Every issue has an assignee**: the owner, Steeves Saillant.
@@ -37,7 +38,7 @@ Run from the repo root unless stated:
 - All tests in pyramid order: `./scripts/test.sh` (or one layer: `unit`, `integration`, `e2e`)
 - Test report (Allure, after the tests): `./scripts/report.sh`
 - Build a Jira story on GitHub (the owner starts it): `./scripts/run-full-cicd.sh SCRUM-<n>`
-- Code coverage report: `./scripts/coverage.sh`; 80% gate, as CI runs it: `./scripts/coverage.sh gate`
+- Code coverage report: `./scripts/coverage.sh` (Istanbul, ADR-006); 80% gate, as CI runs it: `./scripts/coverage.sh gate`
 - Check the requirements catalogue (ADR-005): `./scripts/check-requirements.sh`
 - Tests of the pipeline scripts (Linux; needs jq): `node --test tests/scripts/*.test.mjs`
 - Single C# test: `dotnet test tests/<project> --filter "FullyQualifiedName~TestName"`

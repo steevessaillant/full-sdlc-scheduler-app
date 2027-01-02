@@ -37,12 +37,22 @@ tests, and no package that reaches a database or a server. The review checks the
 |---|---|---|
 | Counts | Unit tests only | Unit and integration tests |
 | Covers | `Domain` and `Application` together, and the web app separately | All C# code and the web app |
-| Result | Under **80%** of lines, the pull request cannot merge | Each line in green or red |
+| Result | Under **80%** of lines, the pull request cannot merge | Lines, branches and methods (called "functions"). Red: no test runs it. Yellow: a branch is missing |
 
 - A file without any test counts as 0%, so new code cannot hide.
+- The report is made with Istanbul ([ADR-006](design/adrs/ADR-006-code-coverage-report.md)).
 - Left out of the gate: `DependencyInjection` classes, which only connect the parts and are checked by
   integration tests, and the web app's start-up file, `main.tsx`.
 - While `Domain` and `Application` contain no code, the gate says "nothing to measure yet".
+
+### How to read the report
+
+The first page shows each part of the app. Click one to see its files, then its lines:
+
+![Sample code: an untested method in red, a half-tested if in yellow](images/coverage-file.png)
+
+This is sample code, made for the picture. `NeverCalled()` is red because no test runs it. The `if` is yellow
+because the tests took only one of its two ways. `1x` means that the line ran once.
 
 `scripts/prove-coverage-gate.sh` proves that the gate works: it adds untested code to a temporary copy
 and expects the gate to stop it. The pipeline runs it every week.

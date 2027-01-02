@@ -47,7 +47,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Test the pipeline scripts
-        run: node --test tests/scripts/*.test.mjs
+        run: node --test tests/scripts/*.test.mjs tests/code-coverage/*.test.mjs
       - name: Check the requirements catalogue
         run: ./scripts/check-requirements.sh HEAD^1
       - run: ./scripts/test.sh unit
@@ -114,9 +114,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
-        with:
-          global-json-file: global.json
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
@@ -143,7 +140,7 @@ jobs:
           path: TestResults/allure-report/index.html
       - name: Code coverage report
         id: coverage
-        if: hashFiles('TestResults/**/*cobertura*.xml') != ''
+        if: hashFiles('TestResults/**/coverage*.json') != ''
         run: ./scripts/coverage.sh --no-open
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: steps.coverage.outcome == 'success'

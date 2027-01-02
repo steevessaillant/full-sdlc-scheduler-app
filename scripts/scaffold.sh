@@ -90,20 +90,6 @@ write tests/Directory.Build.props <<'XML'
 </Project>
 XML
 
-write .config/dotnet-tools.json <<'JSON'
-{
-  "version": 1,
-  "isRoot": true,
-  "tools": {
-    "dotnet-reportgenerator-globaltool": {
-      "version": "5.6.5",
-      "commands": ["reportgenerator"],
-      "rollForward": false
-    }
-  }
-}
-JSON
-
 write tests/allureConfig.json <<'JSON'
 {
   "allure": {

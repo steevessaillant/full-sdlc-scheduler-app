@@ -10,7 +10,7 @@ export default defineConfig({
       // Every file counts, tested or not, except the start-up code and the tests themselves.
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/main.tsx', 'src/test-setup.ts', 'src/**/*.test.{ts,tsx}'],
-      reporter: ['text', 'cobertura'],
+      reporter: ['text', 'json'],
       reportsDirectory: '../../TestResults/scheduler-web',
     },
     reporters: [

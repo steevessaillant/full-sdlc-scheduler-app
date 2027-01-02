@@ -24,7 +24,7 @@ Next, in this order. Stories that others depend on come first:
 
 - [ ] **You:** look at the functional coverage of SCRUM-11: the **Acceptance criteria** table in
       [pull request 15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15)
-- [x] **Claude:** requirements catalogue and its check (SCRUM-50)
+- [x] **Claude:** free method coverage in the code coverage report, with Istanbul (SCRUM-134)
 - [ ] **Claude:** requirements of the first feature (SCRUM-37), then **you** sign them off
 - [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge (SCRUM-39)
 - [ ] **Claude:** separate Allure report for functional coverage, per epic, story and requirement, on
@@ -52,6 +52,8 @@ Finished:
 - [x] **You:** store a Jira email and token that Jira accepts
 - [x] **Claude:** start the pipeline for SCRUM-11, and post the answers that you approved in Jira
 - [x] **You:** merge the pull requests of SCRUM-113, 102, 118, 127 and 11
+- [x] **Claude:** requirements catalogue and its check (SCRUM-50)
+- [x] **You:** merge the pull request of SCRUM-50
 - [x] **Claude:** list of all user stories, by epic ([user_stories.md](user_stories.md))
 
 ## 2. Sprint 1: coverage
@@ -60,7 +62,8 @@ Details: [coverage_improvement_plan.md](coverage_improvement_plan.md).
 
 - [x] **Claude:** readable code coverage and the 80% gate (SCRUM-30)
 - [x] **You:** review and merge the pull request (SCRUM-30)
-- The rest, SCRUM-50, 37, 39 and 51, is in section 1
+- [x] **Claude:** requirements catalogue (SCRUM-50)
+- The rest, SCRUM-37, 39 and 51, is in section 1
 
 ## 3. Sprint 1: the first feature, tests first
 
@@ -135,5 +138,6 @@ Create and list appointments, through the API only. The screens come later.
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
+| Method coverage in the code coverage report | SCRUM-134 | [17](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/17) |
 | Requirements catalogue, glossary, list of user stories, links to the reports in the README | SCRUM-50 | [16](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/16) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |

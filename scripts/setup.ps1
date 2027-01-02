@@ -63,7 +63,7 @@ if ($problems.Count -gt 0) {
 }
 
 Invoke-Step 'C# packages' '.' { dotnet restore }
-foreach ($folder in 'src/scheduler-web', 'tests/e2e', 'tests/report', 'tests/requirements') {
+foreach ($folder in 'src/scheduler-web', 'tests/e2e', 'tests/report', 'tests/requirements', 'tests/code-coverage') {
   if (Test-Path "$folder/package.json") { Invoke-Step "npm packages: $folder" $folder { npm ci } }
 }
 Invoke-Step 'Test browser' 'tests/e2e' { npx playwright install chromium }
