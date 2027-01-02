@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `full-sdlc-scheduler-app` is an appointment scheduler built as a **teaching project for test automation**. The app is only a vehicle; the emphasis is the test pyramid (about 70% unit / 20% integration / 10% E2E) and CI/CD. See `notes.md`.
 
 - Remote: https://github.com/steevessaillant/full-sdlc-scheduler-app (branch `main`). **Pull requests only**: never push directly to `main`. Every story and task is tracked in Jira and goes through review; see `sdlc-description.md`. Branches are `feature/SCRUM-<n>-<slug>`; commit messages start with the Jira key. (Exception: SCRUM-35 "App bootstrapping", done before this process.)
-- CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002). `ai-developer.yml` builds one Jira story with AI and opens its pull request, and `jira-done.yml` closes the issue after the merge (ADR-004).
-- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup), E8 "Functional coverage" = SCRUM-49; E9 "One-command pipeline" = SCRUM-96; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..57, 94, 97..103, 111, 113, 118, 124, 127, 130, 131, 134 and 136; "Update docs" subtasks SCRUM-58..93, 95, 104..110, 112, 119, 125, 128, 132, 133, 135 and 137; bugs and tests of SCRUM-102 = SCRUM-114..117, 120..123 and 126, of SCRUM-127 = SCRUM-129 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
+- CI/CD is GitHub Actions only (`.github/workflows/ci.yml`; merge gate in ADR-002). `ai-developer.yml` builds one Jira story with AI and opens its pull request, and the last job of `ci.yml` closes the issue when the pipeline on `main` has passed (ADR-004).
+- Backlog: Jira project SCRUM (steevessaillant.atlassian.net). Epics E1-E6 = SCRUM-5..10, and E7 "Bootstrapping and plumbing" = SCRUM-46 (repository, process docs, PC setup), E8 "Functional coverage" = SCRUM-49; E9 "One-command pipeline" = SCRUM-96; stories SCRUM-1..4 and 11..33; CD task SCRUM-34, tasks and later stories SCRUM-35..57, 94, 97..103, 111, 113, 118, 124, 127, 130, 131, 134, 136 and 138; "Update docs" subtasks SCRUM-58..93, 95, 104..110, 112, 119, 125, 128, 132, 133, 135, 137 and 139; bugs and tests of SCRUM-102 = SCRUM-114..117, 120..123 and 126, of SCRUM-127 = SCRUM-129 (see `docs/requirements/jira-backlog-snapshot.md`). Sprint 1 is "Walking skeleton".
 - SDLC state lives in `docs/requirements/sdlc-metadata.yml`. Never hand-edit it; use the `sdlc-state.mjs` script.
 
 ## Hard rules
@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   1. Before any work, create the issue with its epic, acceptance criteria, story points, assignee and "Update docs" subtask, and put it in the active sprint.
   2. Move it to **En cours** when its branch is created.
   3. Move it to **En cours de revue** when its pull request is opened.
-  4. Move it to **Terminé** only after checking on GitHub that the pull request is merged, and after all its subtasks are **Terminé**.
+  4. Move it to **Terminé** only when the pipeline on `main` has passed after the merge, and after all its subtasks are **Terminé**.
 - **One pull request per story**, with its tests and its documents. The "Update docs" subtask covers the README and every other document the story affects, including `todo.md`.
 - **A pull request explains itself.** The reviewer can be anyone, and has not seen the chat: fill in every section of `.github/pull_request_template.md`, with screenshots of anything visible that changed (kept in `docs/images`) and the steps to check it.
 - **Verify after every merge, before saying that anything is done:**

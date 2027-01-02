@@ -7,9 +7,9 @@ Pipelines: GitHub Actions. This is a test-automation teaching project (see `note
 
 Sprint 1 "Walking skeleton" (goal: a tested, CI-built skeleton where a user can create and
 list appointments through the API, with the unit and integration test foundations in place):
-SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113, 118, 127, 130, 131, 134 and 136.
-Done so far: SCRUM-11, 12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 50, 102, 111, 113, 118, 127, 134 and 136. SCRUM-34 is in the next sprint.
-Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110, 112, 119, 125, 128, 132, 133, 135 and 137).
+SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113, 118, 127, 130, 131, 134, 136 and 138.
+Done so far: SCRUM-11, 12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 50, 102, 111, 113, 118, 127, 134, 136 and 138. SCRUM-34 is in the next sprint.
+Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110, 112, 119, 125, 128, 132, 133, 135, 137 and 139).
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
 - SCRUM-11 (5, done) Solution skeleton: layered .NET 10 solution, web app and test projects (SCRUM-40, done); EF Core on SQL Server without migrations; the database project publishes to an empty server; `docker compose up` starts db, api, web; `install.md`.
@@ -92,6 +92,7 @@ The owner starts the pipeline for one story. It builds the story if it is clear 
 - SCRUM-102 (5) `run-full-cicd.sh` starts a GitHub Actions workflow: check the story, build and test it with AI, open a pull request that shows the test for each acceptance criterion.
   Bugs fixed with it: SCRUM-114 to 117 and 120 to 122, and 126 (see [bugs.md](../../bugs.md)).
 - SCRUM-113 (1, task) Update the plan: one command instead of every 2 hours.
+- SCRUM-138 (2, bug, done) An issue became Terminé before the pipeline on `main` had passed (see [bugs.md](../../bugs.md)).
 - SCRUM-100 (5) Later, if needed: stricter readiness check.
 - SCRUM-101 (8) Later, if needed: one AI agent for the tests, another for the code.
 - SCRUM-103 (5) `review` command: scorecard, tests and code per acceptance criterion, approve or reject.

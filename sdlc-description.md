@@ -57,7 +57,7 @@ stateDiagram-v2
 
 Rules:
 - An issue moves to **En cours** when its branch is created, to **En cours de revue** when
-  its pull request is opened, and to **Terminé** only after the merge.
+  its pull request is opened, and to **Terminé** only when the pipeline on `main` has passed after the merge.
 - **A story or task is never moved to Terminé by its author** without a merged PR
   (the only exception is SCRUM-35).
 - An issue moves to **Terminé** only after all its subtasks, "Update docs" included.
@@ -85,7 +85,7 @@ Rules:
     changes.
   - Target branch: `main`.
 - **Merge**: squash merge once the review is approved and CI is green; delete the branch.
-  Then move the Jira issue to **Terminé**.
+  The pipeline on `main` then moves the Jira issue to **Terminé**, if everything passes.
 
 The owner can have AI do all of this, up to the pull request, for one story with
 `./scripts/run-full-cicd.sh SCRUM-<n>` ([ADR-004](docs/design/adrs/ADR-004-one-command-pipeline.md)).
@@ -103,7 +103,9 @@ flowchart TD
     E -- "Yes" --> F{"Reviewer approves?<br/>reviewer is not the author"}
     F -- "Changes requested" --> C
     F -- "Approved" --> G["Squash merge to main<br/>delete the branch"]
-    G --> H["Jira issue moves to Terminé"]
+    G --> P{"Pipeline on main green?<br/>reports published"}
+    P -- "Yes" --> H["Jira issue moves to Terminé"]
+    P -- "No" --> Y["Issue stays En cours de revue<br/>fix it"]
     F -. "same blocker 3 times" .-> X["Escalate to the repository owner"]
 ```
 
@@ -129,7 +131,8 @@ sequenceDiagram
     else Approved
         Reviewer->>GitHub: Approve the human-review step
         Author->>GitHub: Squash merge
-        Author->>Jira: Move to Terminé
+        GitHub->>CI: Run the pipeline on main
+        CI->>Jira: Move to Terminé, if it passed
     end
 ```
 

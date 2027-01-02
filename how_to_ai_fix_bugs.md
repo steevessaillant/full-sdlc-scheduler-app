@@ -61,7 +61,8 @@ You do, with the same command as for a story:
 | Without a key | The first issue **À faire** in the active sprint, bug or story. Never the backlog, and never a subtask |
 
 AI then writes a test that fails because of the bug, fixes the code, and opens a pull request that adds
-the bug to [bugs.md](bugs.md). You approve and merge it, and the pipeline moves the bug to **Terminé**.
+the bug to [bugs.md](bugs.md). You approve and merge it. When the pipeline on `main` has
+passed, it moves the bug to **Terminé**.
 The steps and the possible results are in [install.md](install.md#build-a-story-with-one-command).
 
 ## 4. Critical bugs: Claude Code fixes them at once

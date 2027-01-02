@@ -161,8 +161,10 @@ proves it, and ✅ only if that test ran and passed. ⚠️ means that there is 
 check it yourself. AI chooses the test, so check that it really proves the criterion. That is the
 point of your review.
 
-After the merge, [`jira-done.yml`](.github/workflows/jira-done.yml) moves the Jira issue and its subtasks
-to **Terminé**. If a subtask is still **À faire** or **En cours**, such as a bug nobody fixed, the issue stays
+After the merge, the issue stays in **En cours de revue** while the pipeline runs on `main`. Its last job,
+**Close the Jira issue**, moves the issue and its subtasks to **Terminé** when everything passed and the reports
+are published. If the pipeline fails, the issue stays open and a Jira comment says why: re-run the failed jobs,
+or fix the bug and then move the issue by hand. If a subtask is still **À faire** or **En cours**, such as a bug nobody fixed, the issue stays
 open and a Jira comment names it.
 
 ### When the checks run

@@ -132,6 +132,31 @@ describe('jira.sh', () => {
     assert.match(issues['SCRUM-1'].comments[0], /SCRUM-2/)
   })
 
+  const closeMerged = (title, publish) => {
+    issues['SCRUM-1'].status = issues['SCRUM-2'].status = 'En cours de revue'
+    const NEEDS = JSON.stringify({ 'quality-gate': { result: 'success' }, 'publish-report': { result: publish } })
+    return run(join(SCRIPTS, 'close-merged-issue.sh'), [title, 'https://run'], { env: { ...env, NEEDS } })
+  }
+
+  test('SCRUM-138: closes a merged story when the pipeline on main passed', async () => {
+    await closeMerged('SCRUM-1: A story', 'success')
+    assert.deepEqual([issues['SCRUM-1'].status, issues['SCRUM-2'].status], ['Terminé', 'Terminé'])
+  })
+
+  for (const result of ['failure', 'cancelled', 'skipped']) {
+    test(`SCRUM-138: leaves a merged story in review when a job ended as ${result}`, async () => {
+      const { code } = await closeMerged('SCRUM-1: A story', result)
+      assert.equal(code, 0)
+      assert.deepEqual([issues['SCRUM-1'].status, issues['SCRUM-2'].status], ['En cours de revue', 'En cours de revue'])
+      assert.match(issues['SCRUM-1'].comments[0], new RegExp(`publish-report: ${result}.*https://run`))
+    })
+  }
+
+  test('accepts a merge without a Jira issue', async () => {
+    assert.equal((await closeMerged('Update a package', 'success')).code, 0)
+    assert.equal(issues['SCRUM-1'].status, 'En cours de revue')
+  })
+
   test('creates a bug under the story, then comments on it while it is open', async () => {
     await jira(['bug', 'SCRUM-1', 'Bug: tests fail'], 'First run')
     await jira(['bug', 'SCRUM-1', 'Bug: tests fail'], 'Second run')
