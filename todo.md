@@ -150,6 +150,7 @@ See and book appointments, from the screen to the database, one thin slice at a 
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
+| Bug: a test of the pipeline scripts crashed at random | SCRUM-149 | [23](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/23) |
 | Functional tests in Gherkin: the tools and the Cucumber report | SCRUM-147 | [22](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/22) |
 | Page of the open questions in Jira | SCRUM-145 | [21](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/21) |
 | Jira reorganised into features and vertical slices, and the method | SCRUM-140 | [20](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/20) |
