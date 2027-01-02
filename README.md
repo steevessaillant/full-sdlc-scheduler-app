@@ -11,6 +11,10 @@ test pyramid and the CI/CD pipeline (GitHub Actions). See [notes.md](notes.md).
 To have AI build a Jira story and open its pull request, run
 [`./scripts/run-full-cicd.sh SCRUM-15`](install.md#build-a-story-with-one-command).
 
+**How we work:** [methodology.md](methodology.md) explains how a need becomes a ticket, then code that is
+proven to do what the ticket says: one epic is one feature, one story is one slice from the screen to the
+database, and functional coverage is 100%.
+
 ## Documentation
 
 ### Reports (GitHub Pages)
@@ -29,6 +33,7 @@ Updated after every merge to `main`:
 |---|---|
 | [install.md](install.md) | Windows installation, GitHub runs and their setup |
 | [notes.md](notes.md) | What this project teaches |
+| [methodology.md](methodology.md) | How a ticket is written, when it is ready, and how the pipeline proves it |
 | [sdlc-description.md](sdlc-description.md) | How we work: Jira, pull requests, review, definition of done |
 | [agentic-sdlc_sdlc_explained.md](agentic-sdlc_sdlc_explained.md) | The SDLC phases, and how requirements map to epics, stories and tests |
 | [docs/glossary.md](docs/glossary.md) | What ADR, FR, NFR, CI and every other acronym mean |

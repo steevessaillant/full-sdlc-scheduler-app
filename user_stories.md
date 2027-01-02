@@ -4,6 +4,8 @@ Every user story in Jira, by epic. Jira holds the details and the official statu
 
 Format: `[x] key - title - epic - Scrum iteration - IsFunctional [x]`. "Not planned" means that the story is in the backlog.
 A story is checked when it is **Terminé** in Jira, in the pull request that delivers it.
+A product epic is one feature, and its stories are slices from the screen to the database, in the order we build them
+([methodology.md](methodology.md)).
 **IsFunctional** is checked for a real business story, and empty for plumbing: technical work, tests and tools.
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
@@ -16,43 +18,52 @@ A story is checked when it is **Terminé** in Jira, in the pull request that del
 - [ ] SCRUM-44 - As a reviewer, I want the AI review to check library usage against current documentation (Context7) so that outdated or misused APIs are caught - E1 Project foundation & CI/CD - Not planned - IsFunctional [ ]
 - [ ] SCRUM-94 - As a teacher, I want to deploy the released images to a cloud from a fork so that students can see a real hosted environment - E1 Project foundation & CI/CD - Not planned - IsFunctional [ ]
 
-## E2 Appointment scheduling API & data (SCRUM-6)
+## E2 Book and manage appointments (SCRUM-6)
 
-- [ ] SCRUM-1 - As a user, I want to search and filter appointments so that I can find one quickly - E2 Appointment scheduling API & data - Not planned - IsFunctional [x]
-- [ ] SCRUM-4 - As a user, I want to export appointments to iCalendar (.ics) so that I can import them into other calendars - E2 Appointment scheduling API & data - Not planned - IsFunctional [x]
-- [ ] SCRUM-14 - As a developer, I want a database schema for resources and appointments so that scheduling data is persisted - E2 Appointment scheduling API & data - Scrum Iteration 1 - IsFunctional [ ]
-- [ ] SCRUM-15 - As a user, I want to create an appointment via the API so that I can book a time slot - E2 Appointment scheduling API & data - Scrum Iteration 1 - IsFunctional [x]
-- [ ] SCRUM-16 - As a user, I want to list appointments for a date range so that I can see my schedule - E2 Appointment scheduling API & data - Scrum Iteration 1 - IsFunctional [x]
-- [ ] SCRUM-17 - As a user, I want to update or cancel an appointment so that my schedule stays accurate - E2 Appointment scheduling API & data - Not planned - IsFunctional [x]
-- [ ] SCRUM-18 - As a user, I want double bookings rejected so that a resource is never booked twice at once - E2 Appointment scheduling API & data - Not planned - IsFunctional [x]
-- [ ] SCRUM-19 - As an admin, I want to manage resources (rooms, people, equipment) so that appointments can be assigned to them - E2 Appointment scheduling API & data - Not planned - IsFunctional [x]
+- [ ] SCRUM-14 - As a user, I want to see the appointments in a list so that I know what is booked - E2 Book and manage appointments - Scrum Iteration 1 - IsFunctional [x]
+- [ ] SCRUM-15 - As a user, I want to book a time slot with a simple form so that my appointment is in the list - E2 Book and manage appointments - Scrum Iteration 1 - IsFunctional [x]
+- [ ] SCRUM-16 - As a user, I want to list appointments for a date range so that I can see my schedule - E2 Book and manage appointments - Scrum Iteration 1 - IsFunctional [x]
+- [ ] SCRUM-17 - As a user, I want to update or cancel an appointment so that my schedule stays accurate - E2 Book and manage appointments - Not planned - IsFunctional [x]
+- [ ] SCRUM-1 - As a user, I want to search and filter appointments so that I can find one quickly - E2 Book and manage appointments - Not planned - IsFunctional [x]
+- [ ] SCRUM-4 - As a user, I want to export appointments to iCalendar (.ics) so that I can import them into other calendars - E2 Book and manage appointments - Not planned - IsFunctional [x]
 
-## E3 Calendar & scheduling UI (SCRUM-7)
+## E3 Calendar views (SCRUM-7)
 
-- [ ] SCRUM-2 - As a user, I want correct time zone handling so that appointments show the right time wherever I am - E3 Calendar & scheduling UI - Not planned - IsFunctional [x]
-- [ ] SCRUM-20 - As a user, I want month, week and day calendar views so that I can see my schedule at a glance - E3 Calendar & scheduling UI - Not planned - IsFunctional [x]
-- [ ] SCRUM-21 - As a user, I want a form to create an appointment so that I can book from the calendar - E3 Calendar & scheduling UI - Not planned - IsFunctional [x]
-- [ ] SCRUM-22 - As a user, I want to edit or cancel an appointment from the calendar so that I can fix mistakes - E3 Calendar & scheduling UI - Not planned - IsFunctional [x]
-- [ ] SCRUM-23 - As an admin, I want a resource management screen so that I can add and edit resources - E3 Calendar & scheduling UI - Not planned - IsFunctional [x]
-- [ ] SCRUM-24 - As a user, I want loading, empty and error states and an accessible UI so that the app is usable for everyone - E3 Calendar & scheduling UI - Not planned - IsFunctional [x]
+- [ ] SCRUM-20 - As a user, I want month, week and day calendar views so that I can see my schedule at a glance - E3 Calendar views - Not planned - IsFunctional [x]
+- [ ] SCRUM-21 - As a user, I want to open the booking form from a calendar slot so that I can book from the calendar - E3 Calendar views - Not planned - IsFunctional [x]
+- [ ] SCRUM-22 - As a user, I want to edit or cancel an appointment from the calendar so that I can fix mistakes - E3 Calendar views - Not planned - IsFunctional [x]
+- [ ] SCRUM-2 - As a user, I want correct time zone handling so that appointments show the right time wherever I am - E3 Calendar views - Not planned - IsFunctional [x]
+- [ ] SCRUM-24 - As a user, I want loading, empty and error states and an accessible UI so that the app is usable for everyone - E3 Calendar views - Not planned - IsFunctional [x]
 
-## E4 Recurrence & reminders (SCRUM-8)
+## E4 Recurring appointments (SCRUM-8)
 
-- [ ] SCRUM-25 - As a user, I want recurring appointments (daily, weekly, monthly) so that I don't rebook repeatedly - E4 Recurrence & reminders - Not planned - IsFunctional [x]
-- [ ] SCRUM-26 - As a user, I want to edit or cancel one occurrence or the whole series so that I keep control of recurring events - E4 Recurrence & reminders - Not planned - IsFunctional [x]
-- [ ] SCRUM-27 - As a user, I want reminders before an appointment so that I don't miss it - E4 Recurrence & reminders - Not planned - IsFunctional [x]
+- [ ] SCRUM-25 - As a user, I want recurring appointments (daily, weekly, monthly) so that I don't rebook repeatedly - E4 Recurring appointments - Not planned - IsFunctional [x]
+- [ ] SCRUM-26 - As a user, I want to edit or cancel one occurrence or the whole series so that I keep control of recurring events - E4 Recurring appointments - Not planned - IsFunctional [x]
 
-## E5 Authentication & users (SCRUM-9)
+## E5 Sign-in and permissions (SCRUM-9)
 
-- [ ] SCRUM-28 - As a user, I want to sign in so that my schedule is private - E5 Authentication & users - Not planned - IsFunctional [x]
-- [ ] SCRUM-29 - As a user, I want my data isolated from other users so that nobody else sees my appointments - E5 Authentication & users - Not planned - IsFunctional [x]
+- [ ] SCRUM-28 - As a user, I want to sign in so that my schedule is private - E5 Sign-in and permissions - Not planned - IsFunctional [x]
+- [ ] SCRUM-29 - As a user, I want my data isolated from other users so that nobody else sees my appointments - E5 Sign-in and permissions - Not planned - IsFunctional [x]
+
+## E10 Prevent double bookings (SCRUM-142)
+
+- [ ] SCRUM-18 - As a user, I want double bookings rejected so that a resource is never booked twice at once - E10 Prevent double bookings - Not planned - IsFunctional [x]
+
+## E11 Manage resources (SCRUM-143)
+
+- [ ] SCRUM-19 - As an admin, I want to add resources (rooms, people, equipment) and see them in a list so that appointments can be assigned to them - E11 Manage resources - Not planned - IsFunctional [x]
+- [ ] SCRUM-23 - As an admin, I want to rename and delete resources so that the list stays correct - E11 Manage resources - Not planned - IsFunctional [x]
+
+## E12 Reminders (SCRUM-144)
+
+- [ ] SCRUM-27 - As a user, I want reminders before an appointment so that I don't miss it - E12 Reminders - Not planned - IsFunctional [x]
 
 ## E6 Quality & test pyramid (SCRUM-10)
 
 - [x] SCRUM-30 - As a developer, I want unit test standards and a coverage gate so that the base of the pyramid is strong - E6 Quality & test pyramid - Scrum Iteration 1 - IsFunctional [ ]
 - [ ] SCRUM-31 - As a developer, I want API integration tests against a real database so that data access and HTTP contracts are verified - E6 Quality & test pyramid - Scrum Iteration 1 - IsFunctional [ ]
-- [ ] SCRUM-32 - As a developer, I want React component tests with a mocked API so that UI behaviour is verified without a backend - E6 Quality & test pyramid - Not planned - IsFunctional [ ]
-- [ ] SCRUM-33 - As a QA engineer, I want Playwright end-to-end tests for critical journeys so that the full stack is verified - E6 Quality & test pyramid - Not planned - IsFunctional [ ]
+- [ ] SCRUM-32 - As a developer, I want React component tests with a mocked API so that UI behaviour is verified without a backend - E6 Quality & test pyramid - Scrum Iteration 1 - IsFunctional [ ]
+- [ ] SCRUM-33 - As a QA engineer, I want Playwright end-to-end tests for critical journeys so that the full stack is verified - E6 Quality & test pyramid - Scrum Iteration 1 - IsFunctional [ ]
 - [ ] SCRUM-43 - As a test automation engineer, I want UI tests to start already signed in so that only the sign-in page test uses the real form - E6 Quality & test pyramid - Not planned - IsFunctional [ ]
 - [x] SCRUM-134 - As a developer, I want method coverage in the code coverage report so that I can see which methods no test runs - E6 Quality & test pyramid - Scrum Iteration 1 - IsFunctional [ ]
 

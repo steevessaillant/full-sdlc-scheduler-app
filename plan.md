@@ -1,6 +1,6 @@
 # Plan
 
-Status as of 2027-01-01. Jira (project SCRUM) holds the official status; this file gives the order
+Status as of 2027-01-02. Jira (project SCRUM) holds the official status; this file gives the order
 of the work and the open decisions.
 
 ## How we work
@@ -9,6 +9,8 @@ of the work and the open decisions.
 - Every story and task is in Jira first, and reaches `main` by its own reviewed pull request
   (see [sdlc-description.md](sdlc-description.md)).
 - Everything created has a script that recreates it, in `/scripts`.
+- A ticket is specified with examples before any code, and a story is a slice from the screen to the
+  database (see [methodology.md](methodology.md)).
 - The app is a vehicle. The subject is test automation and CI/CD (see [notes.md](notes.md)).
 
 ## Done
@@ -38,7 +40,7 @@ The owner starts the pipeline with one command, `run-full-cicd.sh`. It takes the
 next one in Jira. If the story is clear enough, AI builds it, proves each acceptance criterion with a
 test, and opens a pull request. If not, it asks its questions in Jira. The owner approves every merge.
 
-Functional coverage is tested this way, one story at a time.
+Functional coverage is tested this way, one story at a time. It must be 100% for every finished story.
 
 ## Next, in this order
 
@@ -48,12 +50,12 @@ Details: [coverage_improvement_plan.md](coverage_improvement_plan.md) (SCRUM-48)
 
 **Sprint 1: the first feature**
 
-1. SCRUM-50: requirements catalogue
-2. **Define**, first feature (SCRUM-37). Ends with the owner's sign-off.
-3. SCRUM-39 and SCRUM-51: functional coverage, its gates and its own report
+1. SCRUM-50: requirements catalogue (done), SCRUM-140: features, slices and the method
+2. **Define**, first slices (SCRUM-37), starting with SCRUM-15. Ends with the owner's sign-off.
+3. SCRUM-39 and SCRUM-51: functional coverage, its 100% gate and its own report
 4. **Design**, first feature (SCRUM-38). Ends with the owner's sign-off.
-5. **Develop**, tests first: SCRUM-11 (database and Docker), SCRUM-14, 15 and 16 (the feature),
-   SCRUM-31 (integration tests on a real SQL Server)
+5. **Develop**, tests first: SCRUM-11 (database and Docker, done), SCRUM-31, 32 and 33 (the base of the
+   integration, component and end-to-end tests), then the slices SCRUM-14, 15 and 16
 
 **Next: review and release**
 
@@ -70,7 +72,7 @@ Details: [coverage_improvement_plan.md](coverage_improvement_plan.md) (SCRUM-48)
 **Later:** requirements and design for the rest (SCRUM-97 and 98), the 16 other app stories, other
 types of source (SCRUM-57), and a cloud deployment from a fork (SCRUM-94).
 
-**Define so far:** the IDs are decided (FR-001 to 012, NFR-001 to 010, US-001 to 028). Only NFR-001
+**Define so far:** the IDs are decided (FR-001 to 010, NFR-001 to 010, US-001 to 028). Only NFR-001
 to NFR-004 exist, as unreviewed drafts.
 
 ## Decisions taken
@@ -79,6 +81,8 @@ to NFR-004 exist, as unreviewed drafts.
   pipeline. The images contain nothing specific to one cloud, so a fork can deploy them later.
 - **Merges:** the owner approves each one.
 - **Start of the pipeline (2027-01-01):** by hand, with one command, not every 2 hours.
+- **Epics, stories, functional coverage (2027-01-02):** one epic is one feature, one story is one vertical
+  slice, and functional coverage is 100%.
 - **Second AI reviewer:** another Claude model to start, as a setting that can change.
 
 ## Open decisions

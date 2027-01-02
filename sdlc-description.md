@@ -2,7 +2,8 @@
 
 This is the working agreement for the repository. Like everything else here, it is part of
 the teaching material: the app is a vehicle, the process, the tests and the pipeline are the
-subject (see `notes.md`). The SDLC phases and artifacts are explained in
+subject (see `notes.md`). How a ticket is written before any code is in
+[methodology.md](methodology.md). The SDLC phases and artifacts are explained in
 `agentic-sdlc_sdlc_explained.md`.
 
 ## 1. Rules
@@ -35,7 +36,7 @@ Statuses on the SCRUM board:
 
 | Status (Jira name) | Meaning |
 |---|---|
-| À faire | To do: refined, has acceptance criteria, not started |
+| À faire | To do: not started. It can start when it meets the [definition of ready](methodology.md#5-definition-of-ready) |
 | En cours | In progress: a branch exists and work is under way |
 | En cours de revue | In review: the pull request is open, waiting for the reviewer |
 | Terminé | Done: the pull request is merged and the definition of done is met |
@@ -170,7 +171,8 @@ Reviewer rules:
 
 An issue is done when:
 1. The pull request is **merged to `main`** after an **approved review**.
-2. All acceptance criteria are met and **CI is green**.
+2. All acceptance criteria are met and **CI is green**. Functional coverage of the story is **100%**: each
+   rule that a test can check is proven ([methodology.md](methodology.md#7-functional-coverage-100)).
 3. Tests are in place at the appropriate layers and pass.
 4. Requirements, design docs and traceability are up to date.
 5. Scripts and documentation are updated.

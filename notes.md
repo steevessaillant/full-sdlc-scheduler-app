@@ -27,7 +27,8 @@ work on. This is a **teaching project for test automation**.
    account. The images can go to a cloud later, from a fork (SCRUM-94).
 4. **Two kinds of coverage.** Code coverage shows which lines the tests ran, and blocks a merge under
    80% ([unit test standards](docs/unit-test-standards.md)). Functional coverage shows which
-   requirements are proven, and matters more ([plan](coverage_improvement_plan.md)).
+   requirements are proven, matters more, and must be 100% for every finished story
+   ([methodology](methodology.md), [plan](coverage_improvement_plan.md)).
 5. **The one-command pipeline** ([ADR-004](docs/design/adrs/ADR-004-one-command-pipeline.md)):
    `run-full-cicd.sh` starts it for one story. AI builds the story if it is clear enough, or asks
    questions in Jira. The pull request shows which test proves each acceptance criterion, and a

@@ -44,6 +44,7 @@ flowchart LR
 | AC | Acceptance criterion | One condition that a story must meet to be accepted. In an ID, `SCRUM-15-AC2` is requirement 2 of SCRUM-15 |
 | ADR | Architecture Decision Record | One technical decision and its reasons. See above |
 | Catalogue | | [The list of every requirement](requirements/catalogue.yml), one behaviour each, with a permanent ID |
+| BDD, ATDD | Behaviour-Driven Development, Acceptance Test-Driven Development | Writing concrete examples before the code, and turning them into tests. See [methodology.md](../methodology.md) |
 | CS | Component Specification | How one part of the system is designed (`CS-001`) |
 | DI | Data Item | How one data structure is designed (`DI-001`). In code, DI means Dependency Injection |
 | FR | Functional Requirement | Something the system must **do** (`FR-005`: prevent double booking) |
@@ -51,6 +52,7 @@ flowchart LR
 | PLAN | | The steps that one development run follows (`PLAN-001`) |
 | SDLC | Software Development Life Cycle | The whole path of software: Prepare, Define, Design, Develop, Verify, Release, Operate |
 | Sign-off | | The owner's formal approval before the next phase starts |
+| Specification by Example | | The method of this project: each rule has real examples, and they become the tests |
 | SRC | Source | A place where business rules are written (`SRC-001` is Jira) |
 | Traceability | | Being able to follow a need from its story to its requirement, test, code and release |
 | US | User Story | A need seen by a user: "As a..., I want..., so that..." (`US-012`) |
@@ -62,12 +64,16 @@ flowchart LR
 |---|---|
 | Backlog | Every story that is not finished, in order of priority |
 | DoD | Definition of Done: what must be true before any ticket is closed. Ours is in [sdlc-description.md](../sdlc-description.md) |
-| Epic | A large goal that groups stories (`E2` is an epic) |
+| DoR | Definition of Ready: what must be true before a story can start. Ours is in [methodology.md](../methodology.md#5-definition-of-ready) |
+| Epic | One feature, with its stories (`E2` is "Book and manage appointments"). Plumbing epics group technical work |
 | Plumbing | Work that the project needs but no user sees, such as the pipeline. In [user_stories.md](../user_stories.md), `IsFunctional` is unchecked |
 | SCRUM-15 | Ticket number 15 of the Jira project, whose key is `SCRUM` |
+| Spike | A short experiment to answer a technical question. Its code is thrown away |
 | Sprint | A fixed period in which the team finishes a chosen set of stories |
 | Story points | The relative size of a story. They are not hours |
 | Subtask | A part of a story. Each story has one called "Update docs" |
+| Three Amigos | The analyst, the developer and the tester read a ticket together before any code |
+| Vertical slice | A thin story that goes from the screen to the database, so a user can try it |
 
 ## Tests and coverage
 
@@ -77,7 +83,7 @@ flowchart LR
 | Branch coverage | | The share of the ways out of each `if` that the tests took |
 | Code coverage | | The share of the code (lines, branches, methods) that the tests ran |
 | E2E | End-to-end | A test through the real browser, as a user would do it. The few at the top of the pyramid |
-| Functional coverage | | The share of the requirements that a passing test proves |
+| Functional coverage | | The share of the requirements that a passing test proves. It must be 100% for every finished story |
 | Gate | | A check that blocks the merge when it fails |
 | Integration test | | Checks that several real parts work together, such as the API and SQL Server |
 | Mock | | A fake part that replaces a real one in a unit test |

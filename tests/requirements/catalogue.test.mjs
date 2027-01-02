@@ -7,7 +7,7 @@ const requirement = (change = {}) => ({
   id: 'SCRUM-1-AC1', story: 'SCRUM-1', feature: 'FR-001', text: 'It works', layers: ['unit'], verify: 'test',
   status: 'approved', source: 'SRC-001', source_ref: 'SCRUM-1, criterion 1', quote: 'It works', ...change,
 })
-const catalogue = (...requirements) => ({ features: [{ id: 'FR-001', name: 'A feature' }], requirements })
+const catalogue = (...requirements) => ({ features: [{ id: 'FR-001', name: 'A feature', epic: 'SCRUM-5' }], requirements })
 const check = (now, before) => problems(now, ['SRC-001'], before)
 
 test('accepts a complete catalogue, and a new requirement', () => {
@@ -38,6 +38,14 @@ test('refuses a removed ID, and a retired ID that comes back', () => {
   assert.match(check(catalogue(other), catalogue(requirement(), other)).join(), /SCRUM-1-AC1: removed/)
   assert.match(check(catalogue(requirement()), catalogue(requirement({ status: 'retired' }))).join(), /reused/)
   assert.deepEqual(check(catalogue(requirement({ status: 'retired' })), catalogue(requirement())), [])
+})
+
+test('SCRUM-140: refuses a feature without its epic, and two features in one epic', () => {
+  const withFeatures = (...features) => ({ features, requirements: [requirement()] })
+  const feature = { id: 'FR-001', name: 'A feature', epic: 'SCRUM-5' }
+  assert.match(check(withFeatures({ ...feature, epic: undefined })).join(), /FR-001: "epic" must be a Jira key/)
+  assert.match(check(withFeatures(feature, { ...feature, id: 'FR-002' })).join(), /SCRUM-5: the epic of two features/)
+  assert.deepEqual(check(withFeatures(feature, { ...feature, id: 'FR-002', epic: 'SCRUM-6' })), [])
 })
 
 test('reads the sources from the yaml block of the list', () => {
