@@ -48,6 +48,12 @@ describe('jira.sh', () => {
       }
       const found = issues[key]
       if (!found) return send(404, { errorMessages: ['Issue does not exist'] })
+      if (request.method === 'PUT') {
+        for (const { add, remove } of body.update.labels) {
+          found.labels = [...found.labels.filter((label) => label !== (add ?? remove)), ...(add ? [add] : [])]
+        }
+        return send(204)
+      }
       if (action === 'comment') return send(201, { id: found.comments.push(body.body) })
       if (action === 'transitions' && body) {
         found.status = STATUSES[body.transition.id]
@@ -155,6 +161,14 @@ describe('jira.sh', () => {
   test('accepts a merge without a Jira issue', async () => {
     assert.equal((await closeMerged('Update a package', 'success')).code, 0)
     assert.equal(issues['SCRUM-1'].status, 'En cours de revue')
+  })
+
+  test('SCRUM-145: adds and removes a label, and keeps the others', async () => {
+    issues['SCRUM-1'].labels = ['api']
+    await jira(['label', 'SCRUM-1', 'add', 'question'])
+    assert.deepEqual(issues['SCRUM-1'].labels, ['api', 'question'])
+    await jira(['label', 'SCRUM-1', 'remove', 'question'])
+    assert.deepEqual(issues['SCRUM-1'].labels, ['api'])
   })
 
   test('creates a bug under the story, then comments on it while it is open', async () => {

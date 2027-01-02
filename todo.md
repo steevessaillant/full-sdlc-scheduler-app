@@ -26,6 +26,8 @@ Next, in this order. Stories that others depend on come first:
       [pull request 15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15)
 - [x] **Claude:** free method coverage in the code coverage report, with Istanbul (SCRUM-134)
 - [x] **Claude:** Jira reorganised into features and vertical slices, and [methodology.md](methodology.md) (SCRUM-140)
+- [x] **Claude:** page of the [open questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) on GitHub Pages (SCRUM-145)
+- [ ] **You:** answer the questions of that page, in Jira. SCRUM-15 first
 - [ ] **Claude:** specify SCRUM-15 with the method, steps 1 to 8: rules, examples, questions (SCRUM-37)
 - [ ] **You:** answer the questions and approve SCRUM-15. Then Claude does SCRUM-14 and 16 the same way
 - [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge under 100% (SCRUM-39)
@@ -142,6 +144,7 @@ See and book appointments, from the screen to the database, one thin slice at a 
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
+| Page of the open questions in Jira | SCRUM-145 | [21](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/21) |
 | Jira reorganised into features and vertical slices, and the method | SCRUM-140 | [20](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/20) |
 | Bug: a Jira issue closes only when the pipeline on `main` has passed | SCRUM-138 | [19](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/19) |
 | Rule: verify the result after every merge | SCRUM-136 | [18](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/18) |

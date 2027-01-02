@@ -19,13 +19,17 @@ database, and functional coverage is 100%.
 
 ### Reports (GitHub Pages)
 
-Updated after every merge to `main`:
+Updated after every merge to `main` and after every **Build a story**:
 
 | Report | What it shows | Link |
 |---|---|---|
 | Tests | Every test of every layer, in one Allure report. The pyramid is under **Report > Graphs** | [Open the test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) |
 | Code coverage | Which lines, branches and methods of C# and TypeScript the tests run | [Open the coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/) |
+| Open questions | The Jira tickets that wait for an answer from the owner | [Open the questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) |
 | Functional coverage | Which requirements are proven by a test, per epic and story | Not built yet (SCRUM-51). For one story, see the **Acceptance criteria** table in its pull request |
+
+**Build a story:** when a ticket has no open question left, open [Build a story](https://github.com/steevessaillant/full-sdlc-scheduler-app/actions/workflows/ai-developer.yml),
+click **Run workflow** and type its Jira key, such as `SCRUM-15`. Only people who can write to this repository can start it.
 
 ### Documents
 
