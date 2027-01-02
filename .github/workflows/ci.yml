@@ -354,3 +354,28 @@ jobs:
             echo "::error::human-review has no required reviewer. Run scripts/configure-github.sh."
             exit 1
           fi
+
+  # ---- After a merge: the Jira issue is done only when everything above is ----
+  close-issue:
+    name: Close the Jira issue
+    if: always() && github.event_name == 'push'
+    needs: [quality-gate, publish-report]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Move it to Terminé if the pipeline passed
+        if: env.JIRA_API_TOKEN != '' # skipped until configure-github.sh has stored the token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ toJSON(needs) }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].title // ""')
+          ./scripts/close-merged-issue.sh "$title" "$RUN"

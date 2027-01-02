@@ -48,7 +48,8 @@ flowchart TD
 - `protect-checks.sh` refuses a change that weakens the checks: to the workflows, the build, test and
   coverage scripts, their settings, the npm commands or the architecture tests, or code left out of the
   coverage.
-- `jira-done.yml` moves the issue and its subtasks to Terminé after the merge. If a subtask is not even in
+- After the merge, the last job of `ci.yml` moves the issue and its subtasks to Terminé, only if the whole
+  pipeline on `main` passed, publication included (SCRUM-138). If a subtask is not even in
   review, such as a bug nobody fixed, the issue stays open and a comment names it.
 - `tests/scripts` tests these scripts against an imitation of Jira, in CI.
 

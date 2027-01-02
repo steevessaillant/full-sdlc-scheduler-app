@@ -7,7 +7,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 protected=(
   .github .nvmrc global.json Directory.Build.props
-  scripts/{build,test,coverage,story-coverage,failed-tests,protect-checks,check-requirements,jira}.sh
+  scripts/{build,test,coverage,story-coverage,failed-tests,protect-checks,check-requirements,jira,close-merged-issue}.sh
   src/scheduler-web/vite.config.ts
   tests/Directory.Build.props tests/e2e/playwright.config.ts tests/Scheduler.ArchitectureTests
   tests/code-coverage tests/requirements docs/requirements/catalogue.yml
