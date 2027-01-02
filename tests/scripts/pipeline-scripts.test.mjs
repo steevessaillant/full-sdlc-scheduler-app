@@ -328,6 +328,7 @@ describe('SCRUM-120: protect-checks.sh', () => {
     'a change to itself': ['scripts/protect-checks.sh', 'exit 0'],
     'the coverage gate': ['scripts/coverage.sh', 'exit 0'],
     'an architecture test': ['tests/Scheduler.ArchitectureTests/LayerDependencyTests.cs', ''],
+    'a requirement': ['docs/requirements/catalogue.yml', 'requirements: []'],
     'the npm test command': ['src/scheduler-web/package.json', '{"scripts":{"test":"true"}}'],
     'C# code excluded from coverage': ['src/Scheduler.Domain/Rule.cs', '[ExcludeFromCodeCoverage] class Rule;'],
     'web code excluded from coverage': ['src/scheduler-web/src/a.ts', '/* v8 ignore next */'],

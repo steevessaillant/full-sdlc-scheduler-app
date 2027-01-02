@@ -64,13 +64,13 @@ One file in the repository, `docs/requirements/catalogue.yml`, lists every requi
 - id: SCRUM-15-AC2
   story: SCRUM-15
   feature: FR-004
-  text: An appointment without a title is rejected with 400 and problem details
+  text: An appointment without a title is refused with 400 and problem details
   layers: [unit, integration]
   verify: test            # test, or review for what a test cannot prove
   status: approved        # proposed, approved or retired
   source: SRC-001         # from business_rules_sources_list.md
   source_ref: SCRUM-15, criterion 2
-  source_hash: 3f9a...    # shows when the source text has changed since approval
+  quote: 'Validation: title required, ...'   # the source's exact words, to see later if they changed
 ```
 
 - **One behaviour per requirement.** A Jira criterion that holds several rules is split. "Title
@@ -79,6 +79,8 @@ One file in the repository, `docs/requirements/catalogue.yml`, lists every requi
   the Jira list, so reordering a story cannot move a test to the wrong requirement.
 - **Nothing is invented.** Each requirement quotes its source. What the source does not say becomes
   an open question.
+
+The fields and rules are in [ADR-005](docs/design/adrs/ADR-005-requirements-catalogue.md).
 
 ### The link from a test
 
@@ -162,7 +164,7 @@ The new tickets are in the epic **E8, "Functional coverage"** (SCRUM-49).
 
 **Acceptance criteria**
 
-- **SCRUM-50:** the format is documented and recorded in ADR-004; a script rejects duplicate or reused
+- **SCRUM-50:** the format is documented and recorded in ADR-005; a script rejects duplicate or reused
   IDs, missing sources and unknown features; it runs in CI; SCRUM-15 and SCRUM-18 are entered as
   examples.
 - **SCRUM-51:** a second Allure report on GitHub Pages, with the count and percentage proven per epic
@@ -193,7 +195,7 @@ One row is one branch and one pull request. Commit messages start with the ticke
 | # | Ticket | Planned commits |
 |---|---|---|
 | 1 | SCRUM-30 | unit test standards and libraries · readable C# and TypeScript coverage report · 80% gate, with its proof |
-| 2 | SCRUM-50 | ADR-004 · catalogue format and check · first two stories · check in CI |
+| 2 | SCRUM-50 | ADR-005 · catalogue format and check · first two stories · check in CI |
 | 3 | SCRUM-37 | catalogue and FR, NFR, US documents for the first feature · review and sign-off |
 | 4 | SCRUM-39 | `covers` label on the existing tests · functional coverage script and its own tests · gates in CI |
 | 5 | SCRUM-51 | functional coverage report · summary on each pull request · published next to the test report |
