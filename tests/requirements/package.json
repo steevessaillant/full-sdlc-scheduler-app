@@ -1,0 +1,11 @@
+{
+  "name": "scheduler-requirements",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}

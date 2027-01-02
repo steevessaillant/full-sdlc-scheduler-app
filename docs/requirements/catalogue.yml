@@ -1,0 +1,107 @@
+# Every requirement of the app, one behaviour each. The format and the rules are in
+# docs/design/adrs/ADR-005-requirements-catalogue.md. Check it with ./scripts/check-requirements.sh
+features:
+  - id: FR-004
+    name: Appointments API
+  - id: FR-005
+    name: Conflict detection
+
+requirements:
+  - id: SCRUM-15-AC1
+    story: SCRUM-15
+    feature: FR-004
+    text: A valid appointment is created, and the answer is 201 with the created appointment
+    layers: [unit, integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-15, criterion 1
+    quote: '`POST /api/appointments` returns 201 with the created appointment'
+
+  - id: SCRUM-15-AC2
+    story: SCRUM-15
+    feature: FR-004
+    text: An appointment without a title is refused with 400 and problem details
+    layers: [unit, integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-15, criterion 2
+    quote: 'Validation: title required, end after start, resource exists; otherwise 400 with problem details'
+
+  - id: SCRUM-15-AC3
+    story: SCRUM-15
+    feature: FR-004
+    text: An appointment whose end is not after its start is refused with 400 and problem details
+    layers: [unit, integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-15, criterion 2
+    quote: 'Validation: title required, end after start, resource exists; otherwise 400 with problem details'
+
+  - id: SCRUM-15-AC4
+    story: SCRUM-15
+    feature: FR-004
+    text: An appointment for a resource that does not exist is refused with 400 and problem details
+    layers: [unit, integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-15, criterion 2
+    quote: 'Validation: title required, end after start, resource exists; otherwise 400 with problem details'
+
+  - id: SCRUM-15-AC5
+    story: SCRUM-15
+    feature: FR-004
+    text: The start and end times are stored in UTC
+    layers: [integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-15, criterion 3
+    quote: 'Times stored in UTC'
+
+  - id: SCRUM-18-AC1
+    story: SCRUM-18
+    feature: FR-005
+    text: Creating an appointment that overlaps an active one on the same resource is refused with 409 and the conflicting appointment
+    layers: [unit, integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-18, criterion 1
+    quote: 'Creating or updating an appointment that overlaps another active one on the same resource returns 409 with the conflicting appointment'
+
+  - id: SCRUM-18-AC2
+    story: SCRUM-18
+    feature: FR-005
+    text: Updating an appointment so that it overlaps an active one on the same resource is refused with 409 and the conflicting appointment
+    layers: [unit, integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-18, criterion 1
+    quote: 'Creating or updating an appointment that overlaps another active one on the same resource returns 409 with the conflicting appointment'
+
+  - id: SCRUM-18-AC3
+    story: SCRUM-18
+    feature: FR-005
+    text: An appointment may start exactly when another one ends on the same resource
+    layers: [unit]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-18, criterion 2
+    quote: 'Back-to-back appointments (end == start) are allowed'
+
+  - id: SCRUM-18-AC4
+    story: SCRUM-18
+    feature: FR-005
+    text: Of two overlapping requests sent at the same time for the same resource, only one is accepted
+    layers: [integration]
+    verify: test
+    status: proposed
+    source: SRC-001
+    source_ref: SCRUM-18, criterion 3
+    quote: 'concurrent requests are safe (DB-level guard)'

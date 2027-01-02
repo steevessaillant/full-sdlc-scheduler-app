@@ -38,6 +38,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2 # the previous version too, to compare the requirement IDs
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           global-json-file: global.json
@@ -46,6 +48,8 @@ jobs:
           node-version-file: .nvmrc
       - name: Test the pipeline scripts
         run: node --test tests/scripts/*.test.mjs
+      - name: Check the requirements catalogue
+        run: ./scripts/check-requirements.sh HEAD^1
       - run: ./scripts/test.sh unit
       - name: Coverage gate (80%)
         run: ./scripts/coverage.sh gate

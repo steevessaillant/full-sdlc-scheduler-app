@@ -11,7 +11,7 @@ report=$(dotnet list package --vulnerable --include-transitive)
 echo "$report"
 if grep -qE '^ *>.*(High|Critical)' <<<"$report"; then failed=1; fi
 
-for project in src/scheduler-web tests/e2e tests/report; do
+for project in src/scheduler-web tests/e2e tests/report tests/requirements; do
   echo "== npm: $project =="
   (cd "$project" && npm audit --package-lock-only --audit-level=high) || failed=1
 done
