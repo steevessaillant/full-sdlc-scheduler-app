@@ -37,9 +37,10 @@ tests, and no package that reaches a database or a server. The review checks the
 |---|---|---|
 | Counts | Unit tests only | Unit and integration tests |
 | Covers | `Domain` and `Application` together, and the web app separately | All C# code and the web app |
-| Result | Under **80%** of lines, the pull request cannot merge | Each line in green or red |
+| Result | Under **80%** of lines, the pull request cannot merge | Lines, branches and methods (called "functions"). Red: no test runs it. Yellow: a branch is missing |
 
 - A file without any test counts as 0%, so new code cannot hide.
+- The report is made with Istanbul ([ADR-006](design/adrs/ADR-006-code-coverage-report.md)).
 - Left out of the gate: `DependencyInjection` classes, which only connect the parts and are checked by
   integration tests, and the web app's start-up file, `main.tsx`.
 - While `Domain` and `Application` contain no code, the gate says "nothing to measure yet".

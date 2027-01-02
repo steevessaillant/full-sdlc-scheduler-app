@@ -1,7 +1,7 @@
 ---
 id: "ADR-005"
 title: "One requirements catalogue, with permanent IDs"
-status: "proposed"
+status: "accepted"
 date: "2027-01-02"
 focus_track: "testing"
 supersedes: ""
@@ -11,7 +11,7 @@ superseded_by: ""
 # ADR-005: One requirements catalogue, with permanent IDs
 
 ## Status
-Proposed. Accepted when its pull request is merged.
+Accepted on 2027-01-02, when pull request 16 was merged.
 
 ## Context
 Functional coverage shows which promised behaviours a test proves. Jira criteria cannot be used directly:

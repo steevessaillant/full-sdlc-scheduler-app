@@ -74,12 +74,14 @@ flowchart LR
 | Term | Stands for | Meaning here |
 |---|---|---|
 | Allure | | The tool that shows the results of every test in one report |
-| Code coverage | | The share of the code lines that the tests ran |
+| Branch coverage | | The share of the ways out of each `if` that the tests took |
+| Code coverage | | The share of the code (lines, branches, methods) that the tests ran |
 | E2E | End-to-end | A test through the real browser, as a user would do it. The few at the top of the pyramid |
 | Functional coverage | | The share of the requirements that a passing test proves |
 | Gate | | A check that blocks the merge when it fails |
 | Integration test | | Checks that several real parts work together, such as the API and SQL Server |
 | Mock | | A fake part that replaces a real one in a unit test |
+| Method coverage | | The share of the methods that at least one test runs |
 | MSW | Mock Service Worker | A library that fakes the API in the web app's tests. Planned |
 | Mutation testing | | Breaks the code on purpose, to check that a test notices. Planned |
 | Regression | | Something that used to work and no longer does |

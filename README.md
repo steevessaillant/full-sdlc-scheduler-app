@@ -20,7 +20,7 @@ Updated after every merge to `main`:
 | Report | What it shows | Link |
 |---|---|---|
 | Tests | Every test of every layer, in one Allure report. The pyramid is under **Report > Graphs** | [Open the test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) |
-| Code coverage | Which lines of C# and TypeScript the tests run | [Open the coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/) |
+| Code coverage | Which lines, branches and methods of C# and TypeScript the tests run | [Open the coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/) |
 | Functional coverage | Which requirements are proven by a test, per epic and story | Not built yet (SCRUM-51). For one story, see the **Acceptance criteria** table in its pull request |
 
 ### Documents
@@ -51,6 +51,7 @@ Updated after every merge to `main`:
 - [ADR-003: Test report](docs/design/adrs/ADR-003-test-report.md)
 - [ADR-004: One-command pipeline](docs/design/adrs/ADR-004-one-command-pipeline.md)
 - [ADR-005: Requirements catalogue](docs/design/adrs/ADR-005-requirements-catalogue.md)
+- [ADR-006: Code coverage report](docs/design/adrs/ADR-006-code-coverage-report.md)
 
 **Non-functional requirements (drafts, not reviewed yet)**
 
@@ -80,6 +81,7 @@ tests/
   Scheduler.Api.IntegrationTests
   e2e                         Playwright + TypeScript
   scripts                     Tests of the pipeline scripts
+  code-coverage               Code coverage report and gate
   requirements                Check of the requirements catalogue
   report                      Allure Report settings
 ```

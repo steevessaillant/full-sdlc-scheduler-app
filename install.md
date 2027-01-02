@@ -64,7 +64,7 @@ In VS Code, choose **Terminal > Run Task**, then a task. Start with **Setup**.
 | **Build** | Builds and lints everything | `scripts/build.sh` |
 | **Test** | Runs unit, integration, then end-to-end tests | `scripts/test.sh` |
 | **Test report** | Opens one [Allure](docs/design/adrs/ADR-003-test-report.md) report for the tests you just ran. The pyramid is under **Report > Graphs** | `scripts/report.sh` |
-| **Coverage report** | Shows which lines the unit and integration tests ran, for C# and TypeScript | `scripts/coverage.sh` |
+| **Coverage report** | Shows which lines, branches and methods the unit and integration tests ran, for C# and TypeScript | `scripts/coverage.sh` |
 | **Configure GitHub** | Applies the repository settings and stores the Jira token ([one-time setup](#one-time-setup), admin only) | `scripts/configure-github.sh` |
 | **Build a story** | Starts the [pipeline that builds a Jira story](#build-a-story-with-one-command) on GitHub | `scripts/run-full-cicd.sh` |
 

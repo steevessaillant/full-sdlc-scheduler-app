@@ -54,6 +54,7 @@ A story is checked when it is **Terminé** in Jira, in the pull request that del
 - [ ] SCRUM-32 - As a developer, I want React component tests with a mocked API so that UI behaviour is verified without a backend - E6 Quality & test pyramid - Not planned - IsFunctional [ ]
 - [ ] SCRUM-33 - As a QA engineer, I want Playwright end-to-end tests for critical journeys so that the full stack is verified - E6 Quality & test pyramid - Not planned - IsFunctional [ ]
 - [ ] SCRUM-43 - As a test automation engineer, I want UI tests to start already signed in so that only the sign-in page test uses the real form - E6 Quality & test pyramid - Not planned - IsFunctional [ ]
+- [x] SCRUM-134 - As a developer, I want method coverage in the code coverage report so that I can see which methods no test runs - E6 Quality & test pyramid - Scrum Iteration 1 - IsFunctional [ ]
 
 ## E7 Bootstrapping and plumbing (SCRUM-46)
 
