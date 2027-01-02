@@ -1,7 +1,7 @@
 ---
 id: "ADR-006"
 title: "Code coverage report: Istanbul"
-status: "proposed"
+status: "accepted"
 date: "2027-01-02"
 focus_track: "quality"
 supersedes: ""
@@ -11,7 +11,7 @@ superseded_by: ""
 # ADR-006: Code coverage report: Istanbul
 
 ## Status
-Proposed. Accepted when its pull request is merged.
+Accepted on 2027-01-02, when pull request 17 was merged.
 
 ## Context
 We want one report for C# and TypeScript that shows lines, branches **and methods**. Our first tool,

@@ -150,6 +150,8 @@ A pull request is ready to merge only when **all** of these hold:
 | 9 | Documentation updated in the same pull request ("Update docs" subtask) | Reviewer |
 
 Reviewer rules:
+- After the merge, the author verifies the pipeline on `main` and the published or running result before
+  calling the work done.
 - The reviewer is **not the author**. For work written by Claude, the reviewer is the
   repository owner (or an independent review agent, plus the owner for anything affecting
   process, architecture or requirements).
