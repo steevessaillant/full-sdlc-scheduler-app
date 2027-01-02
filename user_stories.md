@@ -81,6 +81,7 @@ A product epic is one feature, and its stories are slices from the screen to the
 - [ ] SCRUM-55 - As a product owner, I want a warning when a source changes an approved requirement so that no test is silently out of date - E8 Functional coverage - Not planned - IsFunctional [ ]
 - [ ] SCRUM-56 - As a reviewer, I want a second AI to check that each acceptance criterion is really proven by its test and met by the code - E8 Functional coverage - Not planned - IsFunctional [ ]
 - [ ] SCRUM-57 - As a product owner, I want to add another type of source, such as a URL or a PDF, so that rules written outside Jira are covered - E8 Functional coverage - Not planned - IsFunctional [ ]
+- [x] SCRUM-147 - As the product owner, I want the examples I approve to run as tests (Gherkin) so that I can see that each rule is tested - E8 Functional coverage - Scrum Iteration 1 - IsFunctional [ ]
 
 ## E9 One-command pipeline (SCRUM-96)
 

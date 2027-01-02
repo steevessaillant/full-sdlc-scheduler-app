@@ -148,11 +148,21 @@ jobs:
         with:
           name: coverage-report
           path: TestResults/coverage-report/
+      - name: Cucumber report
+        id: cucumber
+        if: hashFiles('TestResults/cucumber/*.ndjson') != ''
+        run: ./scripts/cucumber.sh --no-open
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: steps.cucumber.outcome == 'success'
+        with:
+          name: cucumber-report
+          path: TestResults/cucumber-report/index.html
       - name: Prepare the published site
         if: github.event_name != 'pull_request'
         run: |
           cp TestResults/allure-history.jsonl TestResults/allure-report/
           if [ -d TestResults/coverage-report ]; then cp -r TestResults/coverage-report TestResults/allure-report/coverage; fi
+          if [ -d TestResults/cucumber-report ]; then cp -r TestResults/cucumber-report TestResults/allure-report/cucumber; fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: github.event_name != 'pull_request'
         with:

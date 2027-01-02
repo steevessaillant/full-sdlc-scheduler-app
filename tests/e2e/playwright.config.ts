@@ -1,14 +1,16 @@
 import { defineConfig, devices } from '@playwright/test'
+import { cucumberReporter, defineBddConfig } from 'playwright-bdd'
 
 const baseURL = 'http://localhost:4173'
 
 export default defineConfig({
-  testDir: './specs',
+  testDir: defineBddConfig({ features: 'features/*.feature', steps: 'steps/*.ts' }),
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
+    cucumberReporter('message', { outputFile: '../../TestResults/cucumber/browser.ndjson' }),
     [
       'allure-playwright',
       {

@@ -181,8 +181,9 @@ open and a Jira comment names it.
 1. **Build and lint**
 2. **Unit**, then **integration**, then **end-to-end tests**. Each layer runs only if the previous one passed.
    The unit tests must also cover at least 80% of the lines.
-3. **Reports** for all layers: tests and code coverage. Runs on `main` also publish the
-   [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) and the
+3. **Reports** for all layers: tests, Gherkin scenarios and code coverage. Runs on `main` also publish the
+   [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/), the
+   [Cucumber report](https://steevessaillant.github.io/full-sdlc-scheduler-app/cucumber/), the
    [coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/), and the
    [open questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) from Jira (job **Open questions**). If Jira cannot be read, that page says so and the rest is still published.
 4. **CVE scan** of the packages, and **CodeQL** on our own code.

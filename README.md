@@ -24,6 +24,7 @@ Updated after every merge to `main` and after every **Build a story**:
 | Report | What it shows | Link |
 |---|---|---|
 | Tests | Every test of every layer, in one Allure report. The pyramid is under **Report > Graphs** | [Open the test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) |
+| Scenarios (Cucumber) | The Gherkin text of the functional tests, with the result of each line, for the API and the browser | [Open the Cucumber report](https://steevessaillant.github.io/full-sdlc-scheduler-app/cucumber/) |
 | Code coverage | Which lines, branches and methods of C# and TypeScript the tests run | [Open the coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/) |
 | Open questions | The Jira tickets that wait for an answer from the owner | [Open the questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) |
 | Functional coverage | Which requirements are proven by a test, per epic and story | Not built yet (SCRUM-51). For one story, see the **Acceptance criteria** table in its pull request |
@@ -37,6 +38,7 @@ click **Run workflow** and type its Jira key, such as `SCRUM-15`. Only people wh
 |---|---|
 | [install.md](install.md) | Windows installation, GitHub runs and their setup |
 | [notes.md](notes.md) | What this project teaches |
+| [gherkin-cucumber.md](gherkin-cucumber.md) | The plan for functional tests in Gherkin, and its steps |
 | [methodology.md](methodology.md) | How a ticket is written, when it is ready, and how the pipeline proves it |
 | [sdlc-description.md](sdlc-description.md) | How we work: Jira, pull requests, review, definition of done |
 | [agentic-sdlc_sdlc_explained.md](agentic-sdlc_sdlc_explained.md) | The SDLC phases, and how requirements map to epics, stories and tests |
@@ -61,6 +63,7 @@ click **Run workflow** and type its Jira key, such as `SCRUM-15`. Only people wh
 - [ADR-004: One-command pipeline](docs/design/adrs/ADR-004-one-command-pipeline.md)
 - [ADR-005: Requirements catalogue](docs/design/adrs/ADR-005-requirements-catalogue.md)
 - [ADR-006: Code coverage report](docs/design/adrs/ADR-006-code-coverage-report.md)
+- [ADR-007: Functional tests in Gherkin](docs/design/adrs/ADR-007-gherkin-functional-tests.md)
 
 **Non-functional requirements (drafts, not reviewed yet)**
 

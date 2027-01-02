@@ -28,8 +28,12 @@ Next, in this order. Stories that others depend on come first:
 - [x] **Claude:** Jira reorganised into features and vertical slices, and [methodology.md](methodology.md) (SCRUM-140)
 - [x] **Claude:** page of the [open questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) on GitHub Pages (SCRUM-145)
 - [ ] **You:** answer the questions of that page, in Jira. SCRUM-15 first
-- [ ] **Claude:** specify SCRUM-15 with the method, steps 1 to 8: rules, examples, questions (SCRUM-37)
+- [x] **Claude:** plan for functional tests in Gherkin, and its step 1: the tools and the
+      [Cucumber report](https://steevessaillant.github.io/full-sdlc-scheduler-app/cucumber/) (SCRUM-147, [plan](gherkin-cucumber.md))
+- [ ] **Claude:** specify SCRUM-15 with the method, steps 1 to 8: rules, examples in Gherkin, questions (SCRUM-37)
 - [ ] **You:** answer the questions and approve SCRUM-15. Then Claude does SCRUM-14 and 16 the same way
+- [ ] **You:** decide if we keep Gherkin
+- [ ] **Claude:** script that copies the Gherkin from Jira, and the check that AI did not change it (ticket to create)
 - [ ] **Claude:** functional coverage: link tests to requirements, calculate, block the merge under 100% (SCRUM-39)
 - [ ] **Claude:** separate Allure report for functional coverage, per epic, story and requirement, on
       GitHub Pages, and its link in the README (SCRUM-51)
@@ -111,6 +115,8 @@ See and book appointments, from the screen to the database, one thin slice at a 
 - [ ] Add Xray to Jira, to replace `bugs.md`
 - [ ] The pipeline also fixes bugs in a pull request that is still open. Today this is done by hand
 - [ ] Deploy to a cloud from a fork (SCRUM-94)
+- [ ] Make this repository a base that others can fork for their own project: today its name, its Jira site and its
+      Jira statuses are written in many files, and it has no licence (ticket to create)
 
 ## Your decisions
 
@@ -144,6 +150,7 @@ See and book appointments, from the screen to the database, one thin slice at a 
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
+| Functional tests in Gherkin: the tools and the Cucumber report | SCRUM-147 | [22](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/22) |
 | Page of the open questions in Jira | SCRUM-145 | [21](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/21) |
 | Jira reorganised into features and vertical slices, and the method | SCRUM-140 | [20](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/20) |
 | Bug: a Jira issue closes only when the pipeline on `main` has passed | SCRUM-138 | [19](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/19) |

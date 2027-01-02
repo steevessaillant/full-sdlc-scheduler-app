@@ -142,7 +142,7 @@ jobs:
 
             1. Tests first. For each acceptance criterion, write at least one test at the lowest sensible
                layer of the pyramid, with the same Allure labels as the existing tests and this story's
-               Jira key. Run it and see it fail. Never write a test that only checks that a file or a
+               Jira key. Functional tests through the API or the browser are in Gherkin (ADR-007). Run it and see it fail. Never write a test that only checks that a file or a
                text exists: a criterion about a document gets no test.
             2. Write the simplest code that passes, and nothing that the story does not ask for.
             3. Update the README and every other document that the story affects.
@@ -157,9 +157,9 @@ jobs:
             - "title": what changed, in at most 70 characters, without the Jira key;
             - "summary": two or three sentences for the reviewer, with the choices you made;
             - "criteria": every acceptance criterion of the story, in order, with its exact text. In
-              "test", give the exact name of the test that proves it: the C# method name, or the title
-              given to it() or test(). If no test proves it, leave "test" empty and say in "note" why, and
-              where the reviewer can check it.
+              "test", give the exact name of the test that proves it: the C# method name, the title
+              given to it() or test(), or the title of the Gherkin scenario. If no test proves it, leave
+              "test" empty and say in "note" why, and where the reviewer can check it.
           claude_args: >-
             --max-turns 300
             --permission-mode acceptEdits
@@ -250,7 +250,7 @@ jobs:
           ## Reports
 
           - [The run that built this]($RUN)
-          - Published for \`main\`: [tests]($SITE/) · [code coverage]($SITE/coverage/)
+          - Published for \`main\`: [tests]($SITE/) · [scenarios]($SITE/cucumber/) · [code coverage]($SITE/coverage/)
 
           Written by AI. Click **Approve workflows to run** to start the checks, then review as usual.
           EOF

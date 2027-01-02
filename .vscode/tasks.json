@@ -40,6 +40,15 @@
       "problemMatcher": []
     },
     {
+      "label": "Cucumber report",
+      "detail": "Open the Gherkin scenarios of the last test run, with their results",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/cucumber.sh"],
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "problemMatcher": []
+    },
+    {
       "label": "Coverage report",
       "detail": "Open the code coverage report for the last test run",
       "type": "process",
