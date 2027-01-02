@@ -2,15 +2,16 @@
 
 Every user story in Jira, by epic. Jira holds the details and the official status.
 
-Format: `[ ] key - title - epic - Scrum iteration`. "Not planned" means that the story is in the backlog.
+Format: `[x] key - title - epic - Scrum iteration`. "Not planned" means that the story is in the backlog.
+A story is checked when it is **Terminé** in Jira, in the pull request that delivers it.
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
 
 - [ ] SCRUM-3 - As an operator, I want health checks, structured logging and consistent error handling so that the service is observable - E1 Project foundation & CI/CD - Not planned
-- [ ] SCRUM-11 - As a developer, I want a solution skeleton (React/TS, C# API, SQL) so that the team can start building - E1 Project foundation & CI/CD - Scrum Iteration 1
-- [ ] SCRUM-12 - As a developer, I want a CI pipeline that runs every test layer so that regressions are caught early - E1 Project foundation & CI/CD - Scrum Iteration 1
+- [x] SCRUM-11 - As a developer, I want a solution skeleton (React/TS, C# API, SQL) so that the team can start building - E1 Project foundation & CI/CD - Scrum Iteration 1
+- [x] SCRUM-12 - As a developer, I want a CI pipeline that runs every test layer so that regressions are caught early - E1 Project foundation & CI/CD - Scrum Iteration 1
 - [ ] SCRUM-13 - As a developer, I want seed data and one-command local setup so that I can demo and test quickly - E1 Project foundation & CI/CD - Not planned
-- [ ] SCRUM-42 - As a teacher, I want one visual report of every test layer so that students can see the test pyramid and its traceability - E1 Project foundation & CI/CD - Scrum Iteration 1
+- [x] SCRUM-42 - As a teacher, I want one visual report of every test layer so that students can see the test pyramid and its traceability - E1 Project foundation & CI/CD - Scrum Iteration 1
 - [ ] SCRUM-44 - As a reviewer, I want the AI review to check library usage against current documentation (Context7) so that outdated or misused APIs are caught - E1 Project foundation & CI/CD - Not planned
 - [ ] SCRUM-94 - As a teacher, I want to deploy the released images to a cloud from a fork so that students can see a real hosted environment - E1 Project foundation & CI/CD - Not planned
 
@@ -47,7 +48,7 @@ Format: `[ ] key - title - epic - Scrum iteration`. "Not planned" means that the
 
 ## E6 Quality & test pyramid (SCRUM-10)
 
-- [ ] SCRUM-30 - As a developer, I want unit test standards and a coverage gate so that the base of the pyramid is strong - E6 Quality & test pyramid - Scrum Iteration 1
+- [x] SCRUM-30 - As a developer, I want unit test standards and a coverage gate so that the base of the pyramid is strong - E6 Quality & test pyramid - Scrum Iteration 1
 - [ ] SCRUM-31 - As a developer, I want API integration tests against a real database so that data access and HTTP contracts are verified - E6 Quality & test pyramid - Scrum Iteration 1
 - [ ] SCRUM-32 - As a developer, I want React component tests with a mocked API so that UI behaviour is verified without a backend - E6 Quality & test pyramid - Not planned
 - [ ] SCRUM-33 - As a QA engineer, I want Playwright end-to-end tests for critical journeys so that the full stack is verified - E6 Quality & test pyramid - Not planned
@@ -55,7 +56,7 @@ Format: `[ ] key - title - epic - Scrum iteration`. "Not planned" means that the
 
 ## E7 Bootstrapping and plumbing (SCRUM-46)
 
-- [ ] SCRUM-45 - As a new team member, I want one setup script and ready-made VS Code tasks so that I can start working without pasting commands - E7 Bootstrapping and plumbing - Scrum Iteration 1
+- [x] SCRUM-45 - As a new team member, I want one setup script and ready-made VS Code tasks so that I can start working without pasting commands - E7 Bootstrapping and plumbing - Scrum Iteration 1
 
 ## E8 Functional coverage (SCRUM-49)
 
@@ -72,7 +73,7 @@ Format: `[ ] key - title - epic - Scrum iteration`. "Not planned" means that the
 
 - [ ] SCRUM-100 - As a product owner, I want each story checked for readiness so that only complete stories are built automatically - E9 One-command pipeline - Not planned
 - [ ] SCRUM-101 - As a product owner, I want AI agents to build a ready story, tests first, so that I only review the result - E9 One-command pipeline - Not planned
-- [ ] SCRUM-102 - As the owner, I want to start the pipeline with one command so that AI builds the next Jira story and opens a pull request - E9 One-command pipeline - Scrum Iteration 1
+- [x] SCRUM-102 - As the owner, I want to start the pipeline with one command so that AI builds the next Jira story and opens a pull request - E9 One-command pipeline - Scrum Iteration 1
 - [ ] SCRUM-103 - As the reviewer, I want one command line tool to check a pull request against its acceptance criteria so that I can decide quickly - E9 One-command pipeline - Not planned
 - [ ] SCRUM-130 - As the owner, I want the AI review to use a code review skill so that it finds more bugs - E9 One-command pipeline - Scrum Iteration 1
 - [ ] SCRUM-131 - As the owner, I want the AI developer to use skills for the story check and the test design so that stories are built with better tests - E9 One-command pipeline - Scrum Iteration 1
