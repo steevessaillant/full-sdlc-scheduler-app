@@ -28,6 +28,9 @@ Updated after every merge to `main` and after every **Build a story**:
 | Open questions | The Jira tickets that wait for an answer from the owner | [Open the questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) |
 | Functional coverage | Which requirements are proven by a test, per epic and story | Not built yet (SCRUM-51). For one story, see the **Acceptance criteria** table in its pull request |
 
+**Build a story:** when a ticket has no open question left, open [Build a story](https://github.com/steevessaillant/full-sdlc-scheduler-app/actions/workflows/ai-developer.yml),
+click **Run workflow** and type its Jira key, such as `SCRUM-15`. Only people who can write to this repository can start it.
+
 ### Documents
 
 | Document | What it covers |

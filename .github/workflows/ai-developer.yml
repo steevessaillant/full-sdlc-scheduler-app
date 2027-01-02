@@ -84,8 +84,8 @@ jobs:
         run: |
           ready=$(jq -r 'if .ready then "yes" else "no" end' <<<"$ANSWER")
           if [ "$ready" = yes ]; then
-            ./scripts/jira.sh move "$KEY" "En cours"
             ./scripts/jira.sh label "$KEY" remove question # every question has its answer
+            ./scripts/jira.sh move "$KEY" "En cours"
             echo "ready=true" >>"$GITHUB_OUTPUT"
           elif [ "$ready" = no ]; then
             jq -r '"The pipeline cannot build this story yet. Answer in a comment, then start it again.\n",

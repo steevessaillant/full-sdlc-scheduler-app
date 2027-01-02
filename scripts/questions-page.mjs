@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 
 const JIRA = 'https://steevessaillant.atlassian.net/browse'
+const BUILD = 'https://github.com/steevessaillant/full-sdlc-scheduler-app/actions/workflows/ai-developer.yml'
 const SITE = 'https://steevessaillant.github.io/full-sdlc-scheduler-app'
 
 const escape = (text) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`.replace('&#60;', '&lt;').replace('&#62;', '&gt;'))
@@ -35,7 +36,8 @@ function item(text) {
 function ticket({ key, title, feature, questions }) {
   const list = questions.length ? `<ol>${questions.map(item).join('')}</ol>` : '<p>Read the question in Jira.</p>'
   return `<article><p class="feature">${escape(feature)}</p>
-<h2><a href="${JIRA}/${escape(key)}">${escape(key)}</a> ${escape(plain(title))}</h2>${list}</article>`
+<h2><a href="${JIRA}/${escape(key)}">${escape(key)}</a> ${escape(plain(title))}</h2>${list}
+<p class="build">All answered? <a href="${BUILD}">Build a story</a>: click <b>Run workflow</b> and type <code>${escape(key)}</code>.</p></article>`
 }
 
 const count = (number, word) => `${number} ${word}${number === 1 ? '' : 's'}`
@@ -62,6 +64,7 @@ h1 { margin-bottom: 0 }
 h2 { font-size: 1.1rem; margin: 0 }
 article { border: 1px solid #8886; border-radius: 8px; padding: 1rem; margin: 1rem 0 }
 .feature, footer, time { color: light-dark(#595959, #b0b0b0); font-size: .875rem; margin: 0 }
+article .build { margin: 0 }
 li p { margin: 0 0 .5rem }
 </style>
 </head>

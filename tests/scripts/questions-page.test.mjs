@@ -71,6 +71,12 @@ describe('SCRUM-145: questions-page.sh', () => {
     assert.doesNotMatch(html, /Not a question|POST/)
   })
 
+  test('links each ticket to the page that builds a story, and says what to type there', async () => {
+    const { html } = await page()
+    assert.match(html, /href="https:\/\/github\.com\/steevessaillant\/full-sdlc-scheduler-app\/actions\/workflows\/ai-developer\.yml"/)
+    assert.match(html, /Run workflow<\/b> and type <code>SCRUM-15<\/code>/)
+  })
+
   test('asks Jira only for open tickets with the label', async () => {
     await page()
     assert.match(jql, /labels = question/)
