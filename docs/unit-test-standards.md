@@ -45,6 +45,15 @@ tests, and no package that reaches a database or a server. The review checks the
   integration tests, and the web app's start-up file, `main.tsx`.
 - While `Domain` and `Application` contain no code, the gate says "nothing to measure yet".
 
+### How to read the report
+
+The first page shows each part of the app. Click one to see its files, then its lines:
+
+![Sample code: an untested method in red, a half-tested if in yellow](images/coverage-file.png)
+
+This is sample code, made for the picture. `NeverCalled()` is red because no test runs it. The `if` is yellow
+because the tests took only one of its two ways. `1x` means that the line ran once.
+
 `scripts/prove-coverage-gate.sh` proves that the gate works: it adds untested code to a temporary copy
 and expects the gate to stop it. The pipeline runs it every week.
 
