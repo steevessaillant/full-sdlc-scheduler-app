@@ -138,6 +138,7 @@ Create and list appointments, through the API only. The screens come later.
 | Coverage gate check works with any amount of code, and how AI fixes bugs | SCRUM-118 | [13](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/13) |
 | The setup checks the Jira email and token before it stores them | SCRUM-127 | [14](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/14) |
 | EF Core, SQL Server and Docker Compose: the first story built by the pipeline | SCRUM-11 | [15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15) |
+| Rule: verify the result after every merge | SCRUM-136 | [18](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/18) |
 | Method coverage in the code coverage report | SCRUM-134 | [17](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/17) |
 | Requirements catalogue, glossary, list of user stories, links to the reports in the README | SCRUM-50 | [16](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/16) |
 | Sprint 0 closed, Sprint 1 started, functional coverage epic and tickets created | SCRUM-49 | none |

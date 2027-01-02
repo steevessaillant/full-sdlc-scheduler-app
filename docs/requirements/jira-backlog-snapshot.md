@@ -7,9 +7,9 @@ Pipelines: GitHub Actions. This is a test-automation teaching project (see `note
 
 Sprint 1 "Walking skeleton" (goal: a tested, CI-built skeleton where a user can create and
 list appointments through the API, with the unit and integration test foundations in place):
-SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113, 118, 127, 130, 131 and 134.
-Done so far: SCRUM-11, 12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 50, 102, 111, 113, 118, 127 and 134. SCRUM-34 is in the next sprint.
-Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110, 112, 119, 125, 128, 132, 133 and 135).
+SCRUM-11, 12, 14, 15, 16, 30, 31, 39, 50, 51, and the tasks and stories 35 to 38, 40 to 42, 45, 47, 48, 102, 111, 113, 118, 127, 130, 131, 134 and 136.
+Done so far: SCRUM-11, 12, 30, 35, 36, 40, 41, 42, 45, 47, 48, 50, 102, 111, 113, 118, 127, 134 and 136. SCRUM-34 is in the next sprint.
+Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95, 104 to 110, 112, 119, 125, 128, 132, 133, 135 and 137).
 
 ## E1 Project foundation & CI/CD (SCRUM-5)
 - SCRUM-11 (5, done) Solution skeleton: layered .NET 10 solution, web app and test projects (SCRUM-40, done); EF Core on SQL Server without migrations; the database project publishes to an empty server; `docker compose up` starts db, api, web; `install.md`.
@@ -71,6 +71,7 @@ Every open story and task also has an "Update docs" subtask (SCRUM-58 to 93, 95,
 - SCRUM-41 (task, done) `install.md` and README links.
 - SCRUM-45 (3, done) Setup script, shared Node version and VS Code tasks.
 - SCRUM-47 (2, task, done) Documentation refresh.
+- SCRUM-136 (1, task, done) Verify the result after every merge.
 - SCRUM-127 (1, bug, done) `configure-github.sh` stopped without advice when `gh` was missing. Fixed with it: SCRUM-129, a Jira token stored without trying it (see [bugs.md](../../bugs.md)).
 
 ## E8 Functional coverage (SCRUM-49)
