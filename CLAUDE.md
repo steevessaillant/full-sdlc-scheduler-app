@@ -41,6 +41,7 @@ Run from the repo root unless stated:
 - Tests of the pipeline scripts (Linux; needs jq): `node --test tests/scripts/*.test.mjs`
 - Single C# test: `dotnet test tests/<project> --filter "FullyQualifiedName~TestName"`
 - Run the API: `dotnet run --project src/Scheduler.Api` (http://localhost:5214/swagger)
+- Run the whole stack (needs Docker and a `.env` copied from `.env.example`): `docker compose up --build`; check it with `bash scripts/compose-smoke.sh`
 - Run the worker: `dotnet run --project src/Scheduler.Worker`
 
 Web (from `src/scheduler-web`): `npm ci`, `npm run dev`, `npm run build`, `npm run lint` (oxlint), `npm test`.
@@ -67,10 +68,8 @@ Package versions go in `Directory.Packages.props`, never in a `.csproj`.
 
 Do not assume these exist:
 - Domain: appointments, resources, recurrence, reminders, JWT auth, iCalendar export
-- EF Core, database tables and SQL Server in Docker
-- Testcontainers
+- Database tables and EF Core entities (only an empty `SchedulerDbContext` on the `scheduling` schema exists)
 - MSW for web tests
 - CD workflow (GitHub only, no cloud account; a cloud comes later, from a fork)
 - Requirements catalogue and functional coverage per epic and story (E8). Only the coverage of one story exists, in its pull request
-- Dockerfiles and compose
 - Design docs other than the ADRs

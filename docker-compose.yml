@@ -1,0 +1,45 @@
+# Starts the database, the API and the web app: docker compose up --build
+# Needs a .env file with the sa password: copy .env.example.
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Copy .env.example to .env}
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b
+      interval: 5s
+      retries: 30
+      start_period: 10s
+
+  db-publish:
+    build:
+      context: .
+      dockerfile: src/Scheduler.Database/Dockerfile
+    environment:
+      SQL_SERVER: db
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Scheduler.Api/Dockerfile
+    environment:
+      ConnectionStrings__Scheduler: Server=db;Database=scheduler;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True
+    ports:
+      - "5214:8080"
+    depends_on:
+      db-publish:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: src/scheduler-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api

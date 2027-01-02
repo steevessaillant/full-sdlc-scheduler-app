@@ -59,6 +59,7 @@ src/
   Scheduler.Worker            background jobs
   Scheduler.Database          SQL Server schema (.dacpac)
   scheduler-web               React + TypeScript
+docker-compose.yml            database, API and web app (see install.md)
 tests/
   Scheduler.Domain.UnitTests
   Scheduler.Application.UnitTests
@@ -79,6 +80,7 @@ Everything in this repository can be recreated or run from a script:
 | `scripts/scaffold.sh` | Recreates the solution layout |
 | `scripts/build.sh` | Builds and lints everything |
 | `scripts/test.sh` | Runs the tests in pyramid order |
+| `scripts/compose-smoke.sh` | Starts the database, API and web app with `docker compose`, checks them, and removes them (needs Docker) |
 | `scripts/report.sh` | Builds and opens one report for all test layers |
 | `scripts/coverage.sh` | Builds and opens the code coverage report, or checks the 80% gate |
 | `scripts/prove-coverage-gate.sh` | Proves that the coverage gate stops untested code |
