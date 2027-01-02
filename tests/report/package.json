@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@cucumber/html-formatter": "23.1.0",
     "allure": "3.34.1"
   }
 }

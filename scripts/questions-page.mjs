@@ -73,6 +73,6 @@ li p { margin: 0 0 .5rem }
 <p><time>Updated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC</time></p>
 <p>${summary}</p>
 ${(tickets ?? []).map(ticket).join('\n')}
-<footer>Other reports: <a href="${SITE}/">tests</a> · <a href="${SITE}/coverage/">code coverage</a></footer>
+<footer>Other reports: <a href="${SITE}/">tests</a> · <a href="${SITE}/cucumber/">scenarios</a> · <a href="${SITE}/coverage/">code coverage</a></footer>
 </body>
 </html>`)

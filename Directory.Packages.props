@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Tests">
+    <PackageVersion Include="Allure.Reqnroll" Version="2.15.0" />
     <PackageVersion Include="Allure.Xunit" Version="2.15.0" />
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
@@ -20,6 +21,7 @@
     <PackageVersion Include="Microsoft.SqlServer.DacFx" Version="170.6.60" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="Testcontainers.MsSql" Version="4.17.0" />
+    <PackageVersion Include="Reqnroll.xUnit" Version="3.3.4" />
     <PackageVersion Include="xunit" Version="2.9.2" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
   </ItemGroup>

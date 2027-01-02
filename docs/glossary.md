@@ -82,16 +82,21 @@ flowchart LR
 | Allure | | The tool that shows the results of every test in one report |
 | Branch coverage | | The share of the ways out of each `if` that the tests took |
 | Code coverage | | The share of the code (lines, branches, methods) that the tests ran |
+| Cucumber | | The tools that run Gherkin. Ours are Reqnroll (C#) and playwright-bdd (browser). See [ADR-007](design/adrs/ADR-007-gherkin-functional-tests.md) |
+| Data table | | A table inside a Gherkin scenario, such as the appointments that exist at the start |
 | E2E | End-to-end | A test through the real browser, as a user would do it. The few at the top of the pyramid |
 | Functional coverage | | The share of the requirements that a passing test proves. It must be 100% for every finished story |
 | Gate | | A check that blocks the merge when it fails |
+| Gherkin | | The plain language of our functional tests: Feature, Rule, Scenario, Given, When, Then |
 | Integration test | | Checks that several real parts work together, such as the API and SQL Server |
 | Mock | | A fake part that replaces a real one in a unit test |
 | Method coverage | | The share of the methods that at least one test runs |
 | MSW | Mock Service Worker | A library that fakes the API in the web app's tests. Planned |
 | Mutation testing | | Breaks the code on purpose, to check that a test notices. Planned |
 | Regression | | Something that used to work and no longer does |
+| Scenario | | One example in Gherkin, run as a test |
 | Smoke test | | A quick check that the app starts and answers |
+| Step | | The code behind one sentence of a scenario |
 | Test pyramid | | Many fast unit tests, fewer integration tests, very few E2E tests. Our target is 70/20/10 |
 | Unit test | | Checks one small piece of code alone, in milliseconds |
 

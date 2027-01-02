@@ -3,6 +3,7 @@ bin/
 obj/
 *.user
 TestResults/
+*.feature.cs
 # Node
 node_modules/
 dist/
@@ -10,6 +11,7 @@ coverage/
 # Playwright
 playwright-report/
 test-results/
+.features-gen/
 # Env / secrets
 .env
 .env.*

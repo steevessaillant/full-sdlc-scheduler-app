@@ -100,11 +100,18 @@ Copy this into the description of a new story:
 
 * One rule per line
 
-**Examples**
+**Examples**, in Gherkin (the rules for writing it are in gherkin-cucumber.md, section 3)
 
-| Rule | Given | When | Then |
-|---|---|---|---|
-| The rule in a few words | The situation before | What the user does | What must happen |
+@api @epic:E2_Book_and_manage_appointments @SCRUM-15
+Feature: What the user can do
+
+  Rule: The rule in a few words
+
+    @SCRUM-15-AC3
+    Scenario: The case in a few words
+      Given the situation before
+      When the user does something
+      Then this must happen
 
 **Not in this story:** what comes later, with its ticket
 
@@ -157,6 +164,9 @@ A story can start only when:
 | Component | The form, the list or the calendar, with its errors and its empty state | ...a screen |
 | End-to-end | One complete journey in the browser | ...a critical journey. The whole app keeps 5 to 8 of them |
 
+The functional tests, through the API and in the browser, are written in **Gherkin**
+([ADR-007](docs/design/adrs/ADR-007-gherkin-functional-tests.md)). All the others stay in plain code.
+
 Most examples are checked by unit tests, which are fast. An end-to-end test does not repeat them all.
 
 ## 7. Functional coverage: 100%
@@ -205,6 +215,7 @@ SCRUM-24 is the one exception: it checks a quality of every screen instead of ad
 | Catalogue with permanent IDs, and its check | Works (SCRUM-50) |
 | AI refuses an unclear story and asks its questions in Jira | Works (SCRUM-102) |
 | The pull request shows the test of each criterion | Works (SCRUM-102) |
+| Functional tests in Gherkin, and the Cucumber report | Works (SCRUM-147), on trial until SCRUM-15 is specified |
 | Examples in the tickets | Not yet: SCRUM-37, with SCRUM-15 first |
 | The merge is blocked under 100% functional coverage | Not yet: SCRUM-39 |
 | Published functional coverage report | Not yet: SCRUM-51 |

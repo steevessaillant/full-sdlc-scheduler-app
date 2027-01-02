@@ -1,12 +1,15 @@
 # Plan: Gherkin and Cucumber
 
-**State: proposed.** Nothing is built until the owner approves it. Jira: SCRUM-147.
+**State: approved by the owner on 2027-01-02.** Step 1 is built (SCRUM-147). The decision is recorded in
+[ADR-007](docs/design/adrs/ADR-007-gherkin-functional-tests.md).
+
+In this document, **the owner** is Steeves, who approves each ticket and each merge.
 
 ## 1. The idea
 
-The examples that you approve in a Jira ticket **become the tests**. You read one text, in plain English,
-from the ticket to the report. Today the examples are a table, and AI writes separate tests that you
-must compare with it.
+The examples that the owner approves in a Jira ticket **become the tests**. The owner reads one text, in plain English,
+from the ticket to the report. Today the examples are a table, and AI writes separate tests that the
+owner must compare with it.
 
 - **Gherkin** is the language: `Feature`, `Rule`, `Scenario`, `Given`, `When`, `Then`.
 - **Cucumber** is the family of tools that runs it. Ours are **Reqnroll** (C#) and **playwright-bdd** (browser).
@@ -16,7 +19,7 @@ must compare with it.
 | Tests | Format | Why |
 |---|---|---|
 | Unit (C# and React components) | Plain xUnit and Vitest, as now | Fast and technical. Read by developers |
-| **Functional tests through the API** | **Gherkin**, with Reqnroll | They prove the rules that you approved |
+| **Functional tests through the API** | **Gherkin**, with Reqnroll | They prove the rules that the owner approved |
 | **Browser tests (end-to-end)** | **Gherkin**, with playwright-bdd | They show a complete journey of a user |
 | Technical integration tests, such as the database | Plain xUnit, as now | They prove no business rule |
 
@@ -51,7 +54,7 @@ Feature: Book a time slot
         | same time        | 10:00 | 10:00 |
 ```
 
-(The error message is an example. You decide the real one when we specify SCRUM-15.)
+(The error message is an example. The owner decides the real one when we specify SCRUM-15.)
 
 **Data tables** are supported in both tools, for C# and for TypeScript:
 
@@ -76,10 +79,10 @@ Rules for writing it:
 
 ```mermaid
 flowchart LR
-    A[You approve the<br>Gherkin in Jira] --> B[A script copies it<br>to a .feature file]
+    A[The owner approves the<br>Gherkin in Jira] --> B[A script copies it<br>to a .feature file]
     B --> C[AI writes the code<br>behind each sentence]
     C --> D[The pipeline<br>runs it]
-    D --> E[You read the same<br>text in the report]
+    D --> E[The owner reads the<br>same text in the report]
 ```
 
 | Question | Answer |
@@ -93,7 +96,7 @@ flowchart LR
 
 ![Cucumber report of the trial](docs/images/cucumber-report.png)
 
-This picture is from the trial, with a false booking. Nothing of it is in the app yet.
+This picture is from the trial, with a false booking. The app has no booking yet.
 
 | Report | What you see | Change |
 |---|---|---|
@@ -113,39 +116,39 @@ Done on 2027-01-02 in a temporary copy of the repository:
 | playwright-bdd 10.0.0 runs with our Playwright 1.63, beside the existing test | Works |
 | A wrong result, and a sentence without code, make the run fail | Works, for both tools |
 | Allure shows the steps, the values of each example, the epic and the Jira link | Works, with stable version 2.15.0 |
-| Data tables in C# (Reqnroll) | Works, after two settings. By default, Reqnroll reads a `TimeOnly` as 00:00 and ignores a misspelled column **without any error**. We add a converter and a strict check of the columns |
+| Data tables in C# (Reqnroll) | Works with our own `ToRows<T>()`. By default, Reqnroll reads a `TimeOnly` as 00:00 and ignores a misspelled column **without any error**. With `ToRows`, any mistake in a table is an error |
 | Data tables in TypeScript (playwright-bdd) | Works |
 | Data tables in the reports | Cucumber page: shown as a table. Allure: attached as a CSV file for the API, **not shown** for the browser |
 | Allure shows the `Rule` | Not by itself. A few lines of our own code add it: works |
 | One Cucumber page for the API and the browser | Works |
 | The pull request table of proven criteria accepts a scenario as proof | Works for the API |
-| On your Windows PC, and colours for Gherkin in VS Code | **Not checked yet** |
+| On the owner's Windows PC, and colours for Gherkin in VS Code | **Not checked yet** |
 | The Gherkin block comes out of Jira without any change | **Not checked yet** (step 3) |
 
 ## 7. The steps
 
-One step, one pull request, then we stop and you look at it.
+One step, one pull request, then we stop and the owner looks at it.
 
 | Step | Ticket | What you get |
 |---|---|---|
-| 1 | SCRUM-147 | Both tools installed, two small real scenarios (health check by API, home page in the browser), the Cucumber page online, README, ADR-007, method and glossary updated |
-| 2 | SCRUM-37 | SCRUM-15 specified with you, in Gherkin. You judge if it is easy to read |
+| 1 (built) | SCRUM-147 | Both tools installed, two small real scenarios (health check by API, home page in the browser), the Cucumber page online, README, ADR-007, method and glossary updated |
+| 2 | SCRUM-37 | SCRUM-15 specified with the owner, in Gherkin. The owner judges if it is easy to read |
 | 3 | New ticket | The script that copies the Gherkin from Jira, and the check that AI did not change it |
 | 4 | SCRUM-39 | The 100% gate: a rule without a passing scenario blocks the merge |
 | 5 | SCRUM-51 | The functional coverage report |
 
 Then SCRUM-14, 15 and 16 go through the pipeline, as planned.
 
-**After step 2 you decide:** keep Gherkin, or go back to plain tests. ADR-007 records it.
+**After step 2 the owner decides:** keep Gherkin, or go back to plain tests. ADR-007 records it.
 
 ## 8. The risks
 
 | Risk | What we do |
 |---|---|
-| The code behind a sentence checks nothing, and the scenario is always green | Each new scenario is seen failing first. The AI review checks the steps. You cannot see this by reading the Gherkin |
+| The code behind a sentence checks nothing, and the scenario is always green | Each new scenario is seen failing first. The AI review checks the steps. Reading the Gherkin does not show it |
 | Too many slow scenarios | A few per rule, the rest in unit tests. The tests share one SQL Server (SCRUM-31) |
-| A data table is read wrongly, and the test still passes | The converter and the strict check of the columns are part of step 1, with a test for each |
-| Sentences become technical | The writing rules of section 3, checked when you approve the ticket |
+| A data table is read wrongly, and the test still passes | `ToRows<T>()` refuses any mistake, and has its tests. Another test forbids Reqnroll's own way |
+| Sentences become technical | The writing rules of section 3, checked when the owner approves the ticket |
 | More to maintain: three packages and the steps | Only for functional tests. We stop after step 2 if it does not help |
 
 ## 9. Later, not in this plan
@@ -153,8 +156,9 @@ Then SCRUM-14, 15 and 16 go through the pipeline, as planned.
 **Xray.** It will be used when this method is well established. Nothing is built for it now. Each scenario already has a
 permanent ID, which should help to connect it later. Its documentation is not read yet.
 
-## 10. Your decisions
+## 10. Decisions of the owner
 
-1. **Do you approve the steps of section 7?**
-2. **Jira is the official text until the merge, then the repository. Do you agree?** Suggested answer: yes.
-   Two official texts would end up different.
+Both approved on 2027-01-02:
+
+1. The steps of section 7.
+2. Jira is the official text until the merge, then the repository. Two official texts would end up different.

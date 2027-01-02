@@ -2,6 +2,7 @@
 # Runs the tests in pyramid order and stops at the first layer that fails.
 # Usage: ./scripts/test.sh [unit|integration|e2e|all]   (default: all)
 # First run of e2e on a new machine: (cd tests/e2e && npx playwright install chromium)
+# The API and browser scenarios (Gherkin) also write a Cucumber result. See scripts/cucumber.sh.
 # Every test also writes an Allure result, labelled with its layer. See scripts/report.sh.
 # Unit and integration tests also measure code coverage. See scripts/coverage.sh.
 set -euo pipefail
@@ -44,6 +45,6 @@ e2e() {
 
 case "${1:-all}" in
   unit | integration | e2e) "$1" ;;
-  all) rm -rf TestResults/allure-results; unit; integration; e2e ;;
+  all) rm -rf TestResults/allure-results TestResults/cucumber; unit; integration; e2e ;;
   *) echo "Usage: $0 [unit|integration|e2e|all]" >&2; exit 2 ;;
 esac

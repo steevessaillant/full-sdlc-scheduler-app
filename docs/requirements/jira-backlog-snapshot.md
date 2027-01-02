@@ -86,6 +86,7 @@ Reorganised on 2027-01-02 (SCRUM-140, method in `methodology.md`). Before, E2 wa
 
 ## E8 Functional coverage (SCRUM-49)
 Details in `coverage_improvement_plan.md`.
+- SCRUM-147 (5, done) Functional tests in Gherkin, step 1 of `gherkin-cucumber.md`: the tools and the Cucumber report. On trial until SCRUM-15 is specified.
 - SCRUM-39 (5, task) Link tests to requirements, calculate what is proven, 100% gate in CI.
 - SCRUM-50 (3, done) Requirements catalogue.
 - SCRUM-51 (3) Separate Allure report for functional coverage, per epic, story and requirement, on GitHub Pages.

@@ -357,6 +357,7 @@ describe('SCRUM-120: protect-checks.sh', () => {
     const { code, output } = await check({
       'src/Scheduler.Domain/New.cs': 'class New;',
       'scripts/seed.sh': 'echo seed',
+      'tests/e2e/features/list.feature': '@browser @SCRUM-14\nFeature: List',
       'src/scheduler-web/package.json': '{"scripts":{"test":"vitest"},"dependencies":{"new":"1.0.0"}}',
     })
     assert.deepEqual({ code, output }, { code: 0, output: '' })
@@ -372,6 +373,9 @@ describe('SCRUM-120: protect-checks.sh', () => {
     'the npm test command': ['src/scheduler-web/package.json', '{"scripts":{"test":"true"}}'],
     'C# code excluded from coverage': ['src/Scheduler.Domain/Rule.cs', '[ExcludeFromCodeCoverage] class Rule;'],
     'web code excluded from coverage': ['src/scheduler-web/src/a.ts', '/* v8 ignore next */'],
+    'the code that reads the Gherkin tables': ['tests/Scheduler.Api.IntegrationTests/Gherkin/DataTableRows.cs', ''],
+    'the Gherkin settings': ['tests/Scheduler.Api.IntegrationTests/reqnroll.json', '{}'],
+    'a skipped scenario': ['tests/e2e/features/list.feature', '@skip\nFeature: List'],
   }
   for (const [name, [path, text]] of Object.entries(refused)) {
     test(`refuses ${name}`, async () => {

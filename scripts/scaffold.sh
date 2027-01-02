@@ -113,12 +113,14 @@ write Directory.Packages.props <<'XML'
   </ItemGroup>
 
   <ItemGroup Label="Tests">
+    <PackageVersion Include="Allure.Reqnroll" Version="2.15.0" />
     <PackageVersion Include="Allure.Xunit" Version="2.15.0" />
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
+    <PackageVersion Include="Reqnroll.xUnit" Version="3.3.4" />
     <PackageVersion Include="xunit" Version="2.9.2" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
   </ItemGroup>
@@ -173,7 +175,7 @@ project tests/Scheduler.Application.UnitTests/Scheduler.Application.UnitTests.cs
   Scheduler.Application pkg:NSubstitute
 project tests/Scheduler.ArchitectureTests/Scheduler.ArchitectureTests.csproj Microsoft.NET.Sdk
 project tests/Scheduler.Api.IntegrationTests/Scheduler.Api.IntegrationTests.csproj Microsoft.NET.Sdk \
-  Scheduler.Api pkg:Microsoft.AspNetCore.Mvc.Testing
+  Scheduler.Api pkg:Microsoft.AspNetCore.Mvc.Testing pkg:Allure.Reqnroll pkg:Reqnroll.xUnit
 
 # ---- Solution ----
 if [ ! -f Scheduler.sln ]; then
@@ -197,7 +199,7 @@ write tests/e2e/package.json <<'JSON'
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test",
+    "test": "bddgen && playwright test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -205,6 +207,7 @@ write tests/e2e/package.json <<'JSON'
     "allure-js-commons": "3.17.0",
     "allure-playwright": "3.17.0",
     "@types/node": "^22.0.0",
+    "playwright-bdd": "10.0.0",
     "typescript": "~5.9.0"
   }
 }
@@ -218,6 +221,7 @@ write tests/report/package.json <<'JSON'
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@cucumber/html-formatter": "23.1.0",
     "allure": "3.34.1"
   }
 }
