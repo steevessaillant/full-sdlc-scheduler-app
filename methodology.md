@@ -115,6 +115,15 @@ Copy this into the description of a new story:
 **Depends on** the tickets that must be finished first
 ```
 
+**When a ticket has an open question, give it the Jira label `question`.** The ticket is then on the page of
+[open questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/), which is updated after each pipeline run on `main` and after each **Build a story**.
+
+1. The owner answers in a comment on the ticket.
+2. Claude Code writes the answer into the rules, removes the question, then removes the label.
+3. The ticket leaves the page at the next run.
+
+The pipeline does the same: it adds the label when it asks its questions, and removes it when the story is clear.
+
 **Example**, for one rule of SCRUM-15, "the end is after the start":
 
 | Case | Given | When | Then |

@@ -90,3 +90,4 @@ A product epic is one feature, and its stories are slices from the screen to the
 - [ ] SCRUM-103 - As the reviewer, I want one command line tool to check a pull request against its acceptance criteria so that I can decide quickly - E9 One-command pipeline - Not planned - IsFunctional [ ]
 - [ ] SCRUM-130 - As the owner, I want the AI review to use a code review skill so that it finds more bugs - E9 One-command pipeline - Scrum Iteration 1 - IsFunctional [ ]
 - [ ] SCRUM-131 - As the owner, I want the AI developer to use skills for the story check and the test design so that stories are built with better tests - E9 One-command pipeline - Scrum Iteration 1 - IsFunctional [ ]
+- [x] SCRUM-145 - As the product owner, I want a published page of the tickets with open questions so that I know what waits for my answer - E9 One-command pipeline - Scrum Iteration 1 - IsFunctional [ ]

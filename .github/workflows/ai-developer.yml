@@ -85,12 +85,14 @@ jobs:
           ready=$(jq -r 'if .ready then "yes" else "no" end' <<<"$ANSWER")
           if [ "$ready" = yes ]; then
             ./scripts/jira.sh move "$KEY" "En cours"
+            ./scripts/jira.sh label "$KEY" remove question # every question has its answer
             echo "ready=true" >>"$GITHUB_OUTPUT"
           elif [ "$ready" = no ]; then
             jq -r '"The pipeline cannot build this story yet. Answer in a comment, then start it again.\n",
               (.questions | to_entries[] | "\(.key + 1). \(.value)")' <<<"$ANSWER" >questions.md
             cat questions.md >>"$GITHUB_STEP_SUMMARY"
             ./scripts/jira.sh comment "$KEY" <questions.md
+            ./scripts/jira.sh label "$KEY" add question
             echo "::notice title=Questions in Jira::https://steevessaillant.atlassian.net/browse/$KEY"
           else
             echo "::error::AI gave no answer."
@@ -284,3 +286,18 @@ jobs:
           fi
           ./scripts/jira.sh comment "$KEY" <<<"The pipeline did not finish this story. What happened: $RUN"
           ./scripts/jira.sh move "$KEY" "À faire"
+
+  # ---- The run may have asked or settled a question: publish the page of open questions again ----
+  refresh:
+    name: Refresh the published pages
+    needs: [check, build, publish, give-back]
+    if: always() && needs.check.outputs.key != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # to start ci.yml on main, which publishes every page together
+    steps:
+      - run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

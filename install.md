@@ -152,7 +152,7 @@ the terminal: the run goes on. It ends in one of three ways:
 
 | Result | What you do |
 |---|---|
-| **Questions in Jira**: the story is not clear enough to build | Answer in a comment on the Jira issue, then run the command again |
+| **Questions in Jira**: the story is not clear enough to build | Answer in a comment on the Jira issue, then run the command again. All the open questions are on [one page](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) |
 | **Pull request**: everything passed | Open it and click **Approve workflows to run**. Then [review and merge it](#see-a-run-approve-it-and-merge) as usual |
 | **Failure**: the story goes back to **À faire**, with a link to the run in a Jira comment. If a test failed, there is also a bug under the story | Read the log, then run the command again |
 
@@ -174,6 +174,7 @@ open and a Jira comment names it.
 | A pull request is opened or updated | Everything below |
 | A merge to `main` | Everything except the AI review and the human approval |
 | Every Monday at 05:17 UTC | Same as a merge, to catch newly published vulnerabilities |
+| The end of **Build a story**, or **Run workflow** on the CI page | Same as a merge, without closing a Jira issue. It publishes the reports and the open questions again |
 
 ### What it does
 
@@ -182,7 +183,8 @@ open and a Jira comment names it.
    The unit tests must also cover at least 80% of the lines.
 3. **Reports** for all layers: tests and code coverage. Runs on `main` also publish the
    [test report](https://steevessaillant.github.io/full-sdlc-scheduler-app/) and the
-   [coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/).
+   [coverage report](https://steevessaillant.github.io/full-sdlc-scheduler-app/coverage/), and the
+   [open questions](https://steevessaillant.github.io/full-sdlc-scheduler-app/questions/) from Jira. If Jira cannot be read, that page says so and the rest is still published.
 4. **CVE scan** of the packages, and **CodeQL** on our own code.
 5. **AI review**, which comments on the pull request.
 6. **Quality gate**, which passes only if all of the above passed.

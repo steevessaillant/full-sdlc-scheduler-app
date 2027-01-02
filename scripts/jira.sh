@@ -5,6 +5,8 @@
 #   ./scripts/jira.sh move SCRUM-15 "STATUS"  move the issue, after its subtasks
 #   ./scripts/jira.sh comment SCRUM-15        add the text on standard input as a comment
 #   ./scripts/jira.sh bug SCRUM-15 "TITLE"    create a bug under the issue, described on standard input
+#   ./scripts/jira.sh label SCRUM-15 add question   add or remove a label
+#   ./scripts/jira.sh questions              print the open tickets with the label "question", as JSON
 set -euo pipefail
 SITE="${JIRA_SITE:-https://steevessaillant.atlassian.net}"
 if [ -z "${JIRA_EMAIL:-}" ] || [ -z "${JIRA_API_TOKEN:-}" ]; then
@@ -86,7 +88,24 @@ bug() {
     api POST issue --data @- | jq -r '"\(.key): created"'
 }
 
+label() { # KEY add|remove LABEL
+  jq -n --arg action "$2" --arg label "$3" '{update: {labels: [{($action): $label}]}}' | api PUT "issue/$1" --data @-
+}
+
+# The text of each ticket that can hold questions: its description, and the last questions of the pipeline.
+questions() {
+  local keys key
+  keys=$(api GET search/jql --get --data maxResults=100 --data fields=key --data-urlencode \
+    'jql=project = SCRUM AND labels = question AND statusCategory != Done ORDER BY key' | jq -r '.issues[].key')
+  for key in $keys; do
+    api GET "issue/$key?fields=summary,description,parent,comment" || exit 1
+  done | jq -s 'map({
+    key, title: .fields.summary, feature: (.fields.parent.fields.summary // ""),
+    description: (.fields.description // ""),
+    asked: ([.fields.comment.comments[].body | select(startswith("The pipeline cannot build this story yet"))] | last // "")})'
+}
+
 case "${1:-}" in
-  next | move | comment | bug) "$@" ;;
+  next | move | comment | bug | label | questions) "$@" ;;
   *) grep '^#  ' "$0" | cut -c5- >&2; exit 2 ;;
 esac

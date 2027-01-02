@@ -6,6 +6,7 @@ on:
     branches: [main]
   schedule:
     - cron: '17 5 * * 1' # weekly, to catch CVEs published after a merge
+  workflow_dispatch: # started by ai-developer.yml, or by hand, to publish the reports and the open questions again
 
 permissions:
   contents: read
@@ -152,6 +153,12 @@ jobs:
         run: |
           cp TestResults/allure-history.jsonl TestResults/allure-report/
           if [ -d TestResults/coverage-report ]; then cp -r TestResults/coverage-report TestResults/allure-report/coverage; fi
+      - name: Page of the open questions
+        if: github.event_name != 'pull_request' # a pull request never gets the Jira token
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        run: ./scripts/questions-page.sh TestResults/allure-report/questions
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         if: github.event_name != 'pull_request'
         with:
