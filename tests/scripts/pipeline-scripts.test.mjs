@@ -327,6 +327,7 @@ describe('SCRUM-120: protect-checks.sh', () => {
     'a workflow': ['.github/workflows/new.yml', 'on: push'],
     'a change to itself': ['scripts/protect-checks.sh', 'exit 0'],
     'the coverage gate': ['scripts/coverage.sh', 'exit 0'],
+    'the coverage calculation': ['tests/code-coverage/report.mjs', ''],
     'an architecture test': ['tests/Scheduler.ArchitectureTests/LayerDependencyTests.cs', ''],
     'a requirement': ['docs/requirements/catalogue.yml', 'requirements: []'],
     'the npm test command': ['src/scheduler-web/package.json', '{"scripts":{"test":"true"}}'],

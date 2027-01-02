@@ -15,7 +15,7 @@ install() {
 # Writes results and coverage to TestResults/<project>.
 dotnet_test() {
   rm -rf "TestResults/$1" # or older coverage would be counted too
-  dotnet test "tests/$1" --logger trx --collect "XPlat Code Coverage" --results-directory "TestResults/$1"
+  dotnet test "tests/$1" --logger trx --collect "XPlat Code Coverage;Format=json" --results-directory "TestResults/$1"
 }
 
 unit() {
@@ -26,8 +26,6 @@ unit() {
   dotnet_test Scheduler.Application.UnitTests
   install src/scheduler-web
   (cd src/scheduler-web && npm test -- --coverage)
-  # So that the coverage report says which part of the app each folder belongs to.
-  sed -i 's/<package name="/&scheduler-web./' TestResults/scheduler-web/cobertura-coverage.xml
 }
 
 integration() {
