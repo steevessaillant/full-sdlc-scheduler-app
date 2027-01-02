@@ -3,7 +3,7 @@
 We work from top to bottom, one item at a time. Claude reports after each one.
 Jira holds the details and the official status; this is the short list.
 
-**You** = Steeves, **Claude** = Claude Code.
+**You** = Steeves, **Claude** = Claude Code, **Pipeline** = AI on GitHub Actions.
 
 **Rules:** one pull request per story. Every story has an assignee and an "Update docs" subtask, and a
 ticket is not closed while a subtask is open. A bug is created in Jira before it is fixed
@@ -20,22 +20,34 @@ This is how we test functional coverage: one story at a time. We keep it simple,
 
 ## 1. Now
 
+Next, in this order:
+
+- [ ] **You:** look at the functional coverage of SCRUM-11: the **Acceptance criteria** table in
+      [pull request 15](https://github.com/steevessaillant/full-sdlc-scheduler-app/pull/15)
+- [ ] **Claude:** Jira ticket and pull request for this list and [user_stories.md](user_stories.md)
+- [ ] **Pipeline:** database tables (SCRUM-14)
+- [ ] **Pipeline:** create an appointment (SCRUM-15), **the first functional story**
+- [ ] **Claude:** code review skill for the AI review, kept only if it finds more planted bugs (SCRUM-130)
+- [ ] **Pipeline:** list appointments (SCRUM-16)
+- [ ] **Claude:** fix what the first run showed, each with its Jira bug first:
+  - every database test starts its own SQL Server, which is slow
+  - Jira formatting such as `{{install.md}}` shows in the criteria table
+
+For each **Pipeline** story: you start it with **Build a story** and answer its questions in Jira. Claude shows
+you the functional coverage table here before you merge.
+
+Finished:
+
 - [x] **You:** give the go for this list
 - [x] **Claude:** reshape the work in Jira: first feature only, epic "One-command pipeline" (SCRUM-96)
 - [x] **Claude:** assign every Jira issue to you, finished ones included
 - [x] **Claude:** `run-full-cicd.sh` and the GitHub Actions workflow it starts (SCRUM-102)
-- [x] **You:** review and merge the pull requests of SCRUM-113, then SCRUM-102
-- [x] **Claude:** the setup checks the Jira email and token before it stores them (SCRUM-127)
-- [x] **You:** store the Jira email and token again with **Run Task > Configure GitHub**
-      ([install.md](install.md#one-time-setup), steps 2 and 3). Jira refused the first ones
-- [x] **You:** run the pipeline for SCRUM-11, and answer its questions in Jira
-- [x] **You:** check the functional coverage of SCRUM-11 in its pull request, then merge it
-- [ ] **You and Claude:** the same with SCRUM-14, then SCRUM-15, the first functional story
-- [ ] **Claude:** the AI review skill (SCRUM-130), then the same with SCRUM-16
-- [ ] **Claude:** fix what the first run showed, each with its Jira bug first: every database test starts its own
-      SQL Server, and Jira formatting such as `{{install.md}}` shows in the criteria table
-- [x] **Claude:** list of all user stories, by epic ([user_stories.md](user_stories.md))
 - [x] **Claude:** bug in `prove-coverage-gate.sh`, and [how AI fixes bugs](how_to_ai_fix_bugs.md) (SCRUM-118)
+- [x] **Claude:** the setup checks the Jira email and token before it stores them (SCRUM-127)
+- [x] **You:** store a Jira email and token that Jira accepts
+- [x] **Claude:** start the pipeline for SCRUM-11, and post the answers that you approved in Jira
+- [x] **You:** merge the pull requests of SCRUM-113, 102, 118, 127 and 11
+- [x] **Claude:** list of all user stories, by epic ([user_stories.md](user_stories.md))
 
 ## 2. Sprint 1: coverage
 
@@ -56,11 +68,9 @@ Create and list appointments, through the API only. The screens come later.
 
 - [ ] **Claude:** design of the first feature (SCRUM-38)
 - [ ] **You:** sign off the design
-- [x] **Claude:** EF Core, SQL Server and Docker Compose (SCRUM-11). Claude ran
+- [x] **Pipeline:** EF Core, SQL Server and Docker Compose (SCRUM-11). Claude ran
       `scripts/compose-smoke.sh` once: it passed
-- [ ] **Claude:** database tables (SCRUM-14)
-- [ ] **Claude:** create an appointment (SCRUM-15)
-- [ ] **Claude:** list appointments (SCRUM-16)
+- The stories SCRUM-14, 15 and 16 are in section 1
 - [ ] **Claude:** API integration tests on a real SQL Server (SCRUM-31)
 
 ## 4. Next: tools to review and release
