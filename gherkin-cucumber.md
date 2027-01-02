@@ -53,6 +53,17 @@ Feature: Book a time slot
 
 (The error message is an example. You decide the real one when we specify SCRUM-15.)
 
+**Data tables** are supported in both tools, for C# and for TypeScript:
+
+```gherkin
+    Scenario: The list shows every appointment
+      Given these appointments exist:
+        | Title   | Room   | Start | End   |
+        | Review  | Room A | 10:00 | 11:00 |
+        | Support | Room B | 13:00 | 13:30 |
+      Then the list shows 2 appointments
+```
+
 Rules for writing it:
 
 - Write what the user does and sees, never a click or an HTTP code. The code behind the sentence checks the 400.
@@ -102,6 +113,9 @@ Done on 2027-01-02 in a temporary copy of the repository:
 | playwright-bdd 10.0.0 runs with our Playwright 1.63, beside the existing test | Works |
 | A wrong result, and a sentence without code, make the run fail | Works, for both tools |
 | Allure shows the steps, the values of each example, the epic and the Jira link | Works, with stable version 2.15.0 |
+| Data tables in C# (Reqnroll) | Works, after two settings. By default, Reqnroll reads a `TimeOnly` as 00:00 and ignores a misspelled column **without any error**. We add a converter and a strict check of the columns |
+| Data tables in TypeScript (playwright-bdd) | Works |
+| Data tables in the reports | Cucumber page: shown as a table. Allure: attached as a CSV file for the API, **not shown** for the browser |
 | Allure shows the `Rule` | Not by itself. A few lines of our own code add it: works |
 | One Cucumber page for the API and the browser | Works |
 | The pull request table of proven criteria accepts a scenario as proof | Works for the API |
@@ -130,6 +144,7 @@ Then SCRUM-14, 15 and 16 go through the pipeline, as planned.
 |---|---|
 | The code behind a sentence checks nothing, and the scenario is always green | Each new scenario is seen failing first. The AI review checks the steps. You cannot see this by reading the Gherkin |
 | Too many slow scenarios | A few per rule, the rest in unit tests. The tests share one SQL Server (SCRUM-31) |
+| A data table is read wrongly, and the test still passes | The converter and the strict check of the columns are part of step 1, with a test for each |
 | Sentences become technical | The writing rules of section 3, checked when you approve the ticket |
 | More to maintain: three packages and the steps | Only for functional tests. We stop after step 2 if it does not help |
 
